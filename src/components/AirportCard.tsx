@@ -1,10 +1,9 @@
 import { Lang } from '@/types';
 import { LUGGAGE_STORAGE, YESIM_KOREA, klookSearchLink, withSubId } from '@/lib/affiliate';
-import { COUPANG, COUPANG_DISCLOSURE } from '@/lib/coupang';
 
 // Shown near the top of airport pages (Gimpo): people checking an airport's crowd are arriving or
 // leaving, so the useful offers are getting into the city, data, and dropping bags. Foreign visitors
-// get Klook transfers and an eSIM; Korean visitors get luggage storage and two Coupang travel items.
+// get Klook transfers and an eSIM; Korean visitors get luggage storage (Coupang items are in PackingCard).
 
 export const AIRPORT_SLUGS = new Set(['gimpo-airport']);
 
@@ -54,8 +53,6 @@ export default function AirportCard({ lang, slug }: { lang: Lang; slug: string }
   const rows: Row[] = ko
     ? [
         { icon: '🧳', title: t.storage[0], sub: t.storage[1], href: withSubId(LUGGAGE_STORAGE.seoul, `${slug}-airport-storage`) },
-        { icon: '🔋', title: '기내용 보조배터리', sub: '쿠팡에서 보기', href: COUPANG.powerBank },
-        { icon: '👝', title: '여행용 파우치·정리백', sub: '쿠팡에서 보기', href: COUPANG.travelPouch },
       ]
     : [
         { icon: '🚆', title: t.transfer[0], sub: t.transfer[1], href: klookSearchLink('Gimpo Airport transfer', `${slug}-airport-transfer`, lang) },
@@ -84,8 +81,7 @@ export default function AirportCard({ lang, slug }: { lang: Lang; slug: string }
           <span className="text-gray-400" aria-hidden="true">↗</span>
         </a>
       ))}
-      <p className="text-[11px] text-gray-400">{ko ? COUPANG_DISCLOSURE : t.disclosure}</p>
-      {ko && <p className="text-[11px] text-gray-400">{t.disclosure}</p>}
+      <p className="text-[11px] text-gray-400">{t.disclosure}</p>
     </section>
   );
 }

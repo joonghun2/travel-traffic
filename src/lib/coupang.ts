@@ -1,6 +1,6 @@
 // Coupang Partners links (partner AF7289134), made 2026-11-14 in the dashboard's 간편 링크 만들기.
 // Each opens a Coupang search results page, so links never point at a sold-out product.
-// Korean pages only, and any screen that shows one must also show COUPANG_DISCLOSURE.
+// Korean pages only, and any screen that shows one must also show <CoupangNotice />, above the links.
 export const COUPANG = {
   powerBank: 'https://link.coupang.com/a/iFFJL7ENPw', // 보조배터리
   raincoat: 'https://link.coupang.com/a/iFFL0Opq7U', // 일회용 우비
@@ -19,4 +19,4 @@ export const COUPANG = {
 } as const;
 
 /** Required by Coupang Partners (Fair Trade Commission guideline) wherever a Coupang link appears. */
-export const COUPANG_DISCLOSURE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+export const COUPANG_DISCLOSURE = '아래 쿠팡 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';

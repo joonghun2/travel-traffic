@@ -1,7 +1,6 @@
 import { Lang } from '@/types';
 import { ForecastDay, statusOfRate } from '@/lib/forecast';
 import { TOP_TICKET_SLUG, klookSpotLink } from '@/lib/affiliate';
-import { COUPANG, COUPANG_DISCLOSURE } from '@/lib/coupang';
 
 // "If you're going today" card for spots people search right before a visit (Lotte World first).
 // Shows the Korea Tourism Organization outlook for today and the next days, a mood line for today's
@@ -166,21 +165,18 @@ const LEVEL_STYLE: Record<Level, string> = {
   very_crowded: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
 };
 
-// Korean pages: Coupang search links for the checklist items you can buy (index into checklist).
 // Per-place parts of the card. Lotte World uses COPY as is; other places override title, checklist and
-// ticket (missing languages fall back to English). coupang maps checklist index -> Coupang link (Korean only).
+// ticket (missing languages fall back to English).
 type Place = {
   copy?: Partial<Record<Lang, Partial<Pick<Copy, 'title' | 'mood' | 'checklist' | 'ticket'>>>>;
-  coupang: Record<number, string>;
-  koWinter?: { text: string; href: string };
+  koWinter?: string;
   officialHours?: string;
   ticketQuery: string;
 };
 
 const PLACES: Record<string, Place> = {
   'lotte-world-theme-park-magic-island': {
-    coupang: { 2: COUPANG.powerBank, 4: COUPANG.kidsIdBracelet, 5: COUPANG.raincoat },
-    koWinter: { text: '매직아일랜드는 야외라 추워요. 핫팩과 터치 장갑 챙기기', href: COUPANG.handWarmer },
+    koWinter: '매직아일랜드는 야외라 추워요. 핫팩과 터치 장갑 챙기기',
     officialHours: 'https://adventure.lotteworld.com/usage-guide/service/closed',
     ticketQuery: 'Lotte World Adventure ticket',
   },
@@ -221,8 +217,7 @@ const PLACES: Record<string, Place> = {
         ticket: { title: 'Compare Seoul Sky observatory tickets', sub: 'Check prices on Klook' },
       },
     },
-    coupang: { 2: COUPANG.powerBank, 3: COUPANG.phoneTripod },
-    koWinter: { text: '겨울 호숫가는 바람이 차요. 핫팩과 터치 장갑 챙기기', href: COUPANG.handWarmer },
+    koWinter: '겨울 호숫가는 바람이 차요. 핫팩과 터치 장갑 챙기기',
     ticketQuery: 'Seoul Sky ticket',
   },
 };
@@ -244,14 +239,6 @@ const RIDE_WAIT_NOTE: Record<Lang, string> = {
   'zh-cn': '※ 该分数基于周边人流。各游乐设施的实际排队时间请查看乐天世界官方App。',
   'zh-tw': '※ 此分數依周邊人潮估算。各遊樂設施的實際排隊時間請查看樂天世界官方App。',
 };
-
-function CoupangLink({ href }: { href: string }) {
-  return (
-    <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="ml-1.5 inline-block text-xs font-semibold text-sky-700 dark:text-sky-300 underline underline-offset-2">
-      쿠팡에서 보기 ↗
-    </a>
-  );
-}
 
 export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days: ForecastDay[] | null; slug: string }) {
   const place = PLACES[slug] ?? PLACES['lotte-world-theme-park-magic-island'];
@@ -304,22 +291,16 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
       <div>
         <h3 className="text-sm font-bold text-gray-900 dark:text-white">✅ {c.checklistTitle}</h3>
         <ul className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-200">
-          {c.checklist.map((item, i) => (
+          {c.checklist.map((item) => (
             <li key={item} className="flex gap-2">
               <span aria-hidden="true">☐</span>
-              <span>
-                {item}
-                {ko && place.coupang[i] && <CoupangLink href={place.coupang[i]} />}
-              </span>
+              <span>{item}</span>
             </li>
           ))}
           {ko && winter && place.koWinter && (
             <li className="flex gap-2">
               <span aria-hidden="true">☐</span>
-              <span>
-                {place.koWinter.text}
-                <CoupangLink href={place.koWinter.href} />
-              </span>
+              <span>{place.koWinter}</span>
             </li>
           )}
         </ul>
@@ -349,7 +330,6 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
       )}
       {slug === 'lotte-world-theme-park-magic-island' && <p className="text-[11px] text-gray-500 dark:text-gray-400">{RIDE_WAIT_NOTE[lang]}</p>}
       {!ticketOnTop && <p className="text-[11px] text-gray-400">{c.disclosure}</p>}
-      {ko && <p className="text-[11px] text-gray-400">{COUPANG_DISCLOSURE}</p>}
     </section>
   );
 }
