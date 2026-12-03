@@ -52,6 +52,9 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
   const { t, lang } = useTranslation();
   const [metric, setMetric] = useState(initial);
   const [spots, setSpots] = useState<LiveSpotMetric[]>([]);
+  // Right after a deploy the page HTML only has a time-of-day estimate, which can be far off
+  // (e.g. 87 against a real 28). Hold the numbers back until the first answer from /api/crowd.
+  const [checked, setChecked] = useState(initial.isLive === true);
 
   useEffect(() => {
     const fetchMetric = async () => {
@@ -63,7 +66,10 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
         const live = all.find((s) => s.id === initial.id);
         if (live) setMetric(live);
         setSpots(all);
-      } catch {}
+      } catch {
+      } finally {
+        setChecked(true);
+      }
     };
     fetchMetric();
     const interval = setInterval(fetchMetric, 60000);
@@ -76,6 +82,19 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
     .replace('{name}', name)
     .replace('{score}', String(metric.currentScore))
     .replace('{status}', t(style.label));
+
+  if (!checked) {
+    return (
+      <section aria-busy="true" className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">
+        <h2 className="text-sm font-bold text-gray-700 dark:text-gray-200">{t('spot.liveNow')}</h2>
+        <p className="mt-3 text-6xl font-black text-gray-300 dark:text-gray-700 animate-pulse" aria-hidden="true">
+          ··
+        </p>
+        <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full mt-4" />
+        {offer}
+      </section>
+    );
+  }
 
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">

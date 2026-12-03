@@ -10,6 +10,8 @@ import { MAP_THEMES, MapSpot, MapThemeId, matchesTheme, rankByPopularity } from 
 import { calculateDistanceKm } from '@/lib/geoUtils';
 import DashboardHeader from '@/components/DashboardHeader';
 import BottomNav from '@/components/BottomNav';
+import { LocalPairStrip } from '@/components/LocalPairs';
+import type { PairView } from '@/lib/localPairs';
 import SpotList from './SpotList';
 import SpotSheet from './SpotSheet';
 
@@ -87,6 +89,8 @@ interface Props {
   fromSnapshot?: boolean;
   /** Jeju: safety cameras behind the CCTV chip. */
   cameras?: MapCamera[];
+  /** Seoul: famous sight + local neighbourhood pairs shown above the map. */
+  pairs?: PairView[];
 }
 
 function MapSearch({ spots, onPick, className = '' }: { spots: MapSpot[]; onPick: (id: number) => void; className?: string }) {
@@ -143,7 +147,7 @@ function MapSearch({ spots, onPick, className = '' }: { spots: MapSpot[]; onPick
   );
 }
 
-export default function MapHome({ city, initialSpots, liveCount, baseDate, fromSnapshot, cameras }: Props) {
+export default function MapHome({ city, initialSpots, liveCount, baseDate, fromSnapshot, cameras, pairs }: Props) {
   const { lang, t, localePath } = useTranslation();
   const cfg = CITY_CONFIG[city];
   const isDesktop = useIsDesktop();
@@ -421,6 +425,8 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
       <DashboardHeader connectedCount={liveCount} live={isLiveCity} center={<MapSearch spots={spots} onPick={selectAndFocus} className="w-full" />} />
       <h1 className="sr-only">{city === 'seoul' ? t('map.pageTitle') : t('forecast.hubName').replace('{city}', t(`map.city.${city}`))}</h1>
 
+      {pairs && <LocalPairStrip pairs={pairs} />}
+
       {/* Mobile: search, city tabs, theme chips */}
       <div className="lg:hidden px-4 pt-3 space-y-2.5">
         <MapSearch spots={spots} onPick={selectAndFocus} />
@@ -440,7 +446,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
       <div
         ref={gridRef}
         style={{ '--list-w': `${listWidth}px` } as React.CSSProperties}
-        className="relative lg:grid lg:grid-cols-[var(--list-w)_1fr] lg:h-[calc(100vh-7.75rem)]"
+        className={`relative lg:grid lg:grid-cols-[var(--list-w)_1fr] ${pairs ? 'lg:h-[calc(100vh-16.5rem)] lg:min-h-[480px]' : 'lg:h-[calc(100vh-7.75rem)]'}`}
       >
         {/* Map (right on PC) */}
         <div className="relative mt-3 lg:mt-0 h-[44vh] min-h-[300px] lg:h-full lg:order-2 overflow-hidden">

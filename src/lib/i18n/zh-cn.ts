@@ -52,7 +52,7 @@ export const ZH_CN: Record<string, string> = {
   'nav.play': '趣味测试',
   'nav.nearby': '附近',
   'lang.menu': '选择语言',
-  'header.live_api': '实时数据已连接',
+  'header.live_api': '可查看实时人流',
 
   'map.city.seoul': '首尔',
   'map.city.jeju': '济州',
@@ -125,7 +125,7 @@ export const ZH_CN: Record<string, string> = {
 
   'spot.home': '首尔实时拥挤度',
   'spot.liveNow': '当前拥挤度',
-  'spot.updated': '每5分钟更新',
+  'spot.updated': '首尔市最新数据',
   'spot.source.live': '首尔市实时数据 · 截至{time}',
   'spot.source.estimate': '根据时段规律估算',
   'spot.attribution': '来源：首尔特别市 实时人口数据（公共Nuri第1类型）',
@@ -149,7 +149,7 @@ export const ZH_CN: Record<string, string> = {
   'spot.faq.a3': '基于首尔市实时城市数据（人口拥挤度），每5分钟更新的0~100分。没有实时数据时，按各时段和星期的访问规律估算。',
   'spot.viewAll': '查看首尔全部景点拥挤度',
   'spot.metaTitle': '{name}现在人多吗？实时拥挤度·最佳游览时间',
-  'spot.metaDesc': '{name}现在人多吗？当前{status}（{score}/100）。查看各时段拥挤预测、推荐游览时间（{best}）和附近人少的去处。',
+  'spot.metaDesc': '{name}现在人多吗？查看各时段拥挤预测、推荐游览时间（{best}）和附近人少的去处。',
   'spot.hour': '{h}点',
 
   'escape.badge': '避开人潮',
@@ -269,14 +269,14 @@ export const ZH_CN: Record<string, string> = {
   'ad.tag': '广告',
 
   // phase 6
-  'spot.about': "{name}是位于{area}的{theme}景点。{source}目前拥挤度为{score}分（{status}），工作日{quiet}左右人最少，{busy}最拥挤。推荐游览时间为{best}。{tip}附近还有{nearby}，适合顺路一起游览。",
+  'spot.about': "{name}是位于{area}的{theme}景点。工作日{quiet}左右人最少，{busy}最拥挤。推荐游览时间为{best}。{tip}附近还有{nearby}，适合顺路一起游览。",
   'spot.about.live': "根据首尔市实时人口数据，",
   'spot.about.estimate': "根据时段规律估算，",
   'spot.aboutTitle': "{name}概况",
   'spot.updatedAt': "更新：{date}",
   'spot.sameTheme': "同主题景点",
   'spot.faq.qWait': "{name}要排队多久？",
-  'spot.faq.aWait': "按拥挤度估算，目前排队约{wait}分钟（仅供参考）。最拥挤的{busy}可能更久，建议在{quiet}左右前往。",
+  'spot.faq.aWait': '取决于当前拥挤度，本页顶部可查看现在的估算值。{busy}高峰时段可能更久，建议{quiet}左右前往。',
   'spot.faq.qNearby': "{name}附近还有什么可以逛？",
   'spot.faq.aNearby': "附近的景点有{list}，也可以在本站查看各景点的实时拥挤度。",
   'spot.faq.qParking': "{name}可以停车吗？",

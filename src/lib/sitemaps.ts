@@ -57,6 +57,7 @@ export async function entriesFor(section: Section): Promise<Entry[]> {
   return [
     { path: '/', lastmod: now, changefreq: 'hourly', priority: 1.0 },
     { path: '/list', lastmod: now, changefreq: 'hourly', priority: 0.9 },
+    { path: '/local', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.9 },
     { path: '/cards', lastmod: now, changefreq: 'hourly', priority: 0.7 },
     { path: '/widget', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.5 },
     { path: '/contact', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.4 },

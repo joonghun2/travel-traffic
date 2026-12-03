@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: '/', destination: '/ko' },
         { source: '/list', destination: '/ko/list' },
+        { source: '/local', destination: '/ko/local' },
         { source: '/jeju', destination: '/ko/jeju' },
         { source: '/busan', destination: '/ko/busan' },
         { source: '/:city(seoul|jeju|busan)/:theme', destination: '/ko/:city/:theme' },

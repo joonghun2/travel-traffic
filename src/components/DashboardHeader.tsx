@@ -155,7 +155,7 @@ export default function DashboardHeader({
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>
                 {t('header.live_api')} {connectedCount}
-                {lang === 'ko' ? '곳' : lang === 'ja' ? '箇所' : ' spots'}
+                {lang === 'ko' ? '곳' : lang === 'ja' ? '箇所' : lang === 'en' ? ' spots' : ' 处'}
               </span>
             </div>
           )}

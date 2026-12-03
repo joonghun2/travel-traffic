@@ -182,6 +182,14 @@ export default async function LangLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-EJC5R171MS');
+            // Every affiliate link: which placement was clicked (GA adds the blog/SNS source by itself).
+            document.addEventListener('click', function(e){
+              var a = e.target && e.target.closest && e.target.closest('a[rel~="sponsored"]');
+              if (!a) return;
+              var id = '';
+              try { id = new URL(a.href).searchParams.get('sub_id') || ''; } catch (err) {}
+              gtag('event', 'affiliate_click', { item_id: id, link_domain: a.hostname });
+            }, true);
           `}
         </Script>
         {/* Kakao AdFit Script - lazyOnload */}

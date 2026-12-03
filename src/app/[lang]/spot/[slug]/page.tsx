@@ -25,6 +25,7 @@ import BottomNav from '@/components/BottomNav';
 import SpotLivePanel from '@/components/SpotLivePanel';
 import AffiliateBox from '@/components/AffiliateBox';
 import AirportCard, { AIRPORT_SLUGS } from '@/components/AirportCard';
+import LocalPairCard from '@/components/LocalPairCard';
 import TicketButton from '@/components/TicketButton';
 import { TOP_TICKET_SLUG } from '@/lib/affiliate';
 import GoingTodayCard from '@/components/GoingTodayCard';
@@ -319,6 +320,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
         />
 
+        {lang !== 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
         {goingToday && <GoingTodayCard lang={lang} days={ktoDays} slug={getSpotSlug(spot)} />}
         {goingToday && lang === 'ko' && (
@@ -336,6 +338,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           />
         )}
 
+        {lang === 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {seo && <SpotGuide seo={seo} lang={lang} />}
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-3 text-sm">

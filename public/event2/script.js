@@ -19,7 +19,8 @@
     function init() {
         const params = new URLSearchParams(window.location.search);
         let langParam = params.get('lang');
-        if (!langParam) {
+        // Only ko/en/ja are translated; anything else (e.g. zh-cn) left the city buttons dead.
+        if (!['ko', 'en', 'ja'].includes(langParam)) {
             const browserLang = (navigator.language || 'ko').split('-')[0];
             langParam = ['ko', 'en', 'ja'].includes(browserLang) ? browserLang : 'en';
         }

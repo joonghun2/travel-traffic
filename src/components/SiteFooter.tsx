@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n/context';
+import { LOCAL_COPY } from '@/data/localPairs';
 import { JEJU_CCTV_ENABLED } from '@/config/features';
 
 const SEOUL_THEMES = ['palaces', 'parks', 'night-view', 'markets', 'shopping', 'landmarks'];
 
 // Site-wide footer: city hubs, Seoul themes, info pages and data credits.
 export default function SiteFooter() {
-  const { t, localePath } = useTranslation();
+  const { lang, t, localePath } = useTranslation();
   const col = 'space-y-1.5 text-xs';
   const a = 'text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400';
   return (
@@ -19,6 +20,7 @@ export default function SiteFooter() {
           <p><Link className={a} href={localePath('/')}>{t('map.city.seoul')}</Link></p>
           <p><Link className={a} href={localePath('/jeju')}>{t('map.city.jeju')}</Link></p>
           <p><Link className={a} href={localePath('/busan')}>{t('map.city.busan')}</Link></p>
+          <p><Link className={a} href={localePath('/local')}>{LOCAL_COPY[lang].title}</Link></p>
           <p><Link className={a} href={localePath('/list')}>{t('footer.list')}</Link></p>
         </div>
         <div className={col}>

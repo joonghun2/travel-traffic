@@ -33,7 +33,10 @@ import {
   typeOf,
 } from '@/lib/travelType';
 import type { TravelPick } from '@/lib/travelTypePicks';
+import { LOCAL_COPY } from '@/data/localPairs';
 import { SITE_URL } from '@/lib/i18n/routing';
+import { getSpotSlug } from '@/lib/slug';
+import type { LiveSpotMetric } from '@/types';
 
 const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
 const AD_UNIT = 'DAN-1KAy0L6HlzeWlDlY';
@@ -45,6 +48,15 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
   const [answers, setAnswers] = useState<number[] | null>(null);
   const [friendAnswers, setFriendAnswers] = useState<number[] | null>(null);
   const [viewer, setViewer] = useState<Viewer>('loading');
+  // The page HTML can be hours old, so Seoul numbers come from /api/crowd; until then they stay hidden.
+  const [liveBySlug, setLiveBySlug] = useState<Map<string, LiveSpotMetric> | null>(null);
+
+  useEffect(() => {
+    fetch('/api/crowd')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setLiveBySlug(new Map((d.spots as LiveSpotMetric[]).map((s) => [getSpotSlug(s), s]))))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
@@ -73,9 +85,17 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
 
   // Low crowd tolerance: today's quietest places first (places without data keep their order).
   const orderedPicks = useMemo(() => {
-    if (!quietFirst) return picks;
-    return [...picks].sort((a, b) => (a.live?.score ?? 50) - (b.live?.score ?? 50));
-  }, [picks, quietFirst]);
+    const fresh = picks.map((p) => {
+      if (!p.live || p.live.forecast) return { ...p, showLevel: Boolean(p.live) };
+      const m = liveBySlug?.get(p.live.slug);
+      return m?.isLive
+        ? { ...p, live: { ...p.live, score: m.currentScore, status: m.status }, showLevel: true }
+        : { ...p, showLevel: false };
+    });
+    if (!quietFirst) return fresh;
+    const level = (p: (typeof fresh)[number]) => (p.showLevel && p.live ? p.live.score : 50);
+    return fresh.sort((a, b) => level(a) - level(b));
+  }, [picks, quietFirst, liveBySlug]);
 
   const a = answers?.join('');
   const sharePath = a ? `${resultPath(typeKey)}?a=${a}` : resultPath(typeKey);
@@ -245,11 +265,11 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold text-slate-400">
-                    {p.live ? tt('live', lang) : tt('local', lang)} · {t(`map.city.${p.city}`)}
+                    {p.live && p.showLevel && !p.live.forecast ? tt('live', lang) : tt('local', lang)} · {t(`map.city.${p.city}`)}
                   </p>
                   <p className="text-[15px] font-extrabold text-slate-900">{p.name}</p>
                 </div>
-                {p.live && (
+                {p.live && p.showLevel && (
                   <span
                     className="shrink-0 px-2 py-1 rounded-full text-xs font-bold bg-slate-50"
                     style={{ color: STATUS_COLOR[p.live.status] }}
@@ -276,6 +296,9 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
           ))}
         </ul>
         <p className="p-3 rounded-2xl bg-slate-50 text-sm font-semibold text-slate-700">🕘 {tt(timeKey, lang)}</p>
+        <Link href={localePath('/local')} className="block p-3 rounded-2xl bg-emerald-50 text-sm font-bold text-emerald-800">
+          {LOCAL_COPY[lang].title} →
+        </Link>
         <p className="text-sm text-slate-600">💡 {loc(planner ? info.plannerTip : info.spontaneousTip, lang)}</p>
       </section>
 

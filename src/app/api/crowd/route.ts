@@ -5,8 +5,8 @@ import { getCrowdSnapshot } from '@/lib/crowdSnapshot';
 export const runtime = 'nodejs';
 // Run next to the Seoul API (Vercel Seoul region).
 export const preferredRegion = 'icn1';
-// The JSON is regenerated at most every 10 minutes (crowd data is collected every 10 minutes), which
-// keeps ISR writes within the free plan. Visitors polling every minute are served from the CDN cache.
+// The JSON is regenerated at most every 10 minutes to limit ISR writes
+// (Seoul publishes every 5 minutes, about 30 minutes behind). Visitors polling every minute are served from the CDN cache.
 export const revalidate = 600;
 
 export async function GET() {
