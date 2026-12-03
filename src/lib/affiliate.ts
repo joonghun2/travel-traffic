@@ -34,6 +34,9 @@ const KLOOK_ACTIVITY: Record<string, string> = {
   'n-seoul-tower-namsan-park': '412-n-seoul-tower-seoul',
 };
 
+/** The page whose ticket button sits right under the live score (TicketButton). */
+export const TOP_TICKET_SLUG = 'lotte-world-theme-park-magic-island';
+
 export const hasKlookProduct = (slug: string) => slug in KLOOK_ACTIVITY;
 
 /** Klook search for tours and tickets around a spot, in the visitor's language. */

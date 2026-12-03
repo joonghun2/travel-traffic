@@ -1,6 +1,6 @@
 import { Lang } from '@/types';
 import { ForecastDay, statusOfRate } from '@/lib/forecast';
-import { klookSpotLink } from '@/lib/affiliate';
+import { TOP_TICKET_SLUG, klookSpotLink } from '@/lib/affiliate';
 import { COUPANG, COUPANG_DISCLOSURE } from '@/lib/coupang';
 
 // "If you're going today" card for spots people search right before a visit (Lotte World first).
@@ -262,6 +262,8 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
   // statusOfRate never returns "packed" (that band is Seoul-only).
   const level = (today ? statusOfRate(today.rate) : 'moderate') as Level;
   const ko = lang === 'ko';
+  // This page's ticket button is already under the live score.
+  const ticketOnTop = slug === TOP_TICKET_SLUG;
   const month = Number(todayYmd.slice(5, 7));
   const winter = month >= 11 || month <= 2;
 
@@ -328,23 +330,25 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
         )}
       </div>
 
-      <a
-        href={klookSpotLink(slug, place.ticketQuery, lang, `${slug}-going-today`)}
-        target="_blank"
-        rel="sponsored noopener noreferrer"
-        suppressHydrationWarning
-        className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-gray-900 border border-violet-200 dark:border-violet-800 hover:border-violet-400 transition-colors"
-      >
-        <span>
-          <span className="block text-sm font-bold text-gray-900 dark:text-white">🎟️ {c.ticket.title}</span>
-          <span className="block text-xs text-gray-500 dark:text-gray-400">
-            {level === 'crowded' || level === 'very_crowded' ? BUSY_TICKET[lang] : c.ticket.sub}
+      {!ticketOnTop && (
+        <a
+          href={klookSpotLink(slug, place.ticketQuery, lang, `${slug}-going-today`)}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          suppressHydrationWarning
+          className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-gray-900 border border-violet-200 dark:border-violet-800 hover:border-violet-400 transition-colors"
+        >
+          <span>
+            <span className="block text-sm font-bold text-gray-900 dark:text-white">🎟️ {c.ticket.title}</span>
+            <span className="block text-xs text-gray-500 dark:text-gray-400">
+              {level === 'crowded' || level === 'very_crowded' ? BUSY_TICKET[lang] : c.ticket.sub}
+            </span>
           </span>
-        </span>
-        <span className="text-gray-400" aria-hidden="true">↗</span>
-      </a>
+          <span className="text-gray-400" aria-hidden="true">↗</span>
+        </a>
+      )}
       {slug === 'lotte-world-theme-park-magic-island' && <p className="text-[11px] text-gray-500 dark:text-gray-400">{RIDE_WAIT_NOTE[lang]}</p>}
-      <p className="text-[11px] text-gray-400">{c.disclosure}</p>
+      {!ticketOnTop && <p className="text-[11px] text-gray-400">{c.disclosure}</p>}
       {ko && <p className="text-[11px] text-gray-400">{COUPANG_DISCLOSURE}</p>}
     </section>
   );

@@ -44,9 +44,11 @@ interface SpotLivePanelProps {
   name: string;
   sharePath: string;
   shareImageUrl: string;
+  /** Optional offer shown right under the score bar. */
+  offer?: React.ReactNode;
 }
 
-export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl }: SpotLivePanelProps) {
+export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl, offer }: SpotLivePanelProps) {
   const { t, lang } = useTranslation();
   const [metric, setMetric] = useState(initial);
   const [spots, setSpots] = useState<LiveSpotMetric[]>([]);
@@ -106,6 +108,8 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl 
           style={{ width: `${Math.min(100, Math.max(5, metric.currentScore))}%` }}
         />
       </div>
+
+      {offer}
 
       <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
         <span className="font-semibold">

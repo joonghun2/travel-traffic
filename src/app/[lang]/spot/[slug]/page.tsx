@@ -25,6 +25,8 @@ import BottomNav from '@/components/BottomNav';
 import SpotLivePanel from '@/components/SpotLivePanel';
 import AffiliateBox from '@/components/AffiliateBox';
 import AirportCard, { AIRPORT_SLUGS } from '@/components/AirportCard';
+import TicketButton from '@/components/TicketButton';
+import { TOP_TICKET_SLUG } from '@/lib/affiliate';
 import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
@@ -314,6 +316,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           name={name}
           sharePath={path}
           shareImageUrl={`${url}/og`}
+          offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
         />
 
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
