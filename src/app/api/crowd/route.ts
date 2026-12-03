@@ -5,13 +5,17 @@ import { getCrowdSnapshot } from '@/lib/crowdSnapshot';
 export const runtime = 'nodejs';
 // Run next to the Seoul API (Vercel Seoul region).
 export const preferredRegion = 'icn1';
-// The JSON is regenerated at most every 10 minutes to limit ISR writes
-// (Seoul publishes every 5 minutes, about 30 minutes behind). Visitors polling every minute are served from the CDN cache.
-export const revalidate = 600;
+// Never prerendered: a build-time copy holds only estimates and was served as the answer for minutes after each deploy.
+// The CDN keeps each answer for 10 minutes instead (Seoul publishes every 5 minutes, about 30 minutes behind),
+// so visitors polling every minute rarely reach the function and there are no ISR writes.
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
     const { spots, liveCount, fetchedAt, issue, keyCandidates } = await getCrowdSnapshot();
+    // Estimates (Seoul API down) and readings left over from a quiet period are kept for a minute only;
+    // the snapshot refreshes itself in the background meanwhile.
+    const fresh = liveCount > 0 && fetchedAt !== null && Date.now() - Date.parse(fetchedAt) < 15 * 60_000;
 
     return NextResponse.json(
       {
@@ -39,7 +43,7 @@ export async function GET() {
       },
       {
         headers: {
-          'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=600',
+          'Cache-Control': fresh ? 'public, s-maxage=600, stale-while-revalidate=600' : 'public, s-maxage=60',
           'Access-Control-Allow-Origin': '*',
         },
       }

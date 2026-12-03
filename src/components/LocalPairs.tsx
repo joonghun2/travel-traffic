@@ -71,7 +71,7 @@ export function LocalPairList({ pairs }: { pairs: PairView[] }) {
   const [levels, setLevels] = useState<Map<number, Level>>(new Map());
 
   useEffect(() => {
-    fetch('/api/crowd')
+    fetch('/api/crowd', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d) return;

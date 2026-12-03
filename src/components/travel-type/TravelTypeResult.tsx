@@ -52,7 +52,7 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
   const [liveBySlug, setLiveBySlug] = useState<Map<string, LiveSpotMetric> | null>(null);
 
   useEffect(() => {
-    fetch('/api/crowd')
+    fetch('/api/crowd', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setLiveBySlug(new Map((d.spots as LiveSpotMetric[]).map((s) => [getSpotSlug(s), s]))))
       .catch(() => {});
