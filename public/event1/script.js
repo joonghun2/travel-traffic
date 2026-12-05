@@ -199,6 +199,17 @@ let answers = []; // stores 'A' or 'B' for each answered question
 let currentLang = 'ko';
 let finalResultType = null;
 
+// Point the logo, "home" and "other tests" links at the site in the same language.
+function syncSiteLinks(lang) {
+    const prefix = (lang === 'en' || lang === 'ja') ? '/' + lang : '';
+    document.querySelectorAll('a[target="_top"]').forEach((a) => {
+        const base = a.dataset.base || a.getAttribute('href');
+        if (base !== '/' && base !== '/play') return;
+        a.dataset.base = base;
+        a.setAttribute('href', base === '/' ? (prefix || '/') : prefix + '/play');
+    });
+}
+
 function getBestLanguage() {
     const supported = ['ko', 'en', 'ja'];
     // Check URL param first (from shared links)
@@ -230,6 +241,7 @@ function initTest() {
     if (langSelector) {
         langSelector.value = currentLang;
     }
+    syncSiteLinks(currentLang);
 
     initStepDots();
     showAdByLang();
@@ -534,6 +546,7 @@ function shareInsta() {
 
 window.addEventListener('languageChanged', (e) => {
     currentLang = e.detail?.lang || e.detail || 'ko';
+    syncSiteLinks(currentLang);
     
     // Sync ads with the new language
     showAdByLang();

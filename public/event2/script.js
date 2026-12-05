@@ -1,3 +1,14 @@
+// Point the logo, "home" and "other tests" links at the site in the same language.
+function syncSiteLinks(lang) {
+    const prefix = (lang === 'en' || lang === 'ja') ? '/' + lang : '';
+    document.querySelectorAll('a[target="_top"]').forEach((a) => {
+        const base = a.dataset.base || a.getAttribute('href');
+        if (base !== '/' && base !== '/play') return;
+        a.dataset.base = base;
+        a.setAttribute('href', base === '/' ? (prefix || '/') : prefix + '/play');
+    });
+}
+
 (function () {
     let currentLang = 'ko';
     let currentCity = '';
@@ -26,9 +37,11 @@
         }
         currentLang = langParam;
         langSelector.value = currentLang;
+        syncSiteLinks(currentLang);
 
         langSelector.addEventListener('change', (e) => {
             currentLang = e.target.value;
+            syncSiteLinks(currentLang);
             applyTranslations();
             if (currentCity && !viewGateway.classList.contains('active')) {
                 if (viewQuestion.classList.contains('active')) renderQuestion();
@@ -76,6 +89,10 @@
         document.getElementById('share-btn-text').innerText = d.sharing.shareBtn;
         document.getElementById('restart-btn-text').innerText = d.sharing.restartBtn;
         document.getElementById('cta-text').innerText = d.result.cta;
+        const otherBtn = document.getElementById('other-tests-btn-text');
+        if (otherBtn) otherBtn.innerText = d.sharing.otherTestsBtn;
+        const logo = document.querySelector('.logo');
+        if (logo) logo.innerText = { ko: '트래블 트래픽', en: 'Travel Traffic', ja: 'トラベルトラフィック' }[currentLang] || 'Travel Traffic';
     }
 
     function switchView(viewId) {

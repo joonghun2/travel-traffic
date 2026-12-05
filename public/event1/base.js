@@ -15,7 +15,7 @@ const I18n = {
         } else {
             // 2. Auto detect browser language
             const browserLang = (navigator.language || navigator.userLanguage).split('-')[0].toLowerCase();
-            this.currentLang = supported.includes(browserLang) ? browserLang : 'ko';
+            this.currentLang = supported.includes(browserLang) ? browserLang : 'en';
         }
 
         // 2. Set selector value
