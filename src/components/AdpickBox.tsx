@@ -1,5 +1,5 @@
 import { KoreaCity } from '@/lib/affiliate';
-import { ADPICK, ADPICK_DISCLOSURE, mrtLinkFor } from '@/lib/adpick';
+import { ADPICK, ADPICK_DISCLOSURE, LOTTE_PRODUCTS, mrtLinkFor } from '@/lib/adpick';
 
 const CITY: Record<KoreaCity, string> = { seoul: '서울', jeju: '제주', busan: '부산' };
 
@@ -21,6 +21,35 @@ function Row({ href, subId, icon, title, sub }: { href: string; subId: string; i
   );
 }
 
+function ProductCards({ slug }: { slug: string }) {
+  return (
+    <div>
+      <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1">
+        {LOTTE_PRODUCTS.map((p) => (
+          <a
+            key={p.id}
+            href={p.href}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            data-sub-id={`adpick-mrt-card-${p.id}-${slug}`}
+            className="snap-start shrink-0 w-36 rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
+          >
+            {/* Plain img: the image comes straight from MyRealTrip's CDN, unedited (no Vercel image optimisation). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.image} alt={p.title} loading="lazy" className="w-full aspect-square object-cover bg-gray-100 dark:bg-gray-800" />
+            <span className="block p-2">
+              <span className="block text-xs font-bold leading-snug text-gray-800 dark:text-gray-100 line-clamp-2 min-h-[2.5em]">{p.title}</span>
+              <span className="block mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{p.price.toLocaleString('ko-KR')}원~</span>
+              <span className="block text-[11px] text-gray-500 dark:text-gray-400">마이리얼트립</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p className="mt-1 text-[11px] text-gray-400">가격은 2026년 12월 8일 기준이며 바뀔 수 있어요.</p>
+    </div>
+  );
+}
+
 /**
  * Korean pages only: Adpick links (MyRealTrip tours/tickets for Seoul, Trip.com hotels for every city).
  * The notice sits directly above the box and nowhere else on the page.
@@ -32,12 +61,13 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
       <p className="text-sm font-bold leading-relaxed text-blue-700 dark:text-blue-300">{ADPICK_DISCLOSURE}</p>
       <section className="p-4 rounded-3xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-2">
         <h2 className="text-sm font-bold text-gray-900 dark:text-white">[광고] 여행 예약</h2>
+        {mrt?.lotte && <ProductCards slug={slug} />}
         {mrt && (
           <Row
             href={mrt.href}
             subId={`adpick-mrt-${slug}`}
             icon="🎟️"
-            title={mrt.lotte ? '롯데월드 입장권·투어 보기' : '서울 투어·입장권 보기'}
+            title={mrt.lotte ? '롯데월드 상품 더 보기' : '서울 투어·입장권 보기'}
             sub="마이리얼트립"
           />
         )}
