@@ -3,7 +3,7 @@ import { LUGGAGE_STORAGE, YESIM_KOREA, klookSearchLink, withSubId } from '@/lib/
 
 // Shown near the top of airport pages (Gimpo): people checking an airport's crowd are arriving or
 // leaving, so the useful offers are getting into the city, data, and dropping bags. Foreign visitors
-// get Klook transfers and an eSIM; Korean visitors get luggage storage (Coupang items are in PackingCard).
+// get Klook transfers and an eSIM; Korean visitors get luggage storage.
 
 export const AIRPORT_SLUGS = new Set(['gimpo-airport']);
 

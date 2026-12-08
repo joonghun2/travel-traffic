@@ -8,8 +8,7 @@ interface BannerAdProps {
 }
 
 /**
- * 320x100 banner: Kakao AdFit on Korean pages, Travelpayouts links on other languages (see AdSlot).
- * - Unit: DAN-3AoY158moOHDzJXk
+ * 320x100 slot: Travelpayouts links on foreign-language pages, nothing on Korean ones (see AdSlot).
  */
 export default function BannerAd({ className = '' }: BannerAdProps) {
   return (

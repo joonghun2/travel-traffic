@@ -192,11 +192,6 @@ export default async function LangLayout({
             }, true);
           `}
         </Script>
-        {/* Kakao AdFit Script - lazyOnload */}
-        <Script
-          src="//t1.kakaocdn.net/kas/static/ba.min.js"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );

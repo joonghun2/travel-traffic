@@ -13,6 +13,7 @@ import DashboardHeader from '@/components/DashboardHeader';
 import BottomNav from '@/components/BottomNav';
 import ShareButton from '@/components/ShareButton';
 import AffiliateBox from '@/components/AffiliateBox';
+import AdpickBox from '@/components/AdpickBox';
 import SpotGuide from '@/components/SpotGuide';
 import { SPOT_SEO } from '@/data/spotSeo';
 
@@ -268,6 +269,7 @@ export default function ForecastSpotView({ spot, data, lang }: { spot: ForecastS
           ))}
         </section>
 
+        {lang === 'ko' && <AdpickBox slug={slug} city={spot.city} />}
         <AffiliateBox lang={lang} name={name} enName={spot.name.en} slug={slug} city={spot.city} />
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">

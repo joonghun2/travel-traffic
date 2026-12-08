@@ -17,7 +17,8 @@ import SpotSheet from './SpotSheet';
 
 const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
 
-// Kakao AdFit units shown with the spot card: 300x250 beside it on PC, 320x100 under it on mobile.
+// Travel links shown with the spot card on foreign-language pages: beside it on PC, under it on mobile.
+// (Old Kakao AdFit unit ids; Korean pages show no ad here since 2026-12-08.)
 const AD_UNIT_PC = 'DAN-dtTgaQki8TeayQUI';
 const AD_UNIT_MOBILE = 'DAN-3AoY158moOHDzJXk';
 
@@ -460,7 +461,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
               className="hidden lg:block absolute bottom-6 left-4 z-20 w-80 rounded-2xl"
             />
           )}
-          {selected && isDesktop && (
+          {selected && isDesktop && lang !== 'ko' && (
             <aside
               aria-label="AD"
               className="absolute bottom-6 left-[21.5rem] z-20 w-[300px] rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl"
@@ -517,7 +518,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
       {selected && (
         <div className="lg:hidden fixed left-0 right-0 bottom-16 z-30">
           <SpotSheet spot={selected} distanceKm={distances?.get(selected.id)} onClose={() => setSelectedId(null)} className="rounded-t-3xl" />
-          {isDesktop === false && (
+          {isDesktop === false && lang !== 'ko' && (
             <aside aria-label="AD" className="bg-white dark:bg-gray-900 border-x border-gray-200 dark:border-gray-800 flex justify-center py-1">
               <AdSlot unit={AD_UNIT_MOBILE} width="320" height="100" query={selected.name} subId={`map-${selected.id}`} />
             </aside>

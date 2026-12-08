@@ -261,7 +261,7 @@ export default function PlayPage() {
           </p>
         </div>
 
-        {/* Kakao AdFit 300x250 */}
+        {/* Travel links (foreign-language pages only) */}
         <div className="mt-6">
           <AdSlot unit="DAN-1KAy0L6HlzeWlDlY" width="300" height="250" query="Seoul" subId="play-hub" />
         </div>

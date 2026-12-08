@@ -399,7 +399,7 @@ export default function ListPage() {
           onRequestLocation={handleRequestLocation}
         />
 
-        {/* Horizontal Banner Ad (Kakao AdFit 320x100) */}
+        {/* Banner slot: travel links on foreign-language pages, empty on Korean */}
         <div className="my-4 flex justify-center w-full">
           <BannerAd />
         </div>

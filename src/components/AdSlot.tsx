@@ -1,11 +1,8 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useTranslation } from '@/lib/i18n/context';
 import { YESIM_KOREA, klookSearchLink, withSubId } from '@/lib/affiliate';
 import { Lang } from '@/types';
-
-const KakaoAdfitBanner = dynamic(() => import('./KakaoAdfitBanner'), { ssr: false });
 
 type ForeignLang = Exclude<Lang, 'ko'>;
 
@@ -44,8 +41,8 @@ const linkCls =
   'flex items-center justify-between gap-3 p-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-blue-300 dark:hover:border-blue-600 transition-colors text-left';
 
 interface AdSlotProps {
-  /** Kakao AdFit unit shown to Korean visitors. */
-  unit: string;
+  /** Old Kakao AdFit unit id; unused since Kakao ads were removed (2026-12-08). */
+  unit?: string;
   width: string;
   height: string;
   /** English search term for the Klook link shown to foreign-language visitors, e.g. "Seoul food tour". */
@@ -56,12 +53,12 @@ interface AdSlotProps {
 }
 
 /**
- * One ad placement that follows the page language: Korean pages show Kakao AdFit, other languages
- * show Travelpayouts links (Klook tours for `query`, plus a Yesim Korea eSIM) in roughly the same space.
+ * One ad placement for foreign-language pages: Travelpayouts links (Klook tours for `query`, plus a Yesim Korea eSIM) in roughly the same space.
  */
-export default function AdSlot({ unit, width, height, query, subId, className = '' }: AdSlotProps) {
+export default function AdSlot({ height, query, subId, className = '' }: AdSlotProps) {
   const { lang } = useTranslation();
-  if (lang === 'ko') return <KakaoAdfitBanner unit={unit} width={width} height={height} className={className} />;
+  // Korean pages: no banner (Kakao AdFit removed 2026-12-08; Korean ads are the Adpick box on spot pages).
+  if (lang === 'ko') return null;
 
   const text = TEXT[lang as ForeignLang] ?? TEXT.en;
   const compact = Number(height) < 150;

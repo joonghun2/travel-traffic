@@ -31,7 +31,7 @@ import { TOP_TICKET_SLUG } from '@/lib/affiliate';
 import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
-import PackingCard from '@/components/PackingCard';
+import AdpickBox from '@/components/AdpickBox';
 import { getSeoulKtoForecast, hasSeoulKtoForecast } from '@/lib/seoulKtoForecast';
 import ForecastSpotView from '@/components/city/ForecastSpotView';
 import { getAllForecastSlugs, getForecastSpotBySlug } from '@/lib/forecastSpots';
@@ -324,7 +324,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
         {goingToday && <GoingTodayCard lang={lang} days={ktoDays} slug={getSpotSlug(spot)} />}
         {goingToday && lang === 'ko' && (
-          <PackingCard slug={getSpotSlug(spot)} category={spot.category} />
+          <AdpickBox slug={getSpotSlug(spot)} />
         )}
         {goingToday && <QueueTestCard lang={lang} />}
         {hasCourse(getSpotSlug(spot)) && (
@@ -341,7 +341,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         {lang === 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {seo && <SpotGuide seo={seo} lang={lang} />}
         {lang === 'ko' && !goingToday && (
-          <PackingCard slug={getSpotSlug(spot)} category={spot.category} />
+          <AdpickBox slug={getSpotSlug(spot)} />
         )}
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-3 text-sm">
