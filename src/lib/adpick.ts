@@ -7,12 +7,6 @@ export const ADPICK = {
   mrtLotteWorld: 'https://bitl.bz/E0lpvr',
   /** MyRealTrip search "서울" — tours, tickets, activities. */
   mrtSeoul: 'https://bitl.bz/21c8Fp',
-  /** Trip.com Seoul hotel list. */
-  tripHotels: {
-    seoul: 'https://bitl.bz/DZ34eE',
-    jeju: 'https://bitl.bz/ernrRS',
-    busan: 'https://bitl.bz/5X1Ugj',
-  } satisfies Record<KoreaCity, string>,
 };
 
 /** Lotte World product cards (MyRealTrip via Adpick, links made 2026-12-08). Prices as of that day. */
@@ -26,6 +20,14 @@ export const LOTTE_PRODUCTS: AdpickProduct[] = [
   { id: '6116971', title: '롯데월드 아이스링크', price: 19000, image: `${MRT_IMG}/2026/10/19/yD2s/RN8hlEjuT6?width=480&quality=75`, href: 'https://bitl.bz/BC3GzM' },
 ];
 
+/** Trip.com hotel lists, Trip.com Affiliate direct (approved 2026-12-09); trip_sub1 tells the city apart. */
+const TRIP = 'Allianceid=11659089&SID=338012711&trip_sub3=D21995283';
+export const TRIP_HOTELS: Record<KoreaCity, string> = {
+  seoul: `https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&${TRIP}&trip_sub1=cephotelseoul`,
+  jeju: `https://www.trip.com/hotels/list?city=737&display=Jeju%20City&optionId=737&optionType=City&optionName=Jeju%20City&${TRIP}&trip_sub1=cephoteljeju`,
+  busan: `https://www.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&${TRIP}&trip_sub1=cephotelbusan`,
+};
+
 const LOTTE_SLUGS = new Set(['lotte-world-theme-park-magic-island', 'jamsil-lotte-world-mall-seokchon-lake']);
 
 /** The MyRealTrip link for a Seoul spot: Lotte World pages get the Lotte World search, others Seoul. */
@@ -35,4 +37,4 @@ export function mrtLinkFor(slug: string): { href: string; lotte: boolean } {
 }
 
 /** Required notice (공정위 표시), shown only directly above the Adpick box. */
-export const ADPICK_DISCLOSURE = '아래 광고는 애드픽 제휴 활동의 일환으로, 이를 통해 구매하시면 일정액의 수수료를 제공받습니다.';
+export const ADPICK_DISCLOSURE = '아래 광고는 애드픽·트립닷컴 제휴 활동의 일환으로, 이를 통해 구매하시면 일정액의 수수료를 제공받습니다.';

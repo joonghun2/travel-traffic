@@ -1,5 +1,5 @@
 import { KoreaCity } from '@/lib/affiliate';
-import { ADPICK, ADPICK_DISCLOSURE, LOTTE_PRODUCTS, mrtLinkFor } from '@/lib/adpick';
+import { ADPICK_DISCLOSURE, LOTTE_PRODUCTS, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
 
 const CITY: Record<KoreaCity, string> = { seoul: '서울', jeju: '제주', busan: '부산' };
 
@@ -51,7 +51,7 @@ function ProductCards({ slug }: { slug: string }) {
 }
 
 /**
- * Korean pages only: Adpick links (MyRealTrip tours/tickets for Seoul, Trip.com hotels for every city).
+ * Korean pages only: Adpick links (MyRealTrip tours/tickets for Seoul) and Trip.com Affiliate hotel links for every city.
  * The notice sits directly above the box and nowhere else on the page.
  */
 export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city?: KoreaCity }) {
@@ -72,8 +72,8 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
           />
         )}
         <Row
-          href={ADPICK.tripHotels[city]}
-          subId={`adpick-hotel-${slug}`}
+          href={TRIP_HOTELS[city]}
+          subId={`trip-hotel-${slug}`}
           icon="🏨"
           title={`${CITY[city]} 호텔 찾기`}
           sub="트립닷컴"
