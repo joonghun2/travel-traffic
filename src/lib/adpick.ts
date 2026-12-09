@@ -24,7 +24,8 @@ export const LOTTE_PRODUCTS: AdpickProduct[] = [
 const TRIP = 'Allianceid=11659089&SID=338012711&trip_sub3=D21995283';
 export const TRIP_HOTELS: Record<KoreaCity, string> = {
   seoul: `https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&${TRIP}&trip_sub1=cephotelseoul`,
-  jeju: `https://www.trip.com/hotels/list?city=737&display=Jeju%20City&optionId=737&optionType=City&optionName=Jeju%20City&${TRIP}&trip_sub1=cephoteljeju`,
+  // Whole Jeju Island (Jeju City + Seogwipo), not just Jeju City.
+  jeju: `https://www.trip.com/hotels/list?provinceId=11176&districtId=297&countryId=42&destName=Jeju%20Island&searchWord=Jeju%20Island&searchType=S&optionId=297&${TRIP}&trip_sub1=cephoteljeju`,
   busan: `https://www.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&${TRIP}&trip_sub1=cephotelbusan`,
 };
 
