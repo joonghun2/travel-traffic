@@ -18,7 +18,9 @@ interface Ad {
 
 function pickAd(lang: Lang, city: CityId, slug: string, spotId: number): Ad {
   const subId = `map-${spotId}`;
-  if (lang === 'ko') {
+  // Korean: half the spots show Klook, half Adpick (by spot id), so the two can be compared by sub_id.
+  // Klook is the only partner with bookings so far: Korean visitors who click it book trips abroad later.
+  if (lang === 'ko' && spotId % 2 === 1) {
     const p = LOTTE_PRODUCTS[spotId % LOTTE_PRODUCTS.length];
     return { href: p.href, subId: `adpick-map-${p.id}-${slug}`, image: p.image, title: p.title, sub: `${p.price.toLocaleString('ko-KR')}원~ · 마이리얼트립` };
   }
@@ -26,12 +28,12 @@ function pickAd(lang: Lang, city: CityId, slug: string, spotId: number): Ad {
   const ad =
     KLOOK_IMAGE_ADS.find((a) => a.slug === slug) ??
     (city === 'busan' ? KLOOK_IMAGE_ADS.find((a) => a.slug === 'lotte-world-adventure-busan')! : seoul[spotId % seoul.length]);
-  return { href: klookActivityLink(ad.slug, lang, subId), subId: `klook-map-${ad.slug}`, image: ad.image, title: ad.title, sub: KLOOK_CTA[lang] };
+  return { href: klookActivityLink(ad.slug, lang, subId), subId: `klook-map-${ad.slug}`, image: ad.image, title: lang === 'ko' ? ad.ko : ad.title, sub: KLOOK_CTA[lang] };
 }
 
 /**
  * Picture ad beside (PC) or under (mobile) the map spot card, like the old Kakao banner:
- * Korean → an Adpick (MyRealTrip) product, other languages → a Klook product.
+ * Korean → Klook or an Adpick (MyRealTrip) product by spot, other languages → a Klook product.
  */
 export default function MapImageAd({ lang, city, slug, spotId, compact = false }: { lang: Lang; city: CityId; slug: string; spotId: number; compact?: boolean }) {
   const ad = pickAd(lang, city, slug, spotId);
