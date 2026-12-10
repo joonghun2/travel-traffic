@@ -57,10 +57,11 @@ function ProductCards({ slug }: { slug: string }) {
 export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city?: KoreaCity }) {
   const mrt = city === 'seoul' ? mrtLinkFor(slug) : null;
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-bold leading-relaxed text-blue-700 dark:text-blue-300">{ADPICK_DISCLOSURE}</p>
+    <div>
       <section className="p-4 rounded-3xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-2">
-        <h2 className="text-sm font-bold text-gray-900 dark:text-white">[광고] 여행 예약</h2>
+        <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+          [광고] 여행 예약 <span className="text-xs font-medium text-gray-500 dark:text-gray-400">· {ADPICK_DISCLOSURE}</span>
+        </h2>
         {mrt?.lotte && <ProductCards slug={slug} />}
         {mrt && (
           <Row

@@ -37,5 +37,5 @@ export function mrtLinkFor(slug: string): { href: string; lotte: boolean } {
   return { href: lotte ? ADPICK.mrtLotteWorld : ADPICK.mrtSeoul, lotte };
 }
 
-/** Required notice (공정위 표시), shown only directly above the Adpick box. */
-export const ADPICK_DISCLOSURE = '아래 광고는 애드픽·트립닷컴 제휴 활동의 일환으로, 이를 통해 구매하시면 일정액의 수수료를 제공받습니다.';
+/** 공정위 추천·보증 표시: the shortest form that still says it's an ad and that we earn a commission. Sits in the box's own title. */
+export const ADPICK_DISCLOSURE = '구매 시 수수료를 받아요';

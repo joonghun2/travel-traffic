@@ -4,8 +4,7 @@ import { CityId, Lang } from '@/types';
 import { LOTTE_PRODUCTS } from '@/lib/adpick';
 import { KLOOK_IMAGE_ADS, klookActivityLink } from '@/lib/affiliate';
 
-/** Required on Korean pages (공정위 추천·보증 표시); the only notice, right above the ad. */
-const KO_NOTICE = '애드픽 제휴 광고로, 구매 시 수수료를 받아요.';
+// A banner that is plainly an ad: the label on the picture is the disclosure (no extra sentence).
 const AD_LABEL: Record<Lang, string> = { ko: '광고', en: 'Ad', ja: '広告', 'zh-cn': '广告', 'zh-tw': '廣告' };
 const KLOOK_CTA: Record<Lang, string> = { ko: 'Klook에서 보기', en: 'Book on Klook', ja: 'Klookで見る', 'zh-cn': '在 Klook 预订', 'zh-tw': '在 Klook 預訂' };
 
@@ -67,7 +66,6 @@ export default function MapImageAd({ lang, city, slug, spotId, compact = false }
   );
   return (
     <div>
-      {lang === 'ko' && <p className={`text-[11px] font-bold text-blue-700 dark:text-blue-300 ${compact ? 'text-center pb-1' : 'px-3 pt-2'}`}>{KO_NOTICE}</p>}
       {link}
     </div>
   );
