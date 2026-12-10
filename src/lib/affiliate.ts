@@ -39,16 +39,36 @@ export const TOP_TICKET_SLUG = 'lotte-world-theme-park-magic-island';
 
 /** Klook product pictures (each activity's own share image) for the image ad beside the map card. */
 const KLOOK_IMG = (path: string) => `https://res.klook.com/images/w_600,h_315,c_fill,q_65/w_60,x_12,y_12,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/${path}`;
-export const KLOOK_IMAGE_ADS = [
-  { slug: 'lotte-world-theme-park-magic-island', title: 'Lotte World Ticket in Seoul', ko: '롯데월드 입장권', image: KLOOK_IMG('q71cmvopjaxnvlrrhm5v/Lotte%20World%20Ticket%20in%20Seoul.jpg') },
-  { slug: 'jamsil-lotte-world-mall-seokchon-lake', title: 'Seoul Sky Lotte World Tower Ticket', ko: '서울스카이 전망대 입장권', image: KLOOK_IMG('y58omd1uw0dagq1s0d5a/Seoul%20Sky%20Lotte%20World%20Tower%20Ticket.jpg') },
-  { slug: 'n-seoul-tower-namsan-park', title: 'N Seoul Tower Observatory Ticket', ko: 'N서울타워 전망대 입장권', image: KLOOK_IMG('xui9hudopofmrcgtfasl/N%20Seoul%20Tower%20Observatory%20Ticket.jpg') },
-  { slug: 'lotte-world-adventure-busan', title: 'Busan Lotte World Ticket', ko: '부산 롯데월드 입장권', image: KLOOK_IMG('cahbjgeurnejj1zvk4uh/Busan%20Lotte%20World%20Ticket.jpg') },
-] as const;
 
-/** Klook activity page for one of the KLOOK_IMAGE_ADS products, tracked to this account. */
-export const klookActivityLink = (slug: string, lang: Lang, subId: string) =>
-  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${KLOOK_ACTIVITY[slug]}/`, subId);
+export interface KlookImageAd {
+  /** Klook activity path, e.g. 251-lotte-world-seoul. */
+  activity: string;
+  title: string;
+  /** Korean title, or null when the product has no Korean Klook page (then it is never shown in Korean). */
+  ko: string | null;
+  image: string;
+}
+
+/**
+ * Picture ads matched to the kind of spot (checked on klook.com 2026-12-10): the spot's own ticket where
+ * there is one, otherwise the product that fits the place (hanbok at palaces, a cruise on the Han river…).
+ */
+export const KLOOK_ADS = {
+  lotteWorld: { activity: KLOOK_ACTIVITY['lotte-world-theme-park-magic-island'], title: 'Lotte World Ticket in Seoul', ko: '롯데월드 입장권', image: KLOOK_IMG('q71cmvopjaxnvlrrhm5v/Lotte%20World%20Ticket%20in%20Seoul.jpg') },
+  seoulSky: { activity: KLOOK_ACTIVITY['jamsil-lotte-world-mall-seokchon-lake'], title: 'Seoul Sky Lotte World Tower Ticket', ko: '서울스카이 전망대 입장권', image: KLOOK_IMG('y58omd1uw0dagq1s0d5a/Seoul%20Sky%20Lotte%20World%20Tower%20Ticket.jpg') },
+  nSeoulTower: { activity: KLOOK_ACTIVITY['n-seoul-tower-namsan-park'], title: 'N Seoul Tower Observatory Ticket', ko: 'N서울타워 전망대 입장권', image: KLOOK_IMG('xui9hudopofmrcgtfasl/N%20Seoul%20Tower%20Observatory%20Ticket.jpg') },
+  busanLotteWorld: { activity: KLOOK_ACTIVITY['lotte-world-adventure-busan'], title: 'Busan Lotte World Ticket', ko: '부산 롯데월드 입장권', image: KLOOK_IMG('cahbjgeurnejj1zvk4uh/Busan%20Lotte%20World%20Ticket.jpg') },
+  hanbok: { activity: '901-hanbok-rental-experience-seoul', title: 'Hanbok Rental near Gyeongbokgung Palace', ko: '경복궁 한복 대여 (원데이한복)', image: KLOOK_IMG('fwrhg02wte1ekaqv8phw/Seoul%20Hanbok%20Rental%20near%20Gyeongbokgung%20Palace%20by%20Oneday%20Hanbok.jpg') },
+  hanRiverCruise: { activity: '6874-eland-han-river-cruise-seoul', title: 'Yeouido Eland Hangang River Cruise', ko: '여의도 이랜드 한강유람선', image: KLOOK_IMG('ptfpx8ucmhx773q6igvp/Seoul%20Yeouido%20Eland%20Hangang%20River%20Cruise.jpg') },
+  marketFoodTour: { activity: '87680-seoul-food-tour', title: 'Gwangjang Market Street Food Experience', ko: null, image: KLOOK_IMG('eotahec5s2qqotsybfsv/Gwangjang%20Market%20Half-Day%20Street%20Food%20Experience%20with%20Souvenir.jpg') },
+  cityTourBus: { activity: '87163-seoul-city-tour-bus-seoul-trip-center-palaces-course-hop-on-hop-off-bus-tour-seoul', title: 'Seoul City Tour Bus (Hop-On Hop-Off)', ko: '서울 시티투어 버스 (도심고궁남산 코스)', image: KLOOK_IMG('f9674uc1u1gisup8a6eq/Seoul%20City%20Tour%20Bus%20Downtown%20Palace%20Namsan%20Hop-On%20Hop-Off%20Tours%20.jpg') },
+  busanSkyCapsule: { activity: '133293-haeundae-blueline-park-ticket-in-busan', title: 'Haeundae Blueline Park Sky Capsule & Beach Train', ko: '해운대 블루라인파크 스카이캡슐 & 해변열차', image: KLOOK_IMG('iewij5wcrmvdefurbnuv/Busan%20Haeundae%20Blueline%20Park%20Sky%20Capsule%20%26%20Beach%20Train%20Voucher.jpg') },
+  jejuDayTour: { activity: '346-eastern-jeju-discovery-jeju', title: 'Jeju Day Tour: UNESCO Sites, No Shopping', ko: '제주 1일 투어 (유네스코 유적지 & 노쇼핑)', image: KLOOK_IMG('t0tey9ql5ahql0jk3hej/Jeju%20Day%20Tour%20for%20First-Time%20Visitors%20%7C%20UNESCO%20Sites%20%26%20No%20Shopping.jpg') },
+} satisfies Record<string, KlookImageAd>;
+
+/** A Klook activity page in the visitor's language, tracked to this account. */
+export const klookAdLink = (ad: KlookImageAd, lang: Lang, subId: string) =>
+  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${ad.activity}/`, subId);
 
 export const hasKlookProduct = (slug: string) => slug in KLOOK_ACTIVITY;
 

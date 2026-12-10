@@ -464,7 +464,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
               aria-label="AD"
               className="absolute bottom-6 left-[21.5rem] z-20 w-[300px] rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl"
             >
-              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} />
+              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} category={selected.category} />
             </aside>
           )}
           {!selected && (
@@ -518,7 +518,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
           <SpotSheet spot={selected} distanceKm={distances?.get(selected.id)} onClose={() => setSelectedId(null)} className="rounded-t-3xl" />
           {isDesktop === false && (
             <aside aria-label="AD" className="bg-white dark:bg-gray-900 border-x border-gray-200 dark:border-gray-800 px-3 py-2">
-              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} compact />
+              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} category={selected.category} compact />
             </aside>
           )}
         </div>
