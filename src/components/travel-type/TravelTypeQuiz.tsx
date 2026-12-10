@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import { useTranslation } from '@/lib/i18n/context';
 import { QUESTIONS, STATS, TEST_PATH, cardArt, decodeAnswers, encodeAnswers, loc, resultPath, scoreAnswers, tt, typeOf } from '@/lib/travelType';
+
+const QuizPictureAd = dynamic(() => import('./QuizPictureAd'), { ssr: false });
 
 export const OWN_RESULT_KEY = 'cep_travel_type';
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -183,6 +186,7 @@ export default function TravelTypeQuiz() {
       <a href={localePath(`${TEST_PATH}/types`)} className="block text-sm font-bold text-violet-600 hover:underline">
         {tt('allTypes', lang)} →
       </a>
+      <QuizPictureAd lang={lang} />
     </div>
   );
 }

@@ -28,7 +28,7 @@ function matchKlook(slug: string, city: CityId, category: Exclude<SpotCategory, 
   return KLOOK_ADS.cityTourBus;
 }
 
-interface Ad {
+export interface Ad {
   href: string;
   subId: string;
   image: string;
@@ -44,10 +44,14 @@ function pickAd(lang: Lang, city: CityId, slug: string, spotId: number, category
   }
   let ad = matchKlook(slug, city, category);
   if (lang === 'ko' && !ad.ko) ad = KLOOK_ADS.cityTourBus;
-  const key = ad.activity.split('-')[0];
+  return klookPicture(ad, lang, `map-${spotId}`, `klook-map-${ad.activity.split('-')[0]}-${slug}`);
+}
+
+/** A Klook product as a picture ad: `tpSubId` goes to Travelpayouts, `subId` to GA. */
+export function klookPicture(ad: KlookImageAd, lang: Lang, tpSubId: string, subId: string): Ad {
   return {
-    href: klookAdLink(ad, lang, `map-${spotId}`),
-    subId: `klook-map-${key}-${slug}`,
+    href: klookAdLink(ad, lang, tpSubId),
+    subId,
     image: ad.image,
     title: lang === 'ko' ? ad.ko ?? ad.title : ad.title,
     sub: KLOOK_CTA[lang],
@@ -73,7 +77,13 @@ export default function MapImageAd({
   category: Exclude<SpotCategory, 'all'>;
   compact?: boolean;
 }) {
-  const ad = pickAd(lang, city, slug, spotId, category);
+  return <PictureAd ad={pickAd(lang, city, slug, spotId, category)} lang={lang} compact={compact} />;
+}
+
+/** The picture ad itself: the 광고/Ad label on the picture is the whole disclosure. */
+export function PictureAd({ ad, lang, compact = false, alwaysLight = false }: { ad: Ad; lang: Lang; compact?: boolean; /** For pages that stay light in dark mode. */ alwaysLight?: boolean }) {
+  const titleCls = alwaysLight ? 'text-slate-900' : 'text-gray-900 dark:text-white';
+  const subCls = alwaysLight ? 'text-slate-500' : 'text-gray-500 dark:text-gray-400';
   const label = (
     <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-bold">{AD_LABEL[lang]}</span>
   );
@@ -86,8 +96,8 @@ export default function MapImageAd({
         {label}
       </span>
       <span className="min-w-0">
-        <span className="block text-sm font-bold text-gray-900 dark:text-white line-clamp-2">{ad.title}</span>
-        <span className="block text-xs text-gray-500 dark:text-gray-400">{ad.sub}</span>
+        <span className={`block text-sm font-bold line-clamp-2 ${titleCls}`}>{ad.title}</span>
+        <span className={`block text-xs ${subCls}`}>{ad.sub}</span>
       </span>
     </a>
   ) : (
@@ -98,8 +108,8 @@ export default function MapImageAd({
         {label}
       </span>
       <span className="block p-3">
-        <span className="block text-sm font-bold text-gray-900 dark:text-white line-clamp-2">{ad.title}</span>
-        <span className="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">{ad.sub}</span>
+        <span className={`block text-sm font-bold line-clamp-2 ${titleCls}`}>{ad.title}</span>
+        <span className={`block text-xs mt-0.5 ${subCls}`}>{ad.sub}</span>
       </span>
     </a>
   );
