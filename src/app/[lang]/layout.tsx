@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { Geist, Geist_Mono } from 'next/font/google';
@@ -192,6 +193,8 @@ export default async function LangLayout({
             }, true);
           `}
         </Script>
+        {/* Vercel Web Analytics: cookieless page views, see the project's Analytics tab. */}
+        <Analytics />
       </body>
     </html>
   );
