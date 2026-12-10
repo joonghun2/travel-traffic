@@ -1,13 +1,48 @@
 // Satori (next/og) has no CJK glyphs, so fetch Google Fonts subsets that
 // contain only the characters an image draws.
+//
+// The build prerenders ~2,400 of these images at once; that many parallel requests to Google
+// sometimes time out (ETIMEDOUT) and failed whole deploys. So requests go a few at a time,
+// each with a time limit, and a failed one is tried again.
+const MAX_PARALLEL = 6;
+const TRIES = 4;
+const TIMEOUT_MS = 15_000;
+
+let running = 0;
+const waiting: (() => void)[] = [];
+
+async function limited<T>(job: () => Promise<T>): Promise<T> {
+  if (running >= MAX_PARALLEL) await new Promise<void>((go) => waiting.push(go));
+  running++;
+  try {
+    return await job();
+  } finally {
+    running--;
+    waiting.shift()?.();
+  }
+}
+
+async function fetchWithRetry(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await limited(() => fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) }));
+      if (res.ok) return res;
+      if (attempt >= TRIES || res.status < 500) return res;
+    } catch (e) {
+      if (attempt >= TRIES) throw e;
+    }
+    await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+  }
+}
+
 async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer | null> {
   try {
     const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`)
+      await fetchWithRetry(`https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`)
     ).text();
     const src = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
     if (!src) return null;
-    return await (await fetch(src)).arrayBuffer();
+    return await (await fetchWithRetry(src)).arrayBuffer();
   } catch {
     return null;
   }
