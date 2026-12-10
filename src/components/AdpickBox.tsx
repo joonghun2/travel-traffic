@@ -1,5 +1,5 @@
 import { KoreaCity } from '@/lib/affiliate';
-import { ADPICK_DISCLOSURE, LOTTE_PRODUCTS, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
+import { LOTTE_PRODUCTS, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
 
 const CITY: Record<KoreaCity, string> = { seoul: '서울', jeju: '제주', busan: '부산' };
 
@@ -59,9 +59,7 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
   return (
     <div>
       <section className="p-4 rounded-3xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-2">
-        <h2 className="text-sm font-bold text-gray-900 dark:text-white">
-          [광고] 여행 예약 <span className="text-xs font-medium text-gray-500 dark:text-gray-400">· {ADPICK_DISCLOSURE}</span>
-        </h2>
+        <h2 className="text-sm font-bold text-gray-900 dark:text-white">[광고] 여행 예약</h2>
         {mrt?.lotte && <ProductCards slug={slug} />}
         {mrt && (
           <Row

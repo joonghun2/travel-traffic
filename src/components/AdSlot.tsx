@@ -12,28 +12,28 @@ const TEXT: Record<ForeignLang, { klook: string; klookSub: string; esim: string;
     klookSub: 'Skip-the-line deals on Klook',
     esim: 'Korea eSIM',
     esimSub: 'Data the moment you land, install by QR (Yesim)',
-    disclosure: 'Affiliate links: we may earn a small commission at no extra cost to you.',
+    disclosure: 'Ad',
   },
   ja: {
     klook: '{q}のツアー・チケット',
     klookSub: 'Klookでお得に予約',
     esim: '韓国旅行用eSIM',
     esimSub: '到着後すぐ使える（Yesim）',
-    disclosure: 'アフィリエイトリンクです。料金は変わりません。',
+    disclosure: '広告',
   },
   'zh-cn': {
     klook: '{q} 门票与一日游',
     klookSub: '在 Klook 比较优惠',
     esim: '韩国旅行 eSIM',
     esimSub: '落地即可上网（Yesim）',
-    disclosure: '推广链接：本站可能获得少量佣金，价格不变。',
+    disclosure: '广告',
   },
   'zh-tw': {
     klook: '{q} 門票與一日遊',
     klookSub: '在 Klook 比較優惠',
     esim: '韓國旅行 eSIM',
     esimSub: '落地即可上網（Yesim）',
-    disclosure: '推廣連結：本站可能獲得少量佣金，價格不變。',
+    disclosure: '廣告',
   },
 };
 

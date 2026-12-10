@@ -7,11 +7,11 @@ import { TOP_TICKET_SLUG, klookSpotLink } from '@/lib/affiliate';
 // need next (Lotte World: about half of all page views). GoingTodayCard leaves its own ticket row out there.
 
 const COPY: Record<Lang, { title: string; sub: string; disclosure: string }> = {
-  ko: { title: '롯데월드 입장권 가격 보기', sub: 'Klook에서 날짜별 가격 확인', disclosure: '제휴 링크예요. 예약하시면 사이트가 작은 수수료를 받지만, 가격은 똑같아요.' },
-  en: { title: 'See Lotte World ticket prices', sub: 'Check your date on Klook', disclosure: 'Affiliate link: we may earn a small commission at no extra cost to you.' },
-  ja: { title: 'ロッテワールドのチケット料金を見る', sub: 'Klookで日付ごとの料金を確認', disclosure: 'アフィリエイトリンクです。当サイトに手数料が入ることがありますが、料金は変わりません。' },
-  'zh-cn': { title: '查看乐天世界门票价格', sub: '在 Klook 查看所选日期', disclosure: '推广链接：本站可能获得少量佣金，价格不变。' },
-  'zh-tw': { title: '查看樂天世界門票價格', sub: '在 Klook 查看所選日期', disclosure: '推廣連結：本站可能獲得少量佣金，價格不變。' },
+  ko: { title: '롯데월드 입장권 가격 보기', sub: 'Klook에서 날짜별 가격 확인', disclosure: '광고' },
+  en: { title: 'See Lotte World ticket prices', sub: 'Check your date on Klook', disclosure: 'Ad' },
+  ja: { title: 'ロッテワールドのチケット料金を見る', sub: 'Klookで日付ごとの料金を確認', disclosure: '広告' },
+  'zh-cn': { title: '查看乐天世界门票价格', sub: '在 Klook 查看所选日期', disclosure: '广告' },
+  'zh-tw': { title: '查看樂天世界門票價格', sub: '在 Klook 查看所選日期', disclosure: '廣告' },
 };
 
 export default function TicketButton({ lang }: { lang: Lang }) {

@@ -37,5 +37,3 @@ export function mrtLinkFor(slug: string): { href: string; lotte: boolean } {
   return { href: lotte ? ADPICK.mrtLotteWorld : ADPICK.mrtSeoul, lotte };
 }
 
-/** 공정위 추천·보증 표시: the shortest form that still says it's an ad and that we earn a commission. Sits in the box's own title. */
-export const ADPICK_DISCLOSURE = '구매 시 수수료를 받아요';

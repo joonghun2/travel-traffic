@@ -25,7 +25,7 @@ const TEXT: Record<Lang, Text> = {
     car: { title: '', sub: '' },
     esim: { title: '', sub: '' },
     airport: { seoul: '인천공항', busan: '김해공항', jeju: '제주공항' },
-    disclosure: '제휴 링크예요. 예약하시면 사이트 운영에 작은 수수료가 들어오지만, 가격은 똑같아요.',
+    disclosure: '광고',
   },
   en: {
     title: 'Plan your visit',
@@ -36,7 +36,7 @@ const TEXT: Record<Lang, Text> = {
     car: { title: 'Rent a car in Jeju', sub: 'Most of Jeju is easiest by car (Localrent)' },
     esim: { title: 'Korea eSIM: set it up before you fly', sub: 'Data works the moment you land, install by QR (Yesim)' },
     airport: { seoul: 'Incheon Airport', busan: 'Gimhae Airport', jeju: 'Jeju Airport' },
-    disclosure: 'Affiliate links: we may earn a small commission at no extra cost to you.',
+    disclosure: 'Ad',
   },
   ja: {
     title: '旅の準備',
@@ -47,7 +47,7 @@ const TEXT: Record<Lang, Text> = {
     car: { title: '済州島でレンタカー', sub: '済州は車での移動が便利（Localrent）' },
     esim: { title: '韓国eSIM：出発前に設定', sub: '着陸した瞬間からネットが使える・QRで簡単設定（Yesim）' },
     airport: { seoul: '仁川空港', busan: '金海空港', jeju: '済州空港' },
-    disclosure: 'アフィリエイトリンクです。ご予約で当サイトに手数料が入ることがありますが、料金は変わりません。',
+    disclosure: '広告',
   },
   'zh-cn': {
     title: '行程准备',
@@ -58,7 +58,7 @@ const TEXT: Record<Lang, Text> = {
     car: { title: '济州岛租车', sub: '济州自驾最方便（Localrent）' },
     esim: { title: '韩国 eSIM：出发前设置好', sub: '落地即可上网，扫码安装，无需换卡（Yesim）' },
     airport: { seoul: '仁川机场', busan: '金海机场', jeju: '济州机场' },
-    disclosure: '本页含推广链接：通过链接预订，本站可能获得少量佣金，价格不变。',
+    disclosure: '广告',
   },
   'zh-tw': {
     title: '行程準備',
@@ -69,7 +69,7 @@ const TEXT: Record<Lang, Text> = {
     car: { title: '濟州島租車', sub: '濟州自駕最方便（Localrent）' },
     esim: { title: '韓國 eSIM：出發前設定好', sub: '落地即可上網，掃碼安裝，免換卡（Yesim）' },
     airport: { seoul: '仁川機場', busan: '金海機場', jeju: '濟州機場' },
-    disclosure: '本頁含推廣連結：透過連結預訂，本站可能獲得少量佣金，價格不變。',
+    disclosure: '廣告',
   },
 };
 
