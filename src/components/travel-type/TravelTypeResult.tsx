@@ -38,8 +38,7 @@ import { SITE_URL } from '@/lib/i18n/routing';
 import { getSpotSlug } from '@/lib/slug';
 import type { LiveSpotMetric } from '@/types';
 
-const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
-const AD_UNIT = 'DAN-1KAy0L6HlzeWlDlY';
+const QuizPictureAd = dynamic(() => import('./QuizPictureAd'), { ssr: false });
 
 type Viewer = 'loading' | 'own' | 'friend' | 'type';
 
@@ -302,8 +301,6 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
         <p className="text-sm text-slate-600">💡 {loc(planner ? info.plannerTip : info.spontaneousTip, lang)}</p>
       </section>
 
-      <AdSlot unit={AD_UNIT} width="300" height="250" query="Seoul" subId="play-travel-type" />
-
 
       {/* Share */}
       <section className="p-5 rounded-3xl bg-white space-y-3">
@@ -342,6 +339,8 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
           </Link>
         </div>
       </section>
+
+      <QuizPictureAd lang={lang} typeKey={typeKey} />
 
       <p className="text-[11px] leading-relaxed text-slate-400">{tt('disclaimer', lang)}</p>
     </div>

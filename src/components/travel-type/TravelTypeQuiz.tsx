@@ -186,7 +186,7 @@ export default function TravelTypeQuiz() {
       <a href={localePath(`${TEST_PATH}/types`)} className="block text-sm font-bold text-violet-600 hover:underline">
         {tt('allTypes', lang)} →
       </a>
-      <QuizPictureAd lang={lang} />
+      <div className="mt-2"><QuizPictureAd lang={lang} /></div>
     </div>
   );
 }
