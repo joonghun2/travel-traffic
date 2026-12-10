@@ -15,12 +15,10 @@ import type { PairView } from '@/lib/localPairs';
 import SpotList from './SpotList';
 import SpotSheet from './SpotSheet';
 
-const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
+const MapImageAd = dynamic(() => import('./MapImageAd'), { ssr: false });
 
 // Travel links shown with the spot card on foreign-language pages: beside it on PC, under it on mobile.
 // (Old Kakao AdFit unit ids; Korean pages show no ad here since 2026-12-08.)
-const AD_UNIT_PC = 'DAN-dtTgaQki8TeayQUI';
-const AD_UNIT_MOBILE = 'DAN-3AoY158moOHDzJXk';
 
 // PC list panel width: draggable, remembered per browser.
 const LIST_W = { min: 200, max: 480, default: 260, storageKey: 'cep_list_width' };
@@ -461,12 +459,12 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
               className="hidden lg:block absolute bottom-6 left-4 z-20 w-80 rounded-2xl"
             />
           )}
-          {selected && isDesktop && lang !== 'ko' && (
+          {selected && isDesktop && (
             <aside
               aria-label="AD"
               className="absolute bottom-6 left-[21.5rem] z-20 w-[300px] rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl"
             >
-              <AdSlot unit={AD_UNIT_PC} width="300" height="250" query={selected.name} subId={`map-${selected.id}`} />
+              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} />
             </aside>
           )}
           {!selected && (
@@ -518,9 +516,9 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
       {selected && (
         <div className="lg:hidden fixed left-0 right-0 bottom-16 z-30">
           <SpotSheet spot={selected} distanceKm={distances?.get(selected.id)} onClose={() => setSelectedId(null)} className="rounded-t-3xl" />
-          {isDesktop === false && lang !== 'ko' && (
-            <aside aria-label="AD" className="bg-white dark:bg-gray-900 border-x border-gray-200 dark:border-gray-800 flex justify-center py-1">
-              <AdSlot unit={AD_UNIT_MOBILE} width="320" height="100" query={selected.name} subId={`map-${selected.id}`} />
+          {isDesktop === false && (
+            <aside aria-label="AD" className="bg-white dark:bg-gray-900 border-x border-gray-200 dark:border-gray-800 px-3 py-2">
+              <MapImageAd lang={lang} city={city} slug={selected.slug} spotId={selected.id} compact />
             </aside>
           )}
         </div>

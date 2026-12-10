@@ -37,6 +37,19 @@ const KLOOK_ACTIVITY: Record<string, string> = {
 /** The page whose ticket button sits right under the live score (TicketButton). */
 export const TOP_TICKET_SLUG = 'lotte-world-theme-park-magic-island';
 
+/** Klook product pictures (each activity's own share image) for the image ad beside the map card. */
+const KLOOK_IMG = (path: string) => `https://res.klook.com/images/w_600,h_315,c_fill,q_65/w_60,x_12,y_12,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/${path}`;
+export const KLOOK_IMAGE_ADS = [
+  { slug: 'lotte-world-theme-park-magic-island', title: 'Lotte World Ticket in Seoul', image: KLOOK_IMG('q71cmvopjaxnvlrrhm5v/Lotte%20World%20Ticket%20in%20Seoul.jpg') },
+  { slug: 'jamsil-lotte-world-mall-seokchon-lake', title: 'Seoul Sky Lotte World Tower Ticket', image: KLOOK_IMG('y58omd1uw0dagq1s0d5a/Seoul%20Sky%20Lotte%20World%20Tower%20Ticket.jpg') },
+  { slug: 'n-seoul-tower-namsan-park', title: 'N Seoul Tower Observatory Ticket', image: KLOOK_IMG('xui9hudopofmrcgtfasl/N%20Seoul%20Tower%20Observatory%20Ticket.jpg') },
+  { slug: 'lotte-world-adventure-busan', title: 'Busan Lotte World Ticket', image: KLOOK_IMG('cahbjgeurnejj1zvk4uh/Busan%20Lotte%20World%20Ticket.jpg') },
+] as const;
+
+/** Klook activity page for one of the KLOOK_IMAGE_ADS products, tracked to this account. */
+export const klookActivityLink = (slug: string, lang: Lang, subId: string) =>
+  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${KLOOK_ACTIVITY[slug]}/`, subId);
+
 export const hasKlookProduct = (slug: string) => slug in KLOOK_ACTIVITY;
 
 /** Klook search for tours and tickets around a spot, in the visitor's language. */
