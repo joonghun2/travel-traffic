@@ -32,6 +32,7 @@ import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
 import AdpickBox from '@/components/AdpickBox';
+import GeoTravelAd from '@/components/GeoTravelAd';
 import { getSeoulKtoForecast, hasSeoulKtoForecast } from '@/lib/seoulKtoForecast';
 import ForecastSpotView from '@/components/city/ForecastSpotView';
 import { getAllForecastSlugs, getForecastSpotBySlug } from '@/lib/forecastSpots';
@@ -322,6 +323,7 @@ export default async function SpotPage({ params }: { params: Params }) {
 
         {lang !== 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
+        <GeoTravelAd lang={lang} slug={getSpotSlug(spot)} />
         {goingToday && <GoingTodayCard lang={lang} days={ktoDays} slug={getSpotSlug(spot)} />}
         {goingToday && lang === 'ko' && (
           <AdpickBox slug={getSpotSlug(spot)} />

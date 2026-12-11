@@ -21,7 +21,7 @@ export const LOTTE_PRODUCTS: AdpickProduct[] = [
 ];
 
 /** Trip.com hotel lists, Trip.com Affiliate direct (approved 2026-12-09); trip_sub1 tells the city apart. */
-const TRIP = 'Allianceid=11659089&SID=338012711&trip_sub3=D21995283';
+export const TRIP = 'Allianceid=11659089&SID=338012711&trip_sub3=D21995283';
 export const TRIP_HOTELS: Record<KoreaCity, string> = {
   seoul: `https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&${TRIP}&trip_sub1=cephotelseoul`,
   // Whole Jeju Island (Jeju City + Seogwipo), not just Jeju City.
