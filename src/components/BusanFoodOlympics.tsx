@@ -51,8 +51,9 @@ function advance(state: Bracket, pickIndex: 0 | 1): Bracket {
   return next;
 }
 
-function FoodPhoto({ food, sizes, className = '' }: { food: BusanFood; sizes: string; className?: string }) {
-  return <Image src={busanFoodImage(food.id)} alt="" fill sizes={sizes} className={`object-cover ${className}`} />;
+function FoodPhoto({ food, sizes, className = '', priority = false }: { food: BusanFood; sizes: string; className?: string; priority?: boolean }) {
+  // priority: photos on screen at first paint load right away instead of lazily (they showed as blank tiles).
+  return <Image src={busanFoodImage(food.id)} alt="" fill sizes={sizes} priority={priority} className={`object-cover ${className}`} />;
 }
 
 /** A food's history, open for the champion and tap-to-open for the rest of the top 4. */
@@ -154,7 +155,7 @@ export default function BusanFoodOlympics() {
                 key={food.id}
                 className={`relative aspect-square rounded-2xl overflow-hidden border-[3px] border-white shadow-md ${i % 2 ? 'rotate-3' : '-rotate-3'}`}
               >
-                <FoodPhoto food={food} sizes="25vw" />
+                <FoodPhoto food={food} sizes="(max-width: 512px) 25vw, 128px" priority />
               </div>
             ))}
           </div>
@@ -304,7 +305,7 @@ export default function BusanFoodOlympics() {
                 : 'border-white hover:border-amber-300'
             }`}
           >
-            <FoodPhoto food={food} sizes="(max-width: 512px) 100vw, 512px" />
+            <FoodPhoto food={food} sizes="(max-width: 512px) 100vw, 512px" priority />
             <span className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-12 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-center text-white">
               <span className="block text-lg sm:text-xl font-black">{pickText(food.name, lang)}</span>
               {BUSAN_FOOD_STORIES[food.id] && (

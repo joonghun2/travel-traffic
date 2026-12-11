@@ -74,7 +74,7 @@ export default function PlayPage() {
           >
             <div className="flex items-center gap-4">
               <div className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-md shadow-sky-500/20 flex-shrink-0">
-                <Image src={busanFoodImage('dwaeji-gukbap')} alt="" fill sizes="56px" className="object-cover" />
+                <Image src={busanFoodImage('dwaeji-gukbap')} alt="" fill sizes="56px" priority className="object-cover" />
               </div>
               <div className="text-left">
                 <div className="flex items-center gap-2">
@@ -109,9 +109,6 @@ export default function PlayPage() {
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-rose-400 transition-colors">
                     {t('play.card5.title')}
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30">
-                    {t('play.card5.badge')}
-                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">
                   {t('play.card5.sub')}
@@ -139,9 +136,6 @@ export default function PlayPage() {
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-amber-400 transition-colors">
                     {t('play.card4.title')}
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                    {t('play.card4.badge')}
-                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">
                   {t('play.card4.sub')}
@@ -154,66 +148,6 @@ export default function PlayPage() {
               </svg>
             </div>
           </Link>
-
-          {/* Card: 여행 생존 유형 테스트 (static page, same old address) */}
-          <a
-            href={`/event1/index.html?lang=${lang}`}
-            className="group w-full p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16171d] hover:bg-gray-50 dark:hover:bg-[#1d1f27] border border-purple-700/50 hover:border-purple-500/70 transition-all duration-200 flex items-center justify-between gap-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99]"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6b21a8] via-[#8b5cf6] to-[#a855f7] flex items-center justify-center text-2xl sm:text-3xl shadow-md shadow-purple-500/20 flex-shrink-0">
-                ✈️
-              </div>
-              <div className="text-left">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-purple-400 transition-colors">
-                    {t('play.card2.title')}
-                  </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/30">
-                    {t('play.card2.badge')}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">
-                  {t('play.card2.sub')}
-                </p>
-              </div>
-            </div>
-            <div className="text-gray-500 group-hover:text-purple-300 group-hover:translate-x-1 transition-all flex-shrink-0">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </div>
-          </a>
-
-          {/* Card: 로컬 찐바이브 생존 테스트 (static page, same old address) */}
-          <a
-            href={`/event2/index.html?lang=${lang}`}
-            className="group w-full p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16171d] hover:bg-gray-50 dark:hover:bg-[#1d1f27] border border-cyan-700/50 hover:border-cyan-500/70 transition-all duration-200 flex items-center justify-between gap-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99]"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0891b2] via-[#06b6d4] to-[#22d3ee] flex items-center justify-center text-2xl sm:text-3xl shadow-md shadow-cyan-500/20 flex-shrink-0">
-                🌃
-              </div>
-              <div className="text-left">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-cyan-400 transition-colors">
-                    {t('play.card3.title')}
-                  </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
-                    {t('play.card3.badge')}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">
-                  {t('play.card3.sub')}
-                </p>
-              </div>
-            </div>
-            <div className="text-gray-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition-all flex-shrink-0">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </div>
-          </a>
 
           {/* Card 1: 실시간 여행지 혼잡도 확인 */}
           <Link

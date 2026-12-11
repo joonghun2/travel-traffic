@@ -155,6 +155,14 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
 
       <ShareButton {...shareResult} label={tt('shareCta', lang)} className="w-full h-14 !bg-violet-600 !text-white !border-0 text-base shadow-lg" />
 
+      {/* Shortcut to the recommended places (the prescription sits far down the page), so the test leads into the crowd pages. */}
+      {orderedPicks.length > 0 && (
+        <a href="#picks" className="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white border-2 border-violet-200 text-sm font-bold text-slate-800">
+          <span>{tt('picksJump', lang, { place: orderedPicks[0].name, n: orderedPicks.length - 1 })}</span>
+          <span className="text-violet-600" aria-hidden="true">↓</span>
+        </a>
+      )}
+
       {/* Stat card */}
       <section className="rounded-[28px] p-5 sm:p-6 shadow-sm" style={{ background: theme.bg, color: '#1e1b2e' }}>
         <RadarChart
@@ -249,7 +257,7 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
       </section>
 
       {/* Prescription */}
-      <section className="p-5 rounded-3xl bg-white space-y-3">
+      <section id="picks" className="scroll-mt-20 p-5 rounded-3xl bg-white space-y-3">
         <h2 className="text-lg font-extrabold">💊 {tt('prescription', lang)}</h2>
         <div className="p-3 rounded-2xl" style={{ background: theme.bg }}>
           <p className="text-xs font-bold" style={{ color: theme.accent }}>

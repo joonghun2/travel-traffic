@@ -448,6 +448,13 @@
       "ja": "旅カード",
       "zh-cn": "旅行卡",
       "zh-tw": "旅行卡"
+    },
+    "picksJump": {
+      "ko": "📍 나에게 맞는 장소: {place} 외 {n}곳 · 지금 혼잡도 보기",
+      "en": "📍 Places for you: {place} + {n} more · see crowds now",
+      "ja": "📍 あなた向けの場所：{place} ほか{n}か所・今の混雑度を見る",
+      "zh-cn": "📍 适合你的地方：{place} 等{n}处 · 查看实时拥挤度",
+      "zh-tw": "📍 適合你的地方：{place} 等{n}處 · 查看即時擁擠度"
     }
   }
 }

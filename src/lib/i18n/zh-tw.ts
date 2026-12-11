@@ -299,7 +299,7 @@ export const ZH_TW: Record<string, string> = {
   "footer.cards": "今日最清靜TOP5卡片",
   "footer.widget": "嵌入擁擠度小元件",
   "play.card6.title": "旅行能力值測試",
-  "play.card6.badge": "NEW",
+  "play.card6.badge": "人氣",
   "play.card6.sub": "6項能力值圖表 + 適合你的在地去處",
   "footer.privacy": "隱私政策",
   "footer.terms": "使用條款",

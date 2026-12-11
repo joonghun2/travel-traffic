@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
       // Legacy ?lang= links -> language URLs.
       { source: '/', has: [{ type: 'query', key: 'lang', value: '(?<lang>en|ja)' }], destination: '/:lang', permanent: true },
       { source: '/play', has: [{ type: 'query', key: 'lang', value: '(?<lang>en|ja)' }], destination: '/:lang/play', permanent: true },
+      // Old static tests (/event1, /event2: old brand, no site header) now open the travel stats test (2026-12-11).
+      { source: '/:ev(event1|event2)/:file(index.html)?', has: [{ type: 'query', key: 'lang', value: '(?<lang>en|ja|zh-cn|zh-tw)' }], destination: '/:lang/play/travel-type', permanent: false },
+      { source: '/:ev(event1|event2)/:file(index.html)?', destination: '/play/travel-type', permanent: false },
     ];
   },
   async rewrites() {

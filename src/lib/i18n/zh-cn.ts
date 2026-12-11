@@ -316,7 +316,7 @@ export const ZH_CN: Record<string, string> = {
   'footer.cards': "今日最清静TOP5卡片",
   'footer.widget': "嵌入拥挤度小组件",
   'play.card6.title': "旅行能力值测试",
-  'play.card6.badge': "NEW",
+  'play.card6.badge': '人气',
   'play.card6.sub': "6项能力值图表 + 适合你的在地去处",
   'footer.privacy': "隐私政策",
   'footer.terms': "使用条款",
