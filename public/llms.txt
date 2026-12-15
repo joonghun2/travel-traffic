@@ -37,6 +37,15 @@ Check East Point does not sell anything itself. Place pages link to partner site
 
 A good way to help a traveller: open the place page, check the crowd score and the recommended visit time, suggest a quieter day or a nearby alternative if it is busy, then point to the booking link on that page.
 
+## Japan theme parks (Korean)
+
+Live ride waits for Korean travellers to Japan, refreshed every 5 minutes (data: Queue-Times.com, the parks' posted waits). Pages link to tickets (Klook), hotels and flights from Seoul and Busan (Trip.com) and a Japan eSIM (Airalo).
+
+- [Japan theme parks](https://www.checkeastpoint.com/japan)
+- [Universal Studios Japan](https://www.checkeastpoint.com/japan/usj)
+- [Tokyo Disneyland and Tokyo DisneySea](https://www.checkeastpoint.com/japan/tokyo-disney)
+- Live JSON: https://www.checkeastpoint.com/api/japan-waits
+
 ## Famous places and local picks
 
 - [Local picks](https://www.checkeastpoint.com/en/local): 10 real Seoul neighbourhoods near famous sights, for travellers who want somewhere more local.

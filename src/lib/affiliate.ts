@@ -98,6 +98,13 @@ export function ticketReserveAction(slug: string, enName: string, lang: Lang) {
   };
 }
 
+/** A Klook activity page in the page's language (e.g. "46604-universal-studios-japan-…"), tracked to this account. */
+export const klookActivityLink = (activity: string, lang: Lang, subId: string) =>
+  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${activity}/`, subId);
+
+/** Airalo's Japan eSIM page in Korean (checked 2026-12-15), for the Japan theme-park pages. */
+export const airaloJapanLink = (subId: string) => tpLink('airalo', 'https://www.airalo.com/ko/japan-esim', subId);
+
 /** Adds a Travelpayouts sub_id to a ready-made short link, to see which placement the click came from. */
 export const withSubId = (shortLink: string, subId: string) => `${shortLink}?sub_id=${encodeURIComponent(subId)}`;
 

@@ -32,6 +32,7 @@ import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
 import AdpickBox from '@/components/AdpickBox';
+import JapanParksPromo, { JAPAN_PROMO_SLUGS } from '@/components/japan/JapanParksPromo';
 import GeoTravelAd from '@/components/GeoTravelAd';
 import { getSeoulKtoForecast, hasSeoulKtoForecast } from '@/lib/seoulKtoForecast';
 import ForecastSpotView from '@/components/city/ForecastSpotView';
@@ -399,6 +400,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         )}
 
         <AffiliateBox lang={lang} name={name} enName={spot.name.en} slug={getSpotSlug(spot)} />
+        {lang === 'ko' && JAPAN_PROMO_SLUGS.has(getSpotSlug(spot)) && <JapanParksPromo />}
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">
           <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('spot.aboutTitle', { name })}</h2>

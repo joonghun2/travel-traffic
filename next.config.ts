@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       // Old static tests (/event1, /event2: old brand, no site header) now open the travel stats test (2026-12-11).
       { source: '/:ev(event1|event2)/:file(index.html)?', has: [{ type: 'query', key: 'lang', value: '(?<lang>en|ja|zh-cn|zh-tw)' }], destination: '/:lang/play/travel-type', permanent: false },
       { source: '/:ev(event1|event2)/:file(index.html)?', destination: '/play/travel-type', permanent: false },
+      // Japan theme-park pages are Korean only (for Korean travellers to Japan, 2026-12-15).
+      { source: '/:lang(en|ja|zh-cn|zh-tw)/japan/:path*', destination: '/japan/:path*', permanent: false },
     ];
   },
   async rewrites() {
@@ -48,6 +50,8 @@ const nextConfig: NextConfig = {
         { source: '/contact', destination: '/ko/contact' },
         { source: '/play', destination: '/ko/play' },
         { source: '/play/:path*', destination: '/ko/play/:path*' },
+        { source: '/japan', destination: '/ko/japan' },
+        { source: '/japan/:path*', destination: '/ko/japan/:path*' },
         { source: '/spot/:path*', destination: '/ko/spot/:path*' },
       ],
       afterFiles: [],

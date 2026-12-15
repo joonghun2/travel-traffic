@@ -28,6 +28,8 @@ interface Entry {
   lastmod: string;
   changefreq: 'hourly' | 'daily' | 'weekly';
   priority: number;
+  /** Korean-only page: listed in the Korean sitemap only, without language alternates. */
+  koOnly?: boolean;
 }
 
 export async function entriesFor(section: Section): Promise<Entry[]> {
@@ -73,6 +75,9 @@ export async function entriesFor(section: Section): Promise<Entry[]> {
     ...FOOD_TYPE_IDS.map((t) => ({ path: `/play/seoul-food-test/result/${t}`, lastmod: BUILD_TIME, changefreq: 'weekly' as const, priority: 0.6 })),
     { path: '/about', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.5 },
     { path: '/about/methodology', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.6 },
+    { path: '/japan', lastmod: BUILD_TIME, changefreq: 'daily', priority: 0.8, koOnly: true },
+    { path: '/japan/usj', lastmod: BUILD_TIME, changefreq: 'daily', priority: 0.8, koOnly: true },
+    { path: '/japan/tokyo-disney', lastmod: BUILD_TIME, changefreq: 'daily', priority: 0.8, koOnly: true },
   ];
 }
 
@@ -81,8 +86,9 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export async function sitemapXml(lang: Lang, section: Section): Promise<string> {
   const entries = await entriesFor(section);
   const urls = entries
+    .filter((e) => !e.koOnly || lang === 'ko')
     .map((e) => {
-      const alts = Object.entries(languageAlternates(e.path))
+      const alts = Object.entries(e.koOnly ? {} : languageAlternates(e.path))
         .map(([hl, href]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${esc(href)}"/>`)
         .join('');
       return `<url><loc>${esc(`${SITE_URL}${localizePath(e.path, lang)}`)}</loc>${alts}<lastmod>${e.lastmod}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`;
@@ -96,7 +102,7 @@ export async function allUrls(sections: readonly Section[] = SECTIONS): Promise<
   const out: string[] = [];
   for (const section of sections) {
     const entries = await entriesFor(section);
-    for (const lang of LANGS) for (const e of entries) out.push(`${SITE_URL}${localizePath(e.path, lang)}`);
+    for (const lang of LANGS) for (const e of entries) if (!e.koOnly || lang === 'ko') out.push(`${SITE_URL}${localizePath(e.path, lang)}`);
   }
   return out;
 }

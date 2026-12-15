@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import { getSeoulLiveAreas } from '@/lib/crowdSnapshot';
 import { getForecast } from '@/lib/forecast';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
+import { getAllParkWaits } from '@/lib/japanParks';
 
 // Called every 10 minutes by Supabase pg_cron (supabase/crowd-history-cron.sql): saves the current
-// Seoul readings, and once a day the KTO forecast. Runs in the cloud, so it never depends on a PC.
+// Seoul readings, Japan theme-park waits (supabase/japan-park-waits.sql), and once a day the KTO forecast. Runs in the cloud, so it never depends on a PC.
 export const runtime = 'nodejs';
 export const preferredRegion = 'icn1';
 export const dynamic = 'force-dynamic';
@@ -57,5 +58,27 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.json({ seoul, forecast, fetchedAt: live.fetchedAt });
+  // Japan theme parks: one row per open park and Queue-Times update. Kept apart so a failure here
+  // (e.g. the table not created yet) never stops the Seoul readings above.
+  let japan: string | number = 0;
+  try {
+    const jRows = (await getAllParkWaits())
+      .filter((p) => p.openCount > 0 && p.updatedAt)
+      .map((p) => ({
+        park: p.id,
+        observed_at: p.updatedAt,
+        open_rides: p.openCount,
+        avg_wait: p.avgWait,
+        max_wait: p.maxWait,
+        rides: Object.fromEntries(p.rides.filter((r) => r.open && r.wait > 0).map((r) => [r.name, r.wait])),
+      }));
+    if (jRows.length) {
+      const { error } = await db.from('japan_park_readings').upsert(jRows, { onConflict: 'park,observed_at', ignoreDuplicates: true });
+      japan = error ? `error: ${error.message}` : jRows.length;
+    }
+  } catch (e) {
+    japan = `error: ${e instanceof Error ? e.message : 'unknown'}`;
+  }
+
+  return NextResponse.json({ seoul, forecast, japan, fetchedAt: live.fetchedAt });
 }

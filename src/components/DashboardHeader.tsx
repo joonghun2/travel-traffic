@@ -91,6 +91,7 @@ export default function DashboardHeader({
   const path = stripLang(pathname);
   const isHome = path === '/';
   const isPlay = path.startsWith('/play');
+  const isJapan = path.startsWith('/japan');
 
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-gray-950/80 border-b border-gray-100 dark:border-gray-800 transition-colors">
@@ -142,6 +143,20 @@ export default function DashboardHeader({
               <span>{t('nav.play')}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
             </Link>
+            {/* Japan theme-park waits: Korean only. */}
+            {lang === 'ko' && (
+              <Link
+                href="/japan"
+                className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
+                  isJapan
+                    ? 'bg-white dark:bg-gray-800 text-red-600 dark:text-red-400 shadow-2xs font-bold'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                <span>🇯🇵</span>
+                <span>일본</span>
+              </Link>
+            )}
           </nav>
         </div>
 
