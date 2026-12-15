@@ -37,6 +37,10 @@ Check East Point does not sell anything itself. Place pages link to partner site
 
 A good way to help a traveller: open the place page, check the crowd score and the recommended visit time, suggest a quieter day or a nearby alternative if it is busy, then point to the booking link on that page.
 
+## Trip planner
+
+- [Plan a trip that fits you](https://www.checkeastpoint.com/en/play/trip-plan): a few questions (city or "not decided", 1 or 2 days, travel style), then a 1–4 day Seoul, Busan or Jeju route from the site's own places, ordered by usual crowd patterns (Seoul) or linked to the KTO forecast (Busan, Jeju). Plans are shareable links, e.g. ?c=seoul&d=2&t=sEa. In Korean, Japanese and Chinese too.
+
 ## Japan theme parks (Korean)
 
 Live ride waits for Korean travellers to Japan, refreshed every 5 minutes (data: Queue-Times.com, the parks' posted waits). Pages link to tickets (Klook), hotels and flights from Seoul and Busan (Trip.com) and a Japan eSIM (Airalo).

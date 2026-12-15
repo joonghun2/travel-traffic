@@ -8,6 +8,7 @@ import BottomNav from '@/components/BottomNav';
 import { useTranslation } from '@/lib/i18n/context';
 import dynamic from 'next/dynamic';
 import { BF_TEXT, busanFoodImage } from '@/data/busanFood';
+import { TP } from '@/data/tripPlanText';
 
 const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
 
@@ -37,6 +38,34 @@ export default function PlayPage() {
 
         {/* Figma App-Style Menu Cards (Exact match with user design) */}
         <div className="space-y-3.5">
+          {/* Card: 나와 맞는 여행 일정 짜기 */}
+          <Link
+            href={localePath('/play/trip-plan')}
+            className="group w-full p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16171d] hover:bg-gray-50 dark:hover:bg-[#1d1f27] border border-emerald-600/60 hover:border-emerald-400/80 transition-all duration-200 flex items-center justify-between gap-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#059669] via-[#10b981] to-[#6ee7b7] flex items-center justify-center text-2xl sm:text-3xl shadow-md shadow-emerald-500/20 flex-shrink-0">
+                🗓️
+              </div>
+              <div className="text-left">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-emerald-400 transition-colors">
+                    {TP[lang].cardTitle}
+                  </h3>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                    NEW
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">{TP[lang].cardSub}</p>
+              </div>
+            </div>
+            <div className="text-gray-500 group-hover:text-emerald-300 group-hover:translate-x-1 transition-all flex-shrink-0">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </div>
+          </Link>
+
           {/* Card: 여행 능력치 테스트 */}
           <Link
             href={localePath('/play/travel-type')}

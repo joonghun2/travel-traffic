@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { TP, tripPlanHref } from '@/data/tripPlanText';
 import dynamic from 'next/dynamic';
 import { useTranslation } from '@/lib/i18n/context';
 import { STATUS_COLOR } from '@/lib/mapSpots';
@@ -303,6 +304,9 @@ export default function TravelTypeResult({ typeKey, picks }: { typeKey: TypeKey;
           ))}
         </ul>
         <p className="p-3 rounded-2xl bg-slate-50 text-sm font-semibold text-slate-700">🕘 {tt(timeKey, lang)}</p>
+        <Link href={localePath(tripPlanHref({ t: typeKey }))} className="block p-3 rounded-2xl bg-violet-600 text-sm font-bold text-white">
+          {TP[lang].fromType} →
+        </Link>
         <Link href={localePath('/local')} className="block p-3 rounded-2xl bg-emerald-50 text-sm font-bold text-emerald-800">
           {LOCAL_COPY[lang].title} →
         </Link>

@@ -18,6 +18,7 @@ import AdpickBox from '@/components/AdpickBox';
 import SpotGuide from '@/components/SpotGuide';
 import BusanFoodPromo from '@/components/city/BusanFoodPromo';
 import JapanParksPromo, { JAPAN_PROMO_SLUGS } from '@/components/japan/JapanParksPromo';
+import TripPlanPromo from '@/components/trip-plan/TripPlanPromo';
 import { SPOT_SEO } from '@/data/spotSeo';
 
 const STATUS_KEY = {
@@ -277,6 +278,7 @@ export default function ForecastSpotView({ spot, data, lang }: { spot: ForecastS
         <AffiliateBox lang={lang} name={name} enName={spot.name.en} slug={slug} city={spot.city} />
         {spot.city === 'busan' && <BusanFoodPromo lang={lang} />}
         {lang === 'ko' && JAPAN_PROMO_SLUGS.has(slug) && <JapanParksPromo />}
+        <TripPlanPromo lang={lang} city={spot.city} slug={slug} />
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">
           <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('spot.aboutTitle', { name })}</h2>
