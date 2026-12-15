@@ -31,8 +31,9 @@ Check East Point does not sell anything itself. Place pages link to partner site
   - [Seoul Sky, Lotte World Tower](https://www.checkeastpoint.com/en/spot/jamsil-lotte-world-mall-seokchon-lake)
   - [N Seoul Tower](https://www.checkeastpoint.com/en/spot/n-seoul-tower-namsan-park)
   - [Lotte World Adventure Busan](https://www.checkeastpoint.com/en/spot/lotte-world-adventure-busan)
-- Other places: links to tours and tickets around the place (Klook). Korean pages also link to MyRealTrip and to hotels in the city (Trip.com).
-- Jeju and Busan pages also link to luggage storage, airport transfers, eSIMs and (Jeju) car rental.
+- Every place page: tours and tickets around the place (Klook) and hotels in that city, Seoul, Busan or Jeju (Trip.com, in the page's language).
+- Korean place pages also link to MyRealTrip tickets and tours.
+- Every place page also links to luggage storage nearby; English, Japanese and Chinese pages also to airport transfers and a Korea eSIM, and Jeju pages to car rental.
 
 A good way to help a traveller: open the place page, check the crowd score and the recommended visit time, suggest a quieter day or a nearby alternative if it is busy, then point to the booking link on that page.
 

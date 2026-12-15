@@ -1,4 +1,5 @@
 import { Lang } from '@/types';
+import { tripHotelLink } from '@/lib/adpick';
 import { AIRPORT_TRANSFER, CAR_RENTAL_KOREA, KoreaCity, LUGGAGE_STORAGE, YESIM_KOREA, hasKlookProduct, klookSpotLink, withSubId } from '@/lib/affiliate';
 
 type Row = { title: string; sub: string };
@@ -11,7 +12,9 @@ type Text = {
   transfer: Row;
   car: Row;
   esim: Row;
+  hotel: Row;
   airport: Record<KoreaCity, string>;
+  city: Record<KoreaCity, string>;
   disclosure: string;
 };
 
@@ -24,7 +27,9 @@ const TEXT: Record<Lang, Text> = {
     transfer: { title: '{airport} 픽업 예약', sub: '' },
     car: { title: '', sub: '' },
     esim: { title: '', sub: '' },
+    hotel: { title: '{city} 숙소 보기', sub: 'Trip.com 호텔 최저가' },
     airport: { seoul: '인천공항', busan: '김해공항', jeju: '제주공항' },
+    city: { seoul: '서울', busan: '부산', jeju: '제주' },
     disclosure: '광고',
   },
   en: {
@@ -35,7 +40,9 @@ const TEXT: Record<Lang, Text> = {
     transfer: { title: 'Private transfer from {airport}', sub: 'Fixed price, driver waits at arrivals (Kiwitaxi)' },
     car: { title: 'Rent a car in Jeju', sub: 'Most of Jeju is easiest by car (Localrent)' },
     esim: { title: 'Korea eSIM: set it up before you fly', sub: 'Data works the moment you land, install by QR (Yesim)' },
+    hotel: { title: 'Hotels in {city}', sub: 'Compare prices on Trip.com' },
     airport: { seoul: 'Incheon Airport', busan: 'Gimhae Airport', jeju: 'Jeju Airport' },
+    city: { seoul: 'Seoul', busan: 'Busan', jeju: 'Jeju' },
     disclosure: 'Ad',
   },
   ja: {
@@ -46,7 +53,9 @@ const TEXT: Record<Lang, Text> = {
     transfer: { title: '{airport}からの送迎', sub: '定額・到着ロビーでお出迎え（Kiwitaxi）' },
     car: { title: '済州島でレンタカー', sub: '済州は車での移動が便利（Localrent）' },
     esim: { title: '韓国eSIM：出発前に設定', sub: '着陸した瞬間からネットが使える・QRで簡単設定（Yesim）' },
+    hotel: { title: '{city}のホテル', sub: 'Trip.comで料金を比較' },
     airport: { seoul: '仁川空港', busan: '金海空港', jeju: '済州空港' },
+    city: { seoul: 'ソウル', busan: '釜山', jeju: '済州' },
     disclosure: '広告',
   },
   'zh-cn': {
@@ -57,7 +66,9 @@ const TEXT: Record<Lang, Text> = {
     transfer: { title: '{airport}接机', sub: '一口价，司机在到达厅等候（Kiwitaxi）' },
     car: { title: '济州岛租车', sub: '济州自驾最方便（Localrent）' },
     esim: { title: '韩国 eSIM：出发前设置好', sub: '落地即可上网，扫码安装，无需换卡（Yesim）' },
+    hotel: { title: '{city}酒店', sub: '在 Trip.com 比较价格' },
     airport: { seoul: '仁川机场', busan: '金海机场', jeju: '济州机场' },
+    city: { seoul: '首尔', busan: '釜山', jeju: '济州' },
     disclosure: '广告',
   },
   'zh-tw': {
@@ -68,7 +79,9 @@ const TEXT: Record<Lang, Text> = {
     transfer: { title: '{airport}接機', sub: '一口價，司機在入境大廳等候（Kiwitaxi）' },
     car: { title: '濟州島租車', sub: '濟州自駕最方便（Localrent）' },
     esim: { title: '韓國 eSIM：出發前設定好', sub: '落地即可上網，掃碼安裝，免換卡（Yesim）' },
+    hotel: { title: '{city}飯店', sub: '在 Trip.com 比較價格' },
     airport: { seoul: '仁川機場', busan: '金海機場', jeju: '濟州機場' },
+    city: { seoul: '首爾', busan: '釜山', jeju: '濟州' },
     disclosure: '廣告',
   },
 };
@@ -77,9 +90,9 @@ const TEXT: Record<Lang, Text> = {
 const linkCls =
   'flex items-center justify-between gap-3 p-3 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors';
 
-function AffLink({ href, icon, row }: { href: string; icon: string; row: Row }) {
+function AffLink({ href, icon, row, subId }: { href: string; icon: string; row: Row; subId?: string }) {
   return (
-    <a href={href} target="_blank" rel="sponsored noopener noreferrer" className={linkCls} suppressHydrationWarning>
+    <a href={href} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={subId} className={linkCls} suppressHydrationWarning>
       <span>
         <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">
           {icon} {row.title}
@@ -92,8 +105,8 @@ function AffLink({ href, icon, row }: { href: string; icon: string; row: Row }) 
 }
 
 /**
- * Travel links for a spot page, all via Travelpayouts: Klook tours/tickets and nearby luggage storage for
- * everyone; for foreign-language visitors also an airport transfer, a Korea eSIM, and on Jeju a rental car.
+ * Travel links for a spot page: Klook tours/tickets and nearby luggage storage for everyone; for
+ * foreign-language visitors also the city's hotels (Trip.com), an airport transfer, a Korea eSIM, and on Jeju a rental car.
  */
 export default function AffiliateBox({
   lang,
@@ -123,6 +136,15 @@ export default function AffiliateBox({
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-2">
       <h2 className="text-base font-bold text-gray-900 dark:text-white">{text.title}</h2>
       <AffLink href={klookSpotLink(slug, enName, lang, slug)} icon="🎟️" row={klookRow} />
+      {/* Hotels for foreign-language pages, in the page so AI assistants can read them too (Korean pages have the Adpick box). */}
+      {foreign && (
+        <AffLink
+          href={tripHotelLink(city, lang, 'cephotelbox')}
+          icon="🏨"
+          row={{ ...text.hotel, title: text.hotel.title.replace('{city}', text.city[city]) }}
+          subId={`trip-hotel-${slug}`}
+        />
+      )}
       <AffLink href={withSubId(LUGGAGE_STORAGE[city], `${slug}-storage`)} icon="🧳" row={text.storage} />
       {foreign && (
         <AffLink

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Lang } from '@/types';
-import { TRIP } from '@/lib/adpick';
+import { TRIP, TRIP_LOCALE } from '@/lib/adpick';
 
 type Geo = { country: string | null; region: string | null };
 type Names = Record<Lang, string>;
@@ -30,8 +30,6 @@ const TEXT: Record<Lang, { ad: string; title: string; flightFrom: string; flight
   'zh-tw': { ad: '廣告', title: '首爾旅行準備', flightFrom: '{city} → 首爾 機票', flight: '飛往首爾的機票', flightSub: '在 Trip.com 比較票價', hotel: '首爾飯店', hotelSub: 'Trip.com 最低價' },
 };
 
-const TRIP_LOCALE: Partial<Record<Lang, string>> = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', 'zh-tw': 'zh-TW' };
-
 /** Seoul (11), Incheon (28) and Gyeonggi (41): close enough that a Seoul hotel is no use, and where Korean mobile IPs land. */
 const NEAR_SEOUL = new Set(['11', '28', '41']);
 
@@ -44,8 +42,8 @@ const tripLink = (url: string, sub1: string, lang: Lang) => {
 };
 
 /**
- * On Seoul spot pages: overseas visitors see flights to Seoul + Seoul hotels; Koreans outside the Seoul area
- * see Seoul hotels. Everyone else (Seoul area, unknown location) sees nothing here (2026-12-11).
+ * On Seoul spot pages: overseas visitors see flights to Seoul, plus Seoul hotels on Korean pages; Koreans outside
+ * the Seoul area see Seoul hotels on Korean pages. Everyone else (Seoul area, unknown location) sees nothing here (2026-12-11).
  */
 export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }) {
   const [geo, setGeo] = useState<Geo | null>(null);
@@ -72,7 +70,9 @@ export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }
   if (!geo?.country) return null;
   const overseas = geo.country !== 'KR';
   const outsideSeoul = geo.country === 'KR' && Boolean(geo.region) && !NEAR_SEOUL.has(geo.region!);
-  if (!overseas && !outsideSeoul) return null;
+  // Foreign-language pages already list Seoul hotels in the plan-your-visit box, so the hotel row is Korean-only here.
+  const showHotel = lang === 'ko';
+  if (!overseas && !(outsideSeoul && showHotel)) return null;
 
   const text = TEXT[lang];
   const from = overseas ? FROM[geo.country] : undefined;
@@ -97,13 +97,15 @@ export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }
           <span className="text-gray-400" aria-hidden="true">↗</span>
         </a>
       )}
-      <a href={tripLink(hotelUrl, 'cepgeohotel', lang)} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-hotel-${where}-${slug}`} className={rowCls}>
-        <span>
-          <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">🏨 {text.hotel}</span>
-          <span className="block text-xs text-gray-500 dark:text-gray-400">{text.hotelSub}</span>
-        </span>
-        <span className="text-gray-400" aria-hidden="true">↗</span>
-      </a>
+      {showHotel && (
+        <a href={tripLink(hotelUrl, 'cepgeohotel', lang)} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-hotel-${where}-${slug}`} className={rowCls}>
+          <span>
+            <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">🏨 {text.hotel}</span>
+            <span className="block text-xs text-gray-500 dark:text-gray-400">{text.hotelSub}</span>
+          </span>
+          <span className="text-gray-400" aria-hidden="true">↗</span>
+        </a>
+      )}
     </aside>
   );
 }
