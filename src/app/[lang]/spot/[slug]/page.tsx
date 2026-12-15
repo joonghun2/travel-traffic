@@ -27,7 +27,7 @@ import AffiliateBox from '@/components/AffiliateBox';
 import AirportCard, { AIRPORT_SLUGS } from '@/components/AirportCard';
 import LocalPairCard from '@/components/LocalPairCard';
 import TicketButton from '@/components/TicketButton';
-import { TOP_TICKET_SLUG } from '@/lib/affiliate';
+import { TOP_TICKET_SLUG, ticketReserveAction } from '@/lib/affiliate';
 import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
@@ -254,6 +254,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         addressRegion: 'Seoul',
         addressCountry: 'KR',
       },
+      potentialAction: ticketReserveAction(getSpotSlug(spot), spot.name.en, lang),
     },
     {
       '@context': 'https://schema.org',

@@ -13,6 +13,7 @@ import DashboardHeader from '@/components/DashboardHeader';
 import BottomNav from '@/components/BottomNav';
 import ShareButton from '@/components/ShareButton';
 import AffiliateBox from '@/components/AffiliateBox';
+import { ticketReserveAction } from '@/lib/affiliate';
 import AdpickBox from '@/components/AdpickBox';
 import SpotGuide from '@/components/SpotGuide';
 import BusanFoodPromo from '@/components/city/BusanFoodPromo';
@@ -105,6 +106,7 @@ export default function ForecastSpotView({ spot, data, lang }: { spot: ForecastS
       inLanguage: htmlLang(lang),
       geo: { '@type': 'GeoCoordinates', latitude: spot.lat, longitude: spot.lng },
       address: { '@type': 'PostalAddress', addressLocality: pick(spot.area, lang), addressRegion: cityName, addressCountry: 'KR' },
+      potentialAction: ticketReserveAction(getSpotSlug(spot), spot.name.en, lang),
     },
     {
       '@context': 'https://schema.org',

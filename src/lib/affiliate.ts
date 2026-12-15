@@ -85,6 +85,19 @@ export function klookSpotLink(slug: string, enName: string, lang: Lang, subId: s
     : klookSearchLink(enName, subId, lang);
 }
 
+/**
+ * schema.org booking action for spots with their own ticket product, so AI assistants reading the page
+ * data know where the ticket is sold. sub_id "agent-…" tells these bookings apart in Travelpayouts.
+ */
+export function ticketReserveAction(slug: string, enName: string, lang: Lang) {
+  if (!hasKlookProduct(slug)) return undefined;
+  return {
+    '@type': 'ReserveAction',
+    target: { '@type': 'EntryPoint', urlTemplate: klookSpotLink(slug, enName, lang, `agent-${slug}`) },
+    provider: { '@type': 'Organization', name: 'Klook', url: 'https://www.klook.com' },
+  };
+}
+
 /** Adds a Travelpayouts sub_id to a ready-made short link, to see which placement the click came from. */
 export const withSubId = (shortLink: string, subId: string) => `${shortLink}?sub_id=${encodeURIComponent(subId)}`;
 
