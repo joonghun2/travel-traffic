@@ -1,0 +1,1635 @@
+{
+  "ui": {
+    "metaTitle": {
+      "ko": "서울 24시간 생존 게임 - 한국 여행 준비도 테스트",
+      "en": "Seoul 24h Survival Game - Are You Ready for Korea?",
+      "ja": "ソウル24時間サバイバル - 韓国旅行の準備度テスト",
+      "zh-cn": "首尔24小时生存游戏 - 韩国旅行准备度测试",
+      "zh-tw": "首爾24小時生存遊戲 - 韓國旅行準備度測試"
+    },
+    "metaDesc": {
+      "ko": "인천공항 도착부터 홍대의 밤까지, 서울에서 24시간을 버텨 보세요. 팁, 지도 앱, 교통카드, 키오스크까지 한국 여행 전에 꼭 알아야 할 것을 게임으로 확인해요.",
+      "en": "Land at Incheon and survive 24 hours in Seoul. Tipping, map apps, T-money, kiosks: a quick game that checks what you need to know before your Korea trip.",
+      "ja": "仁川空港に着いてから弘大の夜まで、ソウルで24時間を乗り切ろう。チップ、地図アプリ、交通カード、キオスクまで、韓国旅行前に知っておきたいことをゲームで確認。",
+      "zh-cn": "从仁川机场落地到弘大的夜晚，在首尔撑过24小时。小费、地图App、交通卡、点餐机……用游戏检查韩国旅行前必须知道的事。",
+      "zh-tw": "從仁川機場落地到弘大的夜晚，在首爾撐過24小時。小費、地圖App、交通卡、點餐機……用遊戲檢查韓國旅行前必須知道的事。"
+    },
+    "cardTitle": {
+      "ko": "서울 24시간 생존 게임",
+      "en": "Seoul 24h Survival",
+      "ja": "ソウル24時間サバイバル",
+      "zh-cn": "首尔24小时生存",
+      "zh-tw": "首爾24小時生存"
+    },
+    "cardSub": {
+      "ko": "인천공항부터 홍대까지, 나는 살아남을까?",
+      "en": "From Incheon to Hongdae: will you make it?",
+      "ja": "仁川空港から弘大まで、生き残れる？",
+      "zh-cn": "从仁川机场到弘大，你能活下来吗？",
+      "zh-tw": "從仁川機場到弘大，你能活下來嗎？"
+    },
+    "title": {
+      "ko": "서울 24시간 생존기",
+      "en": "Seoul 24h Survival",
+      "ja": "ソウル24時間サバイバル",
+      "zh-cn": "首尔24小时生存记",
+      "zh-tw": "首爾24小時生存記"
+    },
+    "sub": {
+      "ko": "밤 9시 30분, 인천공항에 막 내렸어요. 배터리와 지갑을 지키면서 서울에서 24시간을 버텨 보세요.",
+      "en": "It's 9:30 pm and you just landed at Incheon. Keep your battery and wallet alive and survive 24 hours in Seoul.",
+      "ja": "夜9時30分、仁川空港に到着。バッテリーと財布を守りながら、ソウルで24時間を乗り切ろう。",
+      "zh-cn": "晚上9点30分，你刚在仁川机场落地。守住电量和钱包，在首尔撑过24小时吧。",
+      "zh-tw": "晚上9點30分，你剛在仁川機場落地。守住電量和錢包，在首爾撐過24小時吧。"
+    },
+    "rules": {
+      "ko": "🔋 배터리와 💰 지갑이 줄어들지 않게 골라요 · 미니게임 3개 · 약 3분",
+      "en": "🔋 Protect your battery and 💰 wallet · 3 minigames · about 3 min",
+      "ja": "🔋バッテリーと💰財布を守ろう · ミニゲーム3つ · 約3分",
+      "zh-cn": "🔋守住电量和💰钱包 · 3个小游戏 · 约3分钟",
+      "zh-tw": "🔋守住電量和💰錢包 · 3個小遊戲 · 約3分鐘"
+    },
+    "start": {
+      "ko": "착륙하기 ✈️",
+      "en": "Land in Seoul ✈️",
+      "ja": "着陸する ✈️",
+      "zh-cn": "降落首尔 ✈️",
+      "zh-tw": "降落首爾 ✈️"
+    },
+    "go": {
+      "ko": "{place}(으)로 이동 ▶",
+      "en": "Go to {place} ▶",
+      "ja": "{place}へ移動 ▶",
+      "zh-cn": "前往{place} ▶",
+      "zh-tw": "前往{place} ▶"
+    },
+    "next": {
+      "ko": "계속 ▶",
+      "en": "Continue ▶",
+      "ja": "つづける ▶",
+      "zh-cn": "继续 ▶",
+      "zh-tw": "繼續 ▶"
+    },
+    "battery": {
+      "ko": "배터리",
+      "en": "Battery",
+      "ja": "バッテリー",
+      "zh-cn": "电量",
+      "zh-tw": "電量"
+    },
+    "wallet": {
+      "ko": "지갑",
+      "en": "Wallet",
+      "ja": "財布",
+      "zh-cn": "钱包",
+      "zh-tw": "錢包"
+    },
+    "good": {
+      "ko": "잘했어요!",
+      "en": "Nice one!",
+      "ja": "ナイス！",
+      "zh-cn": "干得好！",
+      "zh-tw": "幹得好！"
+    },
+    "bad": {
+      "ko": "앗…",
+      "en": "Oops…",
+      "ja": "あっ…",
+      "zh-cn": "哎呀……",
+      "zh-tw": "哎呀……"
+    },
+    "fact": {
+      "ko": "진짜 정보",
+      "en": "Real tip",
+      "ja": "ホントの情報",
+      "zh-cn": "真实小贴士",
+      "zh-tw": "真實小貼士"
+    },
+    "timeLeft": {
+      "ko": "남은 시간",
+      "en": "Time",
+      "ja": "残り時間",
+      "zh-cn": "剩余时间",
+      "zh-tw": "剩餘時間"
+    },
+    "timeUp": {
+      "ko": "시간 초과!",
+      "en": "Time's up!",
+      "ja": "時間切れ！",
+      "zh-cn": "时间到！",
+      "zh-tw": "時間到！"
+    },
+    "friend": {
+      "ko": "친구의 결과는 \"{title}\"!",
+      "en": "Your friend got \"{title}\"!",
+      "ja": "友だちの結果は「{title}」！",
+      "zh-cn": "朋友的结果是「{title}」！",
+      "zh-tw": "朋友的結果是「{title}」！"
+    },
+    "friendSub": {
+      "ko": "당신은 몇 시간 버틸 수 있을까요? 👇",
+      "en": "How long will you last? 👇",
+      "ja": "あなたは何時間もつ？ 👇",
+      "zh-cn": "你能撑多久？👇",
+      "zh-tw": "你能撐多久？👇"
+    },
+    "survived": {
+      "ko": "서울 생존율",
+      "en": "Seoul survival",
+      "ja": "ソウル生存率",
+      "zh-cn": "首尔生存率",
+      "zh-tw": "首爾生存率"
+    },
+    "exhausted": {
+      "ko": "배터리가 바닥나서 숙소에서 쓰러져 잤어요 😵",
+      "en": "Your battery died and you passed out at the hotel 😵",
+      "ja": "バッテリー切れで宿で寝落ちしました 😵",
+      "zh-cn": "电量耗尽，你在酒店睡死过去了 😵",
+      "zh-tw": "電量耗盡，你在飯店睡死過去了 😵"
+    },
+    "broke": {
+      "ko": "지갑이 거의 비어서 편의점 삼각김밥으로 버텼어요 🍙",
+      "en": "Your wallet ran dry, so it was convenience-store rice balls for dinner 🍙",
+      "ja": "財布がほぼ空っぽで、コンビニおにぎりでしのぎました 🍙",
+      "zh-cn": "钱包几乎见底，只能靠便利店饭团撑着 🍙",
+      "zh-tw": "錢包幾乎見底，只能靠便利商店飯糰撐著 🍙"
+    },
+    "review": {
+      "ko": "내가 놓친 것",
+      "en": "What you missed",
+      "ja": "見落としたこと",
+      "zh-cn": "你错过的事",
+      "zh-tw": "你錯過的事"
+    },
+    "allGood": {
+      "ko": "놓친 게 하나도 없어요. 이미 여행 준비 끝!",
+      "en": "You didn't miss a thing. You're ready to go!",
+      "ja": "見落としゼロ。準備はバッチリ！",
+      "zh-cn": "一个都没错，已经准备好出发了！",
+      "zh-tw": "一個都沒錯，已經準備好出發了！"
+    },
+    "shopTitle": {
+      "ko": "출발 전 챙길 아이템 🎒",
+      "en": "Pack these before you fly 🎒",
+      "ja": "出発前にそろえるアイテム 🎒",
+      "zh-cn": "出发前要带的装备 🎒",
+      "zh-tw": "出發前要帶的裝備 🎒"
+    },
+    "shopSub": {
+      "ko": "게임에서 빈칸이었던 아이템부터 보여 드려요.",
+      "en": "The ones you were missing in the game come first.",
+      "ja": "ゲームで足りなかったアイテムから表示しています。",
+      "zh-cn": "游戏中你缺的装备排在前面。",
+      "zh-tw": "遊戲中你缺的裝備排在前面。"
+    },
+    "missing": {
+      "ko": "미장착",
+      "en": "Missing",
+      "ja": "未装備",
+      "zh-cn": "未装备",
+      "zh-tw": "未裝備"
+    },
+    "equipped": {
+      "ko": "장착",
+      "en": "Got it",
+      "ja": "装備済み",
+      "zh-cn": "已装备",
+      "zh-tw": "已裝備"
+    },
+    "ad": {
+      "ko": "광고",
+      "en": "Ad",
+      "ja": "広告",
+      "zh-cn": "广告",
+      "zh-tw": "廣告"
+    },
+    "shareText": {
+      "ko": "나는 서울에서 {pct}% 살아남았다! \"{title}\" 너는 몇 %?",
+      "en": "I survived {pct}% of my first 24 hours in Seoul: \"{title}\". Can you beat me?",
+      "ja": "ソウル生存率{pct}%「{title}」でした！あなたは何％？",
+      "zh-cn": "我在首尔的生存率是{pct}%：「{title}」。你能超过我吗？",
+      "zh-tw": "我在首爾的生存率是{pct}%：「{title}」。你能超過我嗎？"
+    },
+    "restart": {
+      "ko": "다시 하기",
+      "en": "Play again",
+      "ja": "もう一度",
+      "zh-cn": "再玩一次",
+      "zh-tw": "再玩一次"
+    },
+    "planTrip": {
+      "ko": "내 여행 코스 짜 보기",
+      "en": "Plan my Seoul days",
+      "ja": "旅行コースを作る",
+      "zh-cn": "规划我的首尔行程",
+      "zh-tw": "規劃我的首爾行程"
+    },
+    "otherTests": {
+      "ko": "다른 테스트 해보기",
+      "en": "Try other tests",
+      "ja": "ほかのテストも見る",
+      "zh-cn": "试试其他测试",
+      "zh-tw": "試試其他測試"
+    },
+    "storyCta": {
+      "ko": "너는 서울에서 살아남을까? 👉 checkeastpoint.com/play",
+      "en": "Can you survive Seoul? 👉 checkeastpoint.com/play",
+      "ja": "あなたはソウルで生き残れる？ 👉 checkeastpoint.com/play",
+      "zh-cn": "你能在首尔活下来吗？👉 checkeastpoint.com/play",
+      "zh-tw": "你能在首爾活下來嗎？👉 checkeastpoint.com/play"
+    },
+    "noService": {
+      "ko": "서비스 없음",
+      "en": "No Service",
+      "ja": "圏外",
+      "zh-cn": "无服务",
+      "zh-tw": "無服務"
+    },
+    "settings": {
+      "ko": "설정",
+      "en": "Settings",
+      "ja": "設定",
+      "zh-cn": "设置",
+      "zh-tw": "設定"
+    },
+    "wifiLost": {
+      "ko": "와이파이 연결 끊김 📵",
+      "en": "Wi-Fi disconnected 📵",
+      "ja": "Wi-Fiが切れました 📵",
+      "zh-cn": "Wi-Fi已断开 📵",
+      "zh-tw": "Wi-Fi已斷開 📵"
+    },
+    "roamingBill": {
+      "ko": "로밍 요금 ₩30,000 💸",
+      "en": "Roaming charge ₩30,000 💸",
+      "ja": "ローミング料金 ₩30,000 💸",
+      "zh-cn": "漫游费 ₩30,000 💸",
+      "zh-tw": "漫遊費 ₩30,000 💸"
+    },
+    "sound": {
+      "ko": "효과음",
+      "en": "Sound",
+      "ja": "効果音",
+      "zh-cn": "音效",
+      "zh-tw": "音效"
+    }
+  },
+  "places": {
+    "airport": {
+      "ko": "인천공항",
+      "en": "Incheon Airport",
+      "ja": "仁川空港",
+      "zh-cn": "仁川机场",
+      "zh-tw": "仁川機場"
+    },
+    "hotel": {
+      "ko": "명동 숙소",
+      "en": "Myeongdong hotel",
+      "ja": "明洞の宿",
+      "zh-cn": "明洞酒店",
+      "zh-tw": "明洞飯店"
+    },
+    "palace": {
+      "ko": "경복궁",
+      "en": "Gyeongbokgung",
+      "ja": "景福宮",
+      "zh-cn": "景福宫",
+      "zh-tw": "景福宮"
+    },
+    "market": {
+      "ko": "광장시장",
+      "en": "Gwangjang Market",
+      "ja": "広蔵市場",
+      "zh-cn": "广藏市场",
+      "zh-tw": "廣藏市場"
+    },
+    "subway": {
+      "ko": "지하철",
+      "en": "Subway",
+      "ja": "地下鉄",
+      "zh-cn": "地铁",
+      "zh-tw": "地鐵"
+    },
+    "hongdae": {
+      "ko": "홍대",
+      "en": "Hongdae",
+      "ja": "弘大",
+      "zh-cn": "弘大",
+      "zh-tw": "弘大"
+    }
+  },
+  "events": [
+    {
+      "id": "signal",
+      "place": "airport",
+      "time": "21:30",
+      "kind": "signal",
+      "item": "esim",
+      "prompt": {
+        "ko": "착륙! 그런데 폰이 \"서비스 없음\"이에요. 10초 안에 설정에서 연결하세요!",
+        "en": "Touchdown! Your phone says \"No Service\". Fix it in Settings within 10 seconds!",
+        "ja": "着陸！でもスマホは「圏外」。10秒以内に設定で接続しよう！",
+        "zh-cn": "落地了！手机显示「无服务」。10秒内在设置里连上网！",
+        "zh-tw": "落地了！手機顯示「無服務」。10秒內在設定裡連上網路！"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -20,
+          "wallet": 0,
+          "text": {
+            "ko": "📶 공항 와이파이",
+            "en": "📶 Airport Wi-Fi",
+            "ja": "📶 空港Wi-Fi",
+            "zh-cn": "📶 机场Wi-Fi",
+            "zh-tw": "📶 機場Wi-Fi"
+          },
+          "result": {
+            "ko": "공항에서는 잘 됐는데… 공항철도를 타자마자 신호가 0칸이 됐어요.",
+            "en": "Worked great in the terminal… then dropped to zero bars the moment you left.",
+            "ja": "空港ではバッチリ…でも空港を出た瞬間に電波ゼロ。",
+            "zh-cn": "机场里很顺……一出机场信号就归零了。",
+            "zh-tw": "機場裡很順……一出機場訊號就歸零了。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": 0,
+          "text": {
+            "ko": "📲 한국 eSIM 켜기",
+            "en": "📲 Switch on a Korea eSIM",
+            "ja": "📲 韓国eSIMをオン",
+            "zh-cn": "📲 打开韩国eSIM",
+            "zh-tw": "📲 開啟韓國eSIM"
+          },
+          "result": {
+            "ko": "미리 깔아 둔 eSIM 덕분에 바로 5G 연결!",
+            "en": "Your pre-installed eSIM connects to 5G right away!",
+            "ja": "事前に入れたeSIMですぐに5G接続！",
+            "zh-cn": "提前装好的eSIM，马上连上5G！",
+            "zh-tw": "提前裝好的eSIM，馬上連上5G！"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": -30000,
+          "text": {
+            "ko": "🌐 로밍 켜기",
+            "en": "🌐 Turn on roaming",
+            "ja": "🌐 ローミングをオン",
+            "zh-cn": "🌐 开启漫游",
+            "zh-tw": "🌐 開啟漫遊"
+          },
+          "result": {
+            "ko": "연결은 됐는데… 로밍 요금 문자가 와요. 💸",
+            "en": "You're online… and so is your roaming bill. 💸",
+            "ja": "つながった…けどローミング料金の通知が。💸",
+            "zh-cn": "连上了……漫游费短信也来了。💸",
+            "zh-tw": "連上了……漫遊費簡訊也來了。💸"
+          }
+        }
+      ],
+      "timeout": {
+        "battery": -25,
+        "wallet": 0,
+        "result": {
+          "ko": "와이파이 비밀번호를 찾느라 20분을 헤맸어요.",
+          "en": "You spent 20 minutes hunting for the Wi-Fi password.",
+          "ja": "Wi-Fiのパスワードを探して20分さまよいました。",
+          "zh-cn": "你花了20分钟找Wi-Fi密码。",
+          "zh-tw": "你花了20分鐘找Wi-Fi密碼。"
+        }
+      },
+      "fact": {
+        "ko": "공항 와이파이는 공항 안에서만 돼요. 출발 전에 eSIM이나 유심을 준비하면 도착하자마자 지도를 쓸 수 있어요.",
+        "en": "Airport Wi-Fi ends at the airport doors. An eSIM or SIM bought before you fly gets you maps the moment you land.",
+        "ja": "空港Wi-Fiは空港の中だけ。出発前にeSIMやSIMを用意すれば、着いてすぐ地図が使えます。",
+        "zh-cn": "机场Wi-Fi只能在机场里用。出发前准备好eSIM或电话卡，一落地就能用地图。",
+        "zh-tw": "機場Wi-Fi只能在機場裡用。出發前準備好eSIM或電話卡，一落地就能用地圖。"
+      }
+    },
+    {
+      "id": "transfer",
+      "place": "airport",
+      "time": "21:50",
+      "kind": "choice",
+      "item": "airport",
+      "prompt": {
+        "ko": "이제 서울 시내 숙소로 가야 해요. 뭘 탈까요?",
+        "en": "Time to get to your hotel in central Seoul. How?",
+        "ja": "ソウル市内の宿へ向かおう。何に乗る？",
+        "zh-cn": "该去首尔市区的酒店了。坐什么？",
+        "zh-tw": "該去首爾市區的飯店了。坐什麼？"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": 0,
+          "wallet": -70000,
+          "text": {
+            "ko": "🚕 공항 앞 택시",
+            "en": "🚕 A taxi from the curb",
+            "ja": "🚕 空港前のタクシー",
+            "zh-cn": "🚕 机场门口打车",
+            "zh-tw": "🚕 機場門口叫計程車"
+          },
+          "result": {
+            "ko": "편하긴 한데 7만 원 가까이 나왔어요. 밤 할증까지!",
+            "en": "Comfy, but close to ₩70,000 with the late-night surcharge!",
+            "ja": "楽だけど、深夜割増で7万ウォン近く！",
+            "zh-cn": "舒服是舒服，加上夜间加价快7万韩元了！",
+            "zh-tw": "舒服是舒服，加上夜間加價快7萬韓元了！"
+          }
+        },
+        {
+          "ok": true,
+          "battery": -5,
+          "wallet": -10000,
+          "text": {
+            "ko": "🚄 공항철도(AREX)",
+            "en": "🚄 Airport Railroad (AREX)",
+            "ja": "🚄 空港鉄道(AREX)",
+            "zh-cn": "🚄 机场铁路(AREX)",
+            "zh-tw": "🚄 機場鐵路(AREX)"
+          },
+          "result": {
+            "ko": "빠르고 싸게 서울역 도착. 여기서 지하철로 갈아타요.",
+            "en": "Fast and cheap to Seoul Station, then one subway hop.",
+            "ja": "速くて安くソウル駅に到着。地下鉄に乗り換え。",
+            "zh-cn": "又快又便宜到首尔站，再换乘地铁。",
+            "zh-tw": "又快又便宜到首爾站，再換乘地鐵。"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -60,
+          "wallet": 0,
+          "text": {
+            "ko": "🚶 걸어간다 (가까워 보임)",
+            "en": "🚶 Walk (it looks close)",
+            "ja": "🚶 歩く(近そう)",
+            "zh-cn": "🚶 走过去(看起来很近)",
+            "zh-tw": "🚶 走過去(看起來很近)"
+          },
+          "result": {
+            "ko": "인천공항은 섬에 있어요. 서울까지 걸으면 약 12시간…",
+            "en": "Incheon Airport is on an island. Walking to Seoul takes about 12 hours…",
+            "ja": "仁川空港は島にあります。ソウルまで歩くと約12時間…",
+            "zh-cn": "仁川机场在岛上。走到首尔要大约12小时……",
+            "zh-tw": "仁川機場在島上。走到首爾要大約12小時……"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "공항철도(AREX)나 공항버스가 가장 무난해요. 짐이 많거나 늦은 밤이면 미리 예약한 공항 픽업이 편해요.",
+        "en": "AREX trains and airport buses are the easy, cheap way in. With lots of luggage or a late arrival, a pre-booked transfer is less stress.",
+        "ja": "空港鉄道(AREX)か空港バスが無難。荷物が多い・夜遅い時は事前予約の送迎が楽です。",
+        "zh-cn": "机场铁路(AREX)或机场大巴最省心。行李多或深夜到达，提前预约接机更轻松。",
+        "zh-tw": "機場鐵路(AREX)或機場大巴最省心。行李多或深夜到達，提前預約接機更輕鬆。"
+      }
+    },
+    {
+      "id": "plug",
+      "place": "hotel",
+      "time": "23:30",
+      "kind": "choice",
+      "prompt": {
+        "ko": "숙소 도착! 배터리가 5%예요. 어떤 충전기를 꽂을까요?",
+        "en": "Hotel! Your phone is at 5%. Which plug fits the wall?",
+        "ja": "宿に到着！バッテリー残り5%。どのプラグが合う？",
+        "zh-cn": "到酒店了！手机只剩5%。哪种插头能插上？",
+        "zh-tw": "到飯店了！手機只剩5%。哪種插頭能插上？"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -10,
+          "wallet": 0,
+          "text": {
+            "ko": "🔌 납작한 11자 (미국식)",
+            "en": "🔌 Flat pins (US type)",
+            "ja": "🔌 平たい2本(アメリカ式)",
+            "zh-cn": "🔌 两个扁脚(美式)",
+            "zh-tw": "🔌 兩個扁腳(美式)"
+          },
+          "result": {
+            "ko": "안 들어가요… 편의점까지 다녀왔어요.",
+            "en": "Doesn't fit… off to the convenience store you go.",
+            "ja": "入らない…コンビニまで買いに行きました。",
+            "zh-cn": "插不进去……只好跑一趟便利店。",
+            "zh-tw": "插不進去……只好跑一趟便利商店。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 15,
+          "wallet": 0,
+          "text": {
+            "ko": "🔌 동그란 두 개 (유럽식)",
+            "en": "🔌 Two round pins (Europe type)",
+            "ja": "🔌 丸い2本(ヨーロッパ式)",
+            "zh-cn": "🔌 两个圆脚(欧式)",
+            "zh-tw": "🔌 兩個圓腳(歐式)"
+          },
+          "result": {
+            "ko": "딱 맞아요! 충전 시작.",
+            "en": "Perfect fit! Charging.",
+            "ja": "ぴったり！充電開始。",
+            "zh-cn": "正好！开始充电。",
+            "zh-tw": "正好！開始充電。"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -10,
+          "wallet": 0,
+          "text": {
+            "ko": "🔌 굵은 세 개 (영국식)",
+            "en": "🔌 Three chunky pins (UK type)",
+            "ja": "🔌 太い3本(イギリス式)",
+            "zh-cn": "🔌 三个粗脚(英式)",
+            "zh-tw": "🔌 三個粗腳(英式)"
+          },
+          "result": {
+            "ko": "벽에 대 보기만 했어요. 안 맞아요.",
+            "en": "You hold it up to the wall. Nope.",
+            "ja": "壁に当ててみただけ。合いません。",
+            "zh-cn": "对着墙比了比，不行。",
+            "zh-tw": "對著牆比了比，不行。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "한국은 220V, 동그란 핀 두 개짜리 C/F 타입 콘센트를 써요.",
+        "en": "Korea uses 220V and round two-pin Type C/F sockets.",
+        "ja": "韓国は220V、丸ピン2本のC/Fタイプのコンセントです。",
+        "zh-cn": "韩国电压220V，用两个圆脚的C/F型插座。",
+        "zh-tw": "韓國電壓220V，用兩個圓腳的C/F型插座。"
+      }
+    },
+    {
+      "id": "maps",
+      "place": "palace",
+      "time": "09:00",
+      "kind": "choice",
+      "prompt": {
+        "ko": "아침! 경복궁에 가려고 지도 앱을 켜요. 어떤 앱?",
+        "en": "Morning! Opening a map app to get to Gyeongbokgung. Which one?",
+        "ja": "朝！景福宮へ行くため地図アプリを開く。どれ？",
+        "zh-cn": "早上了！打开地图App去景福宫。用哪个？",
+        "zh-tw": "早上了！開啟地圖App去景福宮。用哪個？"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -20,
+          "wallet": 0,
+          "text": {
+            "ko": "🗺️ 늘 쓰던 구글맵",
+            "en": "🗺️ Google Maps, as always",
+            "ja": "🗺️ いつものGoogleマップ",
+            "zh-cn": "🗺️ 一直用的谷歌地图",
+            "zh-tw": "🗺️ 一直用的Google 地圖"
+          },
+          "result": {
+            "ko": "도보 길 안내가 안 나와요. 같은 골목을 세 바퀴 돌았어요.",
+            "en": "No walking directions. You circled the same alley three times.",
+            "ja": "徒歩ナビが出ない。同じ路地を3周しました。",
+            "zh-cn": "没有步行导航。同一条巷子绕了三圈。",
+            "zh-tw": "沒有步行導航。同一條巷子繞了三圈。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": 0,
+          "text": {
+            "ko": "🟢 네이버맵 / 카카오맵",
+            "en": "🟢 Naver Map / Kakao Map",
+            "ja": "🟢 NAVERマップ / カカオマップ",
+            "zh-cn": "🟢 Naver地图 / Kakao地图",
+            "zh-tw": "🟢 Naver地圖 / Kakao地圖"
+          },
+          "result": {
+            "ko": "출구 번호까지 알려 줘요. 완벽!",
+            "en": "It even tells you which subway exit to take. Perfect!",
+            "ja": "出口番号まで教えてくれる。完璧！",
+            "zh-cn": "连地铁出口号都告诉你了。完美！",
+            "zh-tw": "連地鐵出口號都告訴你了。完美！"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "한국에서는 구글맵의 도보·자동차 길 안내가 제한돼요. 여행자 대부분은 네이버맵이나 카카오맵을 써요(영어 지원).",
+        "en": "Google Maps can't give walking or driving directions in Korea. Most travelers use Naver Map or Kakao Map, both in English.",
+        "ja": "韓国ではGoogleマップの徒歩・車のナビが制限されています。旅行者の多くはNAVERマップかカカオマップ(日本語対応)を使います。",
+        "zh-cn": "在韩国，谷歌地图的步行和驾车导航受限。多数游客用Naver地图或Kakao地图（支持中文）。",
+        "zh-tw": "在韓國，Google 地圖的步行和駕車導航受限。多數遊客用Naver地圖或Kakao地圖（支援中文）。"
+      }
+    },
+    {
+      "id": "exit",
+      "place": "palace",
+      "time": "09:20",
+      "kind": "exit",
+      "prompt": {
+        "ko": "경복궁역 도착! 궁으로 나가는 출구를 6초 안에 찾으세요.",
+        "en": "Gyeongbokgung Station! Find the exit to the palace in 6 seconds.",
+        "ja": "景福宮駅に到着！宮殿への出口を6秒で探そう。",
+        "zh-cn": "到景福宫站了！6秒内找到去宫殿的出口。",
+        "zh-tw": "到景福宮站了！6秒內找到去宮殿的出口。"
+      },
+      "options": [
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": 0,
+          "text": {
+            "ko": "5번 출구",
+            "en": "Exit 5",
+            "ja": "5番出口",
+            "zh-cn": "5号出口",
+            "zh-tw": "5號出口"
+          },
+          "result": {
+            "ko": "5번 출구로 나오자 바로 궁궐 담장이에요!",
+            "en": "Out of Exit 5 and the palace walls are right there!",
+            "ja": "5番出口を出ると、すぐ宮殿の塀！",
+            "zh-cn": "从5号出口出来，宫墙就在眼前！",
+            "zh-tw": "從5號出口出來，宮牆就在眼前！"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -15,
+          "wallet": 0,
+          "text": {
+            "ko": "다른 출구",
+            "en": "Another exit",
+            "ja": "別の出口",
+            "zh-cn": "别的出口",
+            "zh-tw": "別的出口"
+          },
+          "result": {
+            "ko": "엉뚱한 출구로 나와서 한 블록을 빙 돌아왔어요.",
+            "en": "Wrong exit. You walked all the way around the block.",
+            "ja": "違う出口から出て、ぐるっと一周しました。",
+            "zh-cn": "出错口了，绕了一整个街区。",
+            "zh-tw": "出錯口了，繞了一整個街區。"
+          }
+        }
+      ],
+      "timeout": {
+        "battery": -20,
+        "wallet": 0,
+        "result": {
+          "ko": "표지판 앞에서 멍하니 서 있다가 사람들에게 밀려 나왔어요.",
+          "en": "You froze at the signs and got swept out by the crowd.",
+          "ja": "案内板の前で固まって、人波に押し出されました。",
+          "zh-cn": "你在指示牌前发呆，被人流挤了出去。",
+          "zh-tw": "你在指示牌前發呆，被人流擠了出去。"
+        }
+      },
+      "fact": {
+        "ko": "서울 지하철은 출구 번호가 중요해요. 지도 앱에 \"몇 번 출구\"가 나오니 그 번호만 따라가면 돼요. 경복궁은 경복궁역 5번 출구예요.",
+        "en": "In Seoul, the exit number matters. Map apps tell you which exit; just follow it. For the palace it's Exit 5 at Gyeongbokgung Station.",
+        "ja": "ソウルの地下鉄は出口番号が大事。地図アプリが出口番号を教えてくれます。景福宮は景福宮駅5番出口。",
+        "zh-cn": "首尔地铁出口号很重要。地图App会告诉你几号出口，跟着走就行。景福宫是景福宫站5号出口。",
+        "zh-tw": "首爾地鐵出口號很重要。地圖App會告訴你幾號出口，跟著走就行。景福宮是景福宮站5號出口。"
+      }
+    },
+    {
+      "id": "solo",
+      "place": "market",
+      "time": "12:30",
+      "kind": "choice",
+      "item": "foodtour",
+      "prompt": {
+        "ko": "점심! 혼자 고깃집에 들어갔더니 \"2인분부터예요\"라고 해요.",
+        "en": "Lunch! You walk into a BBQ place alone. \"Two servings minimum.\"",
+        "ja": "ランチ！ひとりで焼肉店に入ったら「2人前からです」。",
+        "zh-cn": "午饭！一个人走进烤肉店，店员说：「两人份起点」。",
+        "zh-tw": "午飯！一個人走進烤肉店，店員說：「兩人份起點」。"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -10,
+          "wallet": 0,
+          "text": {
+            "ko": "😤 왜 안 되냐고 따진다",
+            "en": "😤 Argue about it",
+            "ja": "😤 なんでダメなのか抗議",
+            "zh-cn": "😤 跟店员理论",
+            "zh-tw": "😤 跟店員理論"
+          },
+          "result": {
+            "ko": "서로 말이 안 통하고… 배만 더 고파졌어요.",
+            "en": "Lost in translation, and now you're even hungrier.",
+            "ja": "言葉が通じず…お腹が減っただけ。",
+            "zh-cn": "语言不通……肚子更饿了。",
+            "zh-tw": "語言不通……肚子更餓了。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 5,
+          "wallet": -15000,
+          "text": {
+            "ko": "🥞 시장 노점에서 빈대떡 먹기",
+            "en": "🥞 Go eat bindaetteok at a market stall",
+            "ja": "🥞 市場の屋台でピンデトック",
+            "zh-cn": "🥞 去市场摊位吃绿豆煎饼",
+            "zh-tw": "🥞 去市場攤位吃綠豆煎餅"
+          },
+          "result": {
+            "ko": "광장시장 노점은 혼자서도 OK! 바삭한 빈대떡 성공.",
+            "en": "Market stalls are solo-friendly. Crispy bindaetteok, achieved.",
+            "ja": "広蔵市場の屋台はひとりでもOK！サクサクのピンデトック。",
+            "zh-cn": "广藏市场的摊位一个人也OK！酥脆的绿豆煎饼到手。",
+            "zh-tw": "廣藏市場的攤位一個人也OK！酥脆的綠豆煎餅到手。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 10,
+          "wallet": -36000,
+          "text": {
+            "ko": "🥩 그냥 2인분 시킨다",
+            "en": "🥩 Just order two",
+            "ja": "🥩 2人前たのむ",
+            "zh-cn": "🥩 那就点两份",
+            "zh-tw": "🥩 那就點兩份"
+          },
+          "result": {
+            "ko": "배는 엄청 부른데 지갑이 홀쭉해졌어요.",
+            "en": "Very full. Wallet, less so.",
+            "ja": "お腹はパンパン、財布はペコペコ。",
+            "zh-cn": "吃得很饱，钱包瘪了。",
+            "zh-tw": "吃得很飽，錢包癟了。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "한국 고깃집은 2인분부터 파는 곳이 많아요. 혼자라면 시장 노점, 국밥집, 김밥집이 편해요.",
+        "en": "Many Korean BBQ places sell two servings minimum. Solo? Market stalls, gukbap and gimbap shops are easy wins.",
+        "ja": "韓国の焼肉店は2人前からの店が多いです。ひとりなら市場の屋台、クッパ店、キンパ店が気楽。",
+        "zh-cn": "韩国很多烤肉店两人份起点。一个人的话，市场摊位、汤饭店、紫菜包饭店更方便。",
+        "zh-tw": "韓國很多烤肉店兩人份起點。一個人的話，市場攤位、湯飯店、韓式飯捲店更方便。"
+      }
+    },
+    {
+      "id": "kiosk",
+      "place": "market",
+      "time": "12:45",
+      "kind": "kiosk",
+      "prompt": {
+        "ko": "분식집은 키오스크로만 주문받아요. 25초 안에 주문하세요!",
+        "en": "This snack bar only takes kiosk orders. Order in 25 seconds!",
+        "ja": "この軽食屋はキオスク注文のみ。25秒で注文しよう！",
+        "zh-cn": "这家小吃店只能用点餐机点单。25秒内点好餐！",
+        "zh-tw": "這家小吃店只能用點餐機點單。25秒內點好餐！"
+      },
+      "options": [
+        {
+          "ok": true,
+          "battery": 5,
+          "wallet": -9000,
+          "text": {
+            "ko": "주문 성공",
+            "en": "Order placed",
+            "ja": "注文成功",
+            "zh-cn": "点餐成功",
+            "zh-tw": "點餐成功"
+          },
+          "result": {
+            "ko": "띵동! 주문 성공. 이제 키오스크도 무섭지 않아요.",
+            "en": "Ding! Order placed. Kiosks don't scare you anymore.",
+            "ja": "ピンポン！注文成功。もうキオスクは怖くない。",
+            "zh-cn": "叮咚！点餐成功。再也不怕点餐机了。",
+            "zh-tw": "叮咚！點餐成功。再也不怕點餐機了。"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -15,
+          "wallet": 0,
+          "text": {
+            "ko": "주문 실패",
+            "en": "Order failed",
+            "ja": "注文失敗",
+            "zh-cn": "点餐失败",
+            "zh-tw": "點餐失敗"
+          },
+          "result": {
+            "ko": "뒤에 줄이 길어져서 그냥 나왔어요…",
+            "en": "The line behind you grew, so you gave up…",
+            "ja": "後ろに行列ができて、あきらめました…",
+            "zh-cn": "身后排起长队，只好放弃……",
+            "zh-tw": "身後排起長隊，只好放棄……"
+          }
+        }
+      ],
+      "timeout": {
+        "battery": -15,
+        "wallet": 0,
+        "result": {
+          "ko": "화면이 처음으로 돌아갔어요. 다시 처음부터…",
+          "en": "The screen reset to the start. Back to square one…",
+          "ja": "画面が最初に戻りました。また最初から…",
+          "zh-cn": "屏幕回到了首页。从头再来……",
+          "zh-tw": "螢幕回到了首頁。從頭再來……"
+        }
+      },
+      "fact": {
+        "ko": "키오스크 첫 화면 아래나 구석에 🌐 언어 버튼이 있는 경우가 많아요. 매장=먹고 가기, 포장=가져가기, 결제는 대부분 카드예요.",
+        "en": "Most kiosks have a 🌐 language bar on the first screen. 매장 = eat in, 포장 = take out, and most take cards.",
+        "ja": "多くのキオスクは最初の画面に🌐言語ボタンがあります。매장=店内、포장=持ち帰り。支払いはほぼカードOK。",
+        "zh-cn": "大多数点餐机首页都有🌐语言按钮。매장=堂食，포장=打包，大多可刷卡。",
+        "zh-tw": "大多數點餐機首頁都有🌐語言按鈕。매장=堂食，포장=打包，大多可刷卡。"
+      }
+    },
+    {
+      "id": "tip",
+      "place": "market",
+      "time": "13:10",
+      "kind": "choice",
+      "prompt": {
+        "ko": "사장님이 정말 친절했어요. 계산할 때 어떻게 할까요?",
+        "en": "The owner was super kind. What do you do when you pay?",
+        "ja": "店主がとても親切でした。会計のとき、どうする？",
+        "zh-cn": "老板人超好。结账时怎么做？",
+        "zh-tw": "老闆人超好。結賬時怎麼做？"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -5,
+          "wallet": -5000,
+          "text": {
+            "ko": "💵 팁 5,000원 두고 나가기",
+            "en": "💵 Leave a ₩5,000 tip",
+            "ja": "💵 チップ5,000ウォンを置いていく",
+            "zh-cn": "💵 留5000韩元小费",
+            "zh-tw": "💵 留5000韓元小費"
+          },
+          "result": {
+            "ko": "사장님이 두 블록을 뛰어와서 \"돈 두고 가셨어요!\" 하고 돌려줬어요. 🏃",
+            "en": "The owner chased you two blocks to hand back the money you \"forgot\". 🏃",
+            "ja": "店主が2ブロック走って「お金忘れてますよ！」と返しに来ました。🏃",
+            "zh-cn": "老板追了两条街，把你「忘带」的钱还给你。🏃",
+            "zh-tw": "老闆追了兩條街，把你「忘帶」的錢還給你。🏃"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 5,
+          "wallet": 0,
+          "text": {
+            "ko": "🙇 \"잘 먹었습니다!\" 인사하기",
+            "en": "🙇 Say \"잘 먹었습니다!\" (thanks for the meal)",
+            "ja": "🙇「チャル モゴッスムニダ！」とあいさつ",
+            "zh-cn": "🙇 说「잘 먹었습니다！」(多谢款待)",
+            "zh-tw": "🙇 說「잘 먹었습니다！」(多謝款待)"
+          },
+          "result": {
+            "ko": "사장님이 활짝 웃어요. 이게 최고의 팁이에요.",
+            "en": "The owner beams. That's the best tip there is.",
+            "ja": "店主がにっこり。これが最高のチップ。",
+            "zh-cn": "老板笑开了花。这才是最好的小费。",
+            "zh-tw": "老闆笑開了花。這才是最好的小費。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "한국은 팁 문화가 없어요. 식당, 택시, 카페 모두 적힌 가격만 내면 돼요.",
+        "en": "Korea has no tipping culture. Restaurants, taxis, cafes: you pay the listed price.",
+        "ja": "韓国にチップ文化はありません。食堂もタクシーもカフェも表示価格だけでOK。",
+        "zh-cn": "韩国没有小费文化。餐厅、出租车、咖啡店都只付标价。",
+        "zh-tw": "韓國沒有小費文化。餐廳、計程車、咖啡店都只付標價。"
+      }
+    },
+    {
+      "id": "pink",
+      "place": "subway",
+      "time": "15:00",
+      "kind": "choice",
+      "prompt": {
+        "ko": "지하철이 붐벼요. 분홍색 자리 하나만 비어 있어요.",
+        "en": "The subway is packed. Only a pink seat is free.",
+        "ja": "地下鉄が混んでいる。ピンクの席だけ空いている。",
+        "zh-cn": "地铁很挤，只剩一个粉色座位空着。",
+        "zh-tw": "地鐵很擠，只剩一個粉色座位空著。"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": 5,
+          "wallet": 0,
+          "text": {
+            "ko": "💺 얼른 앉는다",
+            "en": "💺 Grab it",
+            "ja": "💺 すぐ座る",
+            "zh-cn": "💺 赶紧坐下",
+            "zh-tw": "💺 趕緊坐下"
+          },
+          "result": {
+            "ko": "주변 시선이 따가워요… 다음 역에서 슬쩍 일어났어요.",
+            "en": "You feel every eye on you… and quietly stand up at the next stop.",
+            "ja": "周りの視線が痛い…次の駅でそっと立ちました。",
+            "zh-cn": "周围的目光好扎人……下一站悄悄站了起来。",
+            "zh-tw": "周圍的目光好扎人……下一站悄悄站了起來。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": 0,
+          "text": {
+            "ko": "🧍 비워 둔다",
+            "en": "🧍 Leave it empty",
+            "ja": "🧍 空けておく",
+            "zh-cn": "🧍 让它空着",
+            "zh-tw": "🧍 讓它空著"
+          },
+          "result": {
+            "ko": "역시 매너 여행자! 옆 할머니가 엄지를 들어 줬어요. 👍",
+            "en": "Respect. The grandma next to you gives you a thumbs up. 👍",
+            "ja": "さすがマナー旅行者！隣のおばあさんがグッド👍",
+            "zh-cn": "有礼貌！旁边的奶奶给你点了个赞。👍",
+            "zh-tw": "有禮貌！旁邊的奶奶給你點了個贊。👍"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "분홍색 자리는 임산부 배려석이에요. 비어 있어도 비워 두는 게 매너예요.",
+        "en": "Pink seats are reserved for pregnant women. Leave them empty, even when nobody's using them.",
+        "ja": "ピンクの席は妊婦さん優先席。空いていても空けておくのがマナー。",
+        "zh-cn": "粉色座位是孕妇专座。即使空着也要留着。",
+        "zh-tw": "粉色座位是孕婦專座。即使空著也要留著。"
+      }
+    },
+    {
+      "id": "tmoney",
+      "place": "subway",
+      "time": "15:20",
+      "kind": "choice",
+      "item": "tmoney",
+      "prompt": {
+        "ko": "삐빅! 교통카드 잔액 부족. 역 충전기 앞이에요.",
+        "en": "Beep! Your T-money card is out of credit. You're at the station machine.",
+        "ja": "ピピッ！交通カードの残高不足。駅のチャージ機の前。",
+        "zh-cn": "嘀嘀！交通卡余额不足。你站在车站充值机前。",
+        "zh-tw": "嘀嘀！交通卡餘額不足。你站在車站充值機前。"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -15,
+          "wallet": 0,
+          "text": {
+            "ko": "💳 신용카드로 충전",
+            "en": "💳 Top up with your credit card",
+            "ja": "💳 クレジットカードでチャージ",
+            "zh-cn": "💳 用信用卡充值",
+            "zh-tw": "💳 用信用卡充值"
+          },
+          "result": {
+            "ko": "카드를 넣을 곳이 없어요… 기계가 현금만 받아요.",
+            "en": "There's nowhere to put the card… the machine only takes cash.",
+            "ja": "カードを入れる所がない…機械は現金のみ。",
+            "zh-cn": "没地方插卡……机器只收现金。",
+            "zh-tw": "沒地方插卡……機器只收現金。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": -10000,
+          "text": {
+            "ko": "💵 현금으로 충전",
+            "en": "💵 Top up with cash",
+            "ja": "💵 現金でチャージ",
+            "zh-cn": "💵 用现金充值",
+            "zh-tw": "💵 用現金充值"
+          },
+          "result": {
+            "ko": "만 원 넣고 충전 완료. 다시 출발!",
+            "en": "₩10,000 in, topped up, off you go!",
+            "ja": "1万ウォン入れてチャージ完了。出発！",
+            "zh-cn": "塞进一万韩元，充值完成，出发！",
+            "zh-tw": "塞進一萬韓元，充值完成，出發！"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -25,
+          "wallet": 0,
+          "text": {
+            "ko": "🏃 개찰구를 뛰어넘는다",
+            "en": "🏃 Jump the gate",
+            "ja": "🏃 改札を飛び越える",
+            "zh-cn": "🏃 翻过闸机",
+            "zh-tw": "🏃 翻過閘機"
+          },
+          "result": {
+            "ko": "역무원에게 바로 잡혔어요. 30분 동안 설명했어요.",
+            "en": "Caught instantly by station staff. That was a long 30 minutes.",
+            "ja": "駅員にすぐ捕まりました。30分説明するはめに。",
+            "zh-cn": "立刻被站务员拦住，解释了30分钟。",
+            "zh-tw": "立刻被站務員攔住，解釋了30分鐘。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "역 충전기는 대부분 현금만 받아요. 와우패스처럼 카드나 외화로 충전하는 여행자용 교통카드도 있어요.",
+        "en": "Station top-up machines usually take cash only. Traveler cards like WOWPASS can be topped up with foreign cash or card.",
+        "ja": "駅のチャージ機はほぼ現金のみ。WOWPASSのように外貨やカードでチャージできる旅行者向けカードもあります。",
+        "zh-cn": "车站充值机大多只收现金。也有像WOWPASS这样能用外币或银行卡充值的游客交通卡。",
+        "zh-tw": "車站充值機大多隻收現金。也有像WOWPASS這樣能用外幣或銀行卡充值的遊客交通卡。"
+      }
+    },
+    {
+      "id": "taxi",
+      "place": "hongdae",
+      "time": "23:10",
+      "kind": "choice",
+      "prompt": {
+        "ko": "홍대에서 신나게 놀았어요. 밤 11시, 숙소로 돌아가야 해요.",
+        "en": "Great night out in Hongdae. It's 11 pm and time to head back.",
+        "ja": "弘大で楽しく遊んだ。夜11時、宿に帰ろう。",
+        "zh-cn": "在弘大玩嗨了。晚上11点，该回酒店了。",
+        "zh-tw": "在弘大玩嗨了。晚上11點，該回飯店了。"
+      },
+      "options": [
+        {
+          "ok": false,
+          "battery": -10,
+          "wallet": -40000,
+          "text": {
+            "ko": "🤝 택시 기사님과 가격 흥정",
+            "en": "🤝 Haggle a price with a taxi driver",
+            "ja": "🤝 タクシー運転手と値段交渉",
+            "zh-cn": "🤝 跟司机讲价",
+            "zh-tw": "🤝 跟司機講價"
+          },
+          "result": {
+            "ko": "흥정했더니 오히려 미터기보다 비싸게 냈어요.",
+            "en": "You \"negotiated\" a price higher than the meter.",
+            "ja": "交渉したら、メーターより高くなりました。",
+            "zh-cn": "讲完价反而比打表还贵。",
+            "zh-tw": "講完價反而比打表還貴。"
+          }
+        },
+        {
+          "ok": true,
+          "battery": 0,
+          "wallet": -15000,
+          "text": {
+            "ko": "📱 택시 앱으로 부르기",
+            "en": "📱 Call one with a taxi app",
+            "ja": "📱 タクシーアプリで呼ぶ",
+            "zh-cn": "📱 用打车App叫车",
+            "zh-tw": "📱 用叫計程車App叫車"
+          },
+          "result": {
+            "ko": "목적지도 정확하고 요금도 미터기 그대로. 편하게 귀가!",
+            "en": "Right destination, metered fare, easy ride home!",
+            "ja": "目的地も正確、料金もメーター通り。楽々帰宅！",
+            "zh-cn": "目的地准确，按表收费，轻松到家！",
+            "zh-tw": "目的地準確，按表收費，輕鬆到家！"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -20,
+          "wallet": 0,
+          "text": {
+            "ko": "🚇 막차까지 버틴다",
+            "en": "🚇 Wait for the last subway",
+            "ja": "🚇 終電まで粘る",
+            "zh-cn": "🚇 等末班地铁",
+            "zh-tw": "🚇 等末班地鐵"
+          },
+          "result": {
+            "ko": "막차를 놓쳐서 결국 한참 걸었어요.",
+            "en": "You missed the last train and ended up walking a long way.",
+            "ja": "終電を逃して、結局長いこと歩きました。",
+            "zh-cn": "错过了末班车，最后走了好久。",
+            "zh-tw": "錯過了末班車，最後走了好久。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "한국 택시는 미터기 요금이고 흥정하지 않아요. 밤 10시 이후엔 할증이 붙어요. 외국인은 K.Ride(카카오T 영어판) 같은 앱이 편해요.",
+        "en": "Korean taxis run on the meter, with no haggling, and a late-night surcharge from 10 pm. Apps like K.Ride (Kakao T for visitors) make it easy.",
+        "ja": "韓国のタクシーはメーター制で交渉なし。夜10時以降は割増。旅行者はK.Ride(カカオTの旅行者版)などのアプリが便利。",
+        "zh-cn": "韩国出租车按表计费，不讲价，晚上10点后有夜间加价。游客用K.Ride（Kakao T游客版）等App很方便。",
+        "zh-tw": "韓國計程車按表計費，不講價，晚上10點後有夜間加價。遊客用K.Ride（Kakao T遊客版）等App很方便。"
+      }
+    },
+    {
+      "id": "stay",
+      "place": "hotel",
+      "time": "23:50",
+      "kind": "choice",
+      "item": "hotel",
+      "prompt": {
+        "ko": "마지막 질문! 다음 여행에는 숙소를 어디에 잡을까요?",
+        "en": "Last one! For your next trip, where will you stay?",
+        "ja": "最後の質問！次の旅行では、どこに泊まる？",
+        "zh-cn": "最后一题！下次旅行住哪里？",
+        "zh-tw": "最後一題！下次旅行住哪裡？"
+      },
+      "options": [
+        {
+          "ok": true,
+          "battery": 10,
+          "wallet": 0,
+          "text": {
+            "ko": "🏨 지하철역 가까운 시내 (명동·홍대·종로)",
+            "en": "🏨 Central, near a subway station (Myeongdong, Hongdae, Jongno)",
+            "ja": "🏨 駅近の中心部(明洞・弘大・鍾路)",
+            "zh-cn": "🏨 市中心地铁站附近(明洞·弘大·钟路)",
+            "zh-tw": "🏨 市中心地鐵站附近(明洞·弘大·鍾路)"
+          },
+          "result": {
+            "ko": "어디든 30분 안! 여행이 훨씬 편해져요.",
+            "en": "Everywhere within 30 minutes. So much easier!",
+            "ja": "どこでも30分以内！旅がずっと楽に。",
+            "zh-cn": "去哪儿都在30分钟内！旅行轻松多了。",
+            "zh-tw": "去哪兒都在30分鐘內！旅行輕鬆多了。"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -20,
+          "wallet": 0,
+          "text": {
+            "ko": "💸 제일 싼 곳 (시내에서 1시간 반)",
+            "en": "💸 The cheapest place (90 min from downtown)",
+            "ja": "💸 一番安い所(中心部から1時間半)",
+            "zh-cn": "💸 最便宜的(离市区1个半小时)",
+            "zh-tw": "💸 最便宜的(離市區1個半小時)"
+          },
+          "result": {
+            "ko": "숙박비는 아꼈지만 매일 3시간씩 이동했어요.",
+            "en": "You saved on rooms and spent 3 hours a day on trains.",
+            "ja": "宿代は節約できたけど、毎日3時間移動。",
+            "zh-cn": "房费省了，每天却在路上花3小时。",
+            "zh-tw": "房費省了，每天卻在路上花3小時。"
+          }
+        },
+        {
+          "ok": false,
+          "battery": -30,
+          "wallet": -50000,
+          "text": {
+            "ko": "🤷 그때 가서 찾는다",
+            "en": "🤷 Figure it out when I land",
+            "ja": "🤷 着いてから探す",
+            "zh-cn": "🤷 到了再找",
+            "zh-tw": "🤷 到了再找"
+          },
+          "result": {
+            "ko": "주말 밤, 남은 방은 비싼 방뿐이었어요.",
+            "en": "Friday night: only the pricey rooms were left.",
+            "ja": "週末の夜、残っていたのは高い部屋だけ。",
+            "zh-cn": "周末夜里，只剩下贵的房间了。",
+            "zh-tw": "週末夜裡，只剩下貴的房間了。"
+          }
+        }
+      ],
+      "fact": {
+        "ko": "서울은 지하철역 가까운 시내에 묵으면 이동 시간이 확 줄어요. 첫 여행이라면 명동·종로(관광), 홍대(밤 문화)가 무난해요.",
+        "en": "Staying central and near a subway line saves hours. First trip? Myeongdong or Jongno for sights, Hongdae for nightlife.",
+        "ja": "ソウルは駅近の中心部に泊まると移動時間がぐっと減ります。初めてなら明洞・鍾路(観光)、弘大(ナイトライフ)が無難。",
+        "zh-cn": "住在首尔市中心地铁站附近能省下大把时间。第一次去的话，明洞、钟路（观光）和弘大（夜生活）都不错。",
+        "zh-tw": "住在首爾市中心地鐵站附近能省下大把時間。第一次去的話，明洞、鍾路（觀光）和弘大（夜生活）都不錯。"
+      }
+    }
+  ],
+  "kiosk": {
+    "goal": {
+      "ko": "주문: 매장에서 먹기 · 호떡 1 + 식혜 1 · 카드 결제",
+      "en": "Order: eat in · 1 hotteok + 1 sikhye · pay by card",
+      "ja": "注文：店内 · ホットク1 + シッケ1 · カード払い",
+      "zh-cn": "点单：堂食 · 糖饼1 + 甜米露1 · 刷卡",
+      "zh-tw": "點單：堂食 · 糖餅1 + 甜米露1 · 刷卡"
+    },
+    "wrong": {
+      "ko": "잘못 눌렀어요! -3초",
+      "en": "Wrong button! -3 s",
+      "ja": "押し間違い！-3秒",
+      "zh-cn": "按错了！-3秒",
+      "zh-tw": "按錯了！-3秒"
+    },
+    "eatIn": {
+      "ko": "매장",
+      "en": "Eat in",
+      "ja": "店内",
+      "zh-cn": "堂食",
+      "zh-tw": "堂食"
+    },
+    "takeOut": {
+      "ko": "포장",
+      "en": "Take out",
+      "ja": "持ち帰り",
+      "zh-cn": "打包",
+      "zh-tw": "打包"
+    },
+    "hotteok": {
+      "ko": "호떡",
+      "en": "Hotteok (sweet pancake)",
+      "ja": "ホットク",
+      "zh-cn": "糖饼",
+      "zh-tw": "糖餅"
+    },
+    "sikhye": {
+      "ko": "식혜",
+      "en": "Sikhye (rice drink)",
+      "ja": "シッケ",
+      "zh-cn": "甜米露",
+      "zh-tw": "甜米露"
+    },
+    "tteokbokki": {
+      "ko": "떡볶이",
+      "en": "Tteokbokki",
+      "ja": "トッポッキ",
+      "zh-cn": "炒年糕",
+      "zh-tw": "炒年糕"
+    },
+    "gimbap": {
+      "ko": "김밥",
+      "en": "Gimbap",
+      "ja": "キンパ",
+      "zh-cn": "紫菜包饭",
+      "zh-tw": "韓式飯捲"
+    },
+    "pay": {
+      "ko": "결제하기",
+      "en": "Pay",
+      "ja": "支払う",
+      "zh-cn": "结账",
+      "zh-tw": "結賬"
+    },
+    "card": {
+      "ko": "카드",
+      "en": "Card",
+      "ja": "カード",
+      "zh-cn": "刷卡",
+      "zh-tw": "刷卡"
+    },
+    "cash": {
+      "ko": "현금",
+      "en": "Cash",
+      "ja": "現金",
+      "zh-cn": "现金",
+      "zh-tw": "現金"
+    },
+    "coupon": {
+      "ko": "쿠폰",
+      "en": "Coupon",
+      "ja": "クーポン",
+      "zh-cn": "优惠券",
+      "zh-tw": "優惠券"
+    },
+    "welcome": {
+      "ko": "어서 오세요",
+      "en": "Welcome",
+      "ja": "いらっしゃいませ",
+      "zh-cn": "欢迎光临",
+      "zh-tw": "歡迎光臨"
+    },
+    "chooseWhere": {
+      "ko": "식사 장소를 선택해 주세요",
+      "en": "Where will you eat?",
+      "ja": "お召し上がり方法を選んでください",
+      "zh-cn": "请选择用餐方式",
+      "zh-tw": "請選擇用餐方式"
+    },
+    "tabSnack": {
+      "ko": "분식",
+      "en": "Snacks",
+      "ja": "軽食",
+      "zh-cn": "小吃",
+      "zh-tw": "小吃"
+    },
+    "tabDrink": {
+      "ko": "음료",
+      "en": "Drinks",
+      "ja": "ドリンク",
+      "zh-cn": "饮料",
+      "zh-tw": "飲料"
+    },
+    "eomuk": {
+      "ko": "어묵",
+      "en": "Fish cake skewer",
+      "ja": "おでん",
+      "zh-cn": "鱼糕串",
+      "zh-tw": "魚糕串"
+    },
+    "mandu": {
+      "ko": "만두",
+      "en": "Dumplings",
+      "ja": "餃子",
+      "zh-cn": "饺子",
+      "zh-tw": "餃子"
+    },
+    "americano": {
+      "ko": "아메리카노",
+      "en": "Americano",
+      "ja": "アメリカーノ",
+      "zh-cn": "美式咖啡",
+      "zh-tw": "美式咖啡"
+    },
+    "cola": {
+      "ko": "콜라",
+      "en": "Cola",
+      "ja": "コーラ",
+      "zh-cn": "可乐",
+      "zh-tw": "可樂"
+    },
+    "total": {
+      "ko": "합계",
+      "en": "Total",
+      "ja": "合計",
+      "zh-cn": "合计",
+      "zh-tw": "合計"
+    },
+    "simplePay": {
+      "ko": "간편결제",
+      "en": "Mobile pay",
+      "ja": "スマホ決済",
+      "zh-cn": "手机支付",
+      "zh-tw": "手機支付"
+    },
+    "insertCard": {
+      "ko": "카드를 투입구에 꽂아주세요",
+      "en": "Insert your card into the slot",
+      "ja": "カードを差し込んでください",
+      "zh-cn": "请将银行卡插入卡槽",
+      "zh-tw": "請將銀行卡插入卡槽"
+    },
+    "tapSlot": {
+      "ko": "👆 투입구를 누르세요",
+      "en": "👆 Tap the card slot",
+      "ja": "👆 差込口をタップ",
+      "zh-cn": "👆 点击卡槽",
+      "zh-tw": "👆 點選卡槽"
+    },
+    "paid": {
+      "ko": "결제가 완료되었습니다",
+      "en": "Payment complete",
+      "ja": "お支払いが完了しました",
+      "zh-cn": "支付完成",
+      "zh-tw": "支付完成"
+    },
+    "orderNo": {
+      "ko": "주문번호",
+      "en": "Order no.",
+      "ja": "注文番号",
+      "zh-cn": "订单号",
+      "zh-tw": "訂單號"
+    },
+    "back": {
+      "ko": "이전",
+      "en": "Back",
+      "ja": "戻る",
+      "zh-cn": "返回",
+      "zh-tw": "返回"
+    }
+  },
+  "exitBoard": {
+    "find": {
+      "ko": "찾을 곳: 📍 경복궁",
+      "en": "Find: 📍 Gyeongbokgung Palace",
+      "ja": "探す場所：📍 景福宮",
+      "zh-cn": "要找：📍 景福宫",
+      "zh-tw": "要找：📍 景福宮"
+    },
+    "decoys": [
+      {
+        "ko": "버스 환승",
+        "en": "Bus transfer",
+        "ja": "バス乗り換え",
+        "zh-cn": "公交换乘",
+        "zh-tw": "公車換乘"
+      },
+      {
+        "ko": "택시 승강장",
+        "en": "Taxi stand",
+        "ja": "タクシー乗り場",
+        "zh-cn": "出租车站",
+        "zh-tw": "計程車站"
+      },
+      {
+        "ko": "아파트 단지",
+        "en": "Apartments",
+        "ja": "マンション団地",
+        "zh-cn": "公寓小区",
+        "zh-tw": "公寓小區"
+      },
+      {
+        "ko": "주민센터",
+        "en": "Community center",
+        "ja": "住民センター",
+        "zh-cn": "居民中心",
+        "zh-tw": "居民中心"
+      },
+      {
+        "ko": "우체국",
+        "en": "Post office",
+        "ja": "郵便局",
+        "zh-cn": "邮局",
+        "zh-tw": "郵局"
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "local",
+      "min": 90,
+      "emoji": "🥷",
+      "title": {
+        "ko": "변장한 서울 토박이",
+        "en": "Seoul Local in Disguise",
+        "ja": "変装したソウル土着民",
+        "zh-cn": "伪装成游客的首尔土著",
+        "zh-tw": "偽裝成遊客的首爾土著"
+      },
+      "desc": {
+        "ko": "현지인인 줄 알았어요. 한국 여행, 그냥 떠나도 돼요!",
+        "en": "We thought you lived here. Just go, you're ready!",
+        "ja": "地元の人かと思いました。もう出発してOK！",
+        "zh-cn": "还以为你是本地人。直接出发吧！",
+        "zh-tw": "還以為你是本地人。直接出發吧！"
+      }
+    },
+    {
+      "id": "pro",
+      "min": 70,
+      "emoji": "😎",
+      "title": {
+        "ko": "여유로운 여행 고수",
+        "en": "Smooth Travel Pro",
+        "ja": "余裕の旅の達人",
+        "zh-cn": "从容的旅行高手",
+        "zh-tw": "從容的旅行高手"
+      },
+      "desc": {
+        "ko": "몇 번 삐끗했지만 금방 적응했어요. 놓친 것만 챙기면 완벽!",
+        "en": "A few stumbles, quick recovery. Pack what you missed and you're set!",
+        "ja": "少しつまずいたけど、すぐ慣れました。見落としだけ準備すれば完璧！",
+        "zh-cn": "绊了几下，很快就适应了。补上漏掉的就完美了！",
+        "zh-tw": "絆了幾下，很快就適應了。補上漏掉的就完美了！"
+      }
+    },
+    {
+      "id": "tourist",
+      "min": 50,
+      "emoji": "😅",
+      "title": {
+        "ko": "조금 헤매는 관광객",
+        "en": "Slightly Lost Tourist",
+        "ja": "ちょっと迷う観光客",
+        "zh-cn": "有点迷路的游客",
+        "zh-tw": "有點迷路的遊客"
+      },
+      "desc": {
+        "ko": "살아남긴 했는데 배터리와 지갑이 고생했어요.",
+        "en": "You made it, but your battery and wallet suffered.",
+        "ja": "生き残ったけど、バッテリーと財布が苦労しました。",
+        "zh-cn": "活下来了，但电量和钱包都受苦了。",
+        "zh-tw": "活下來了，但電量和錢包都受苦了。"
+      }
+    },
+    {
+      "id": "lost",
+      "min": 30,
+      "emoji": "🧳",
+      "title": {
+        "ko": "공항에서 길 잃은 사람",
+        "en": "Lost at the Airport",
+        "ja": "空港で迷子",
+        "zh-cn": "在机场迷路的人",
+        "zh-tw": "在機場迷路的人"
+      },
+      "desc": {
+        "ko": "서울이 생각보다 낯설었죠? 아래 목록만 챙기면 훨씬 쉬워져요.",
+        "en": "Seoul felt stranger than expected? The list below makes it way easier.",
+        "ja": "ソウルは思ったより手ごわかった？下のリストをそろえればずっと楽に。",
+        "zh-cn": "首尔比想象中陌生吧？准备好下面的清单会轻松很多。",
+        "zh-tw": "首爾比想像中陌生吧？準備好下面的清單會輕鬆很多。"
+      }
+    },
+    {
+      "id": "airport",
+      "min": 0,
+      "emoji": "🫠",
+      "title": {
+        "ko": "아직 인천공항에 있음",
+        "en": "Still at Incheon Airport",
+        "ja": "まだ仁川空港にいる",
+        "zh-cn": "还在仁川机场",
+        "zh-tw": "還在仁川機場"
+      },
+      "desc": {
+        "ko": "괜찮아요, 그래서 연습하는 거예요. 출발 전에 아래 아이템부터!",
+        "en": "That's what practice is for. Start with the items below!",
+        "ja": "大丈夫、そのための練習です。出発前に下のアイテムから！",
+        "zh-cn": "没关系，这就是练习的意义。出发前先准备下面的装备！",
+        "zh-tw": "沒關係，這就是練習的意義。出發前先準備下面的裝備！"
+      }
+    }
+  ],
+  "items": {
+    "esim": {
+      "emoji": "📶",
+      "name": {
+        "ko": "한국 eSIM",
+        "en": "Korea eSIM",
+        "ja": "韓国eSIM",
+        "zh-cn": "韩国eSIM",
+        "zh-tw": "韓國eSIM"
+      },
+      "sub": {
+        "ko": "착륙하자마자 인터넷",
+        "en": "Online the second you land",
+        "ja": "着陸してすぐネット",
+        "zh-cn": "落地就能上网",
+        "zh-tw": "落地就能上網"
+      }
+    },
+    "airport": {
+      "emoji": "🚄",
+      "name": {
+        "ko": "공항철도 / 공항 픽업",
+        "en": "Airport train or transfer",
+        "ja": "空港鉄道 / 空港送迎",
+        "zh-cn": "机场铁路 / 接机",
+        "zh-tw": "機場鐵路 / 接機"
+      },
+      "sub": {
+        "ko": "공항에서 숙소까지 한 번에",
+        "en": "Airport to hotel, sorted",
+        "ja": "空港から宿まで一発",
+        "zh-cn": "从机场直达酒店",
+        "zh-tw": "從機場直達飯店"
+      }
+    },
+    "tmoney": {
+      "emoji": "💳",
+      "name": {
+        "ko": "교통카드 (T-money·와우패스)",
+        "en": "Transit card (T-money / WOWPASS)",
+        "ja": "交通カード(T-money・WOWPASS)",
+        "zh-cn": "交通卡(T-money·WOWPASS)",
+        "zh-tw": "交通卡(T-money·WOWPASS)"
+      },
+      "sub": {
+        "ko": "지하철·버스·편의점",
+        "en": "Subway, bus, convenience stores",
+        "ja": "地下鉄・バス・コンビニ",
+        "zh-cn": "地铁·公交·便利店",
+        "zh-tw": "地鐵·公車·便利商店"
+      }
+    },
+    "hotel": {
+      "emoji": "🏨",
+      "name": {
+        "ko": "역 근처 시내 숙소",
+        "en": "Central hotel near the subway",
+        "ja": "駅近の中心部ホテル",
+        "zh-cn": "地铁站附近的市中心酒店",
+        "zh-tw": "地鐵站附近的市中心飯店"
+      },
+      "sub": {
+        "ko": "명동·홍대·종로",
+        "en": "Myeongdong, Hongdae, Jongno",
+        "ja": "明洞・弘大・鍾路",
+        "zh-cn": "明洞·弘大·钟路",
+        "zh-tw": "明洞·弘大·鍾路"
+      }
+    },
+    "foodtour": {
+      "emoji": "🥞",
+      "name": {
+        "ko": "서울 투어·체험",
+        "en": "Gwangjang Market food tour",
+        "ja": "広蔵市場フードツアー",
+        "zh-cn": "广藏市场美食之旅",
+        "zh-tw": "廣藏市場美食之旅"
+      },
+      "sub": {
+        "ko": "혼자여도 편하게",
+        "en": "Eat it all, even solo",
+        "ja": "ひとりでも気軽に",
+        "zh-cn": "一个人也能吃遍",
+        "zh-tw": "一個人也能吃遍"
+      }
+    }
+  }
+}

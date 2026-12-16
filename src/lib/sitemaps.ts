@@ -68,6 +68,7 @@ export async function entriesFor(section: Section): Promise<Entry[]> {
     { path: '/play', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.8 },
     { path: '/play/food-worldcup', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.8 },
     { path: '/play/busan-food-olympics', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.8 },
+    { path: '/play/seoul-survival', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.9 },
     { path: '/play/travel-type', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.9 },
     { path: '/play/trip-plan', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.9 },
     { path: '/play/travel-type/types', lastmod: BUILD_TIME, changefreq: 'weekly', priority: 0.7 },

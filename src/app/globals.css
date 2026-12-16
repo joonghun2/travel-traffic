@@ -299,3 +299,36 @@ html.light ::-webkit-scrollbar-thumb {
 @media (prefers-reduced-motion: reduce) {
   .travel-card-holo { animation: none; }
 }
+
+/* Seoul 24h Survival (/play/seoul-survival): answer feedback and the ending badge. */
+@keyframes survive-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes survive-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes survive-float {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+@keyframes survive-confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), 220px) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes survive-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.survive-shake { animation: survive-shake 0.45s ease-in-out; }
+.survive-pop { animation: survive-pop 0.45s ease-out; }
+.survive-float { animation: survive-float 1.4s ease-out forwards; }
+.survive-confetti { animation: survive-confetti 1.3s ease-in forwards; }
+.survive-shine { background-size: 200% 100%; animation: survive-shine 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .survive-shake, .survive-pop, .survive-float, .survive-confetti, .survive-shine { animation: none; }
+}
