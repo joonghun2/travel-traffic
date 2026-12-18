@@ -311,24 +311,27 @@ html.light ::-webkit-scrollbar-thumb {
   60% { transform: scale(1.04); opacity: 1; }
   100% { transform: scale(1); }
 }
-@keyframes survive-float {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translateY(-46px); opacity: 0; }
-}
 @keyframes survive-confetti {
   0% { transform: translate(0, 0) rotate(0); opacity: 1; }
   100% { transform: translate(var(--dx), 220px) rotate(var(--rot)); opacity: 0; }
 }
-@keyframes survive-shine {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
 .survive-shake { animation: survive-shake 0.45s ease-in-out; }
 .survive-pop { animation: survive-pop 0.45s ease-out; }
-.survive-float { animation: survive-float 1.4s ease-out forwards; }
 .survive-confetti { animation: survive-confetti 1.3s ease-in forwards; }
-.survive-shine { background-size: 200% 100%; animation: survive-shine 3s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .survive-shake, .survive-pop, .survive-float, .survive-confetti, .survive-shine { animation: none; }
+  .survive-shake, .survive-pop, .survive-confetti { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes survive-reveal {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes survive-stamp {
+    from { opacity: 0; transform: rotate(-18deg) scale(1.45); }
+    70% { opacity: 1; transform: rotate(-6deg) scale(.94); }
+    to { transform: rotate(-8deg); }
+  }
+  .survive-reveal { animation: survive-reveal 180ms ease-out; }
+  .survive-stamp { animation: survive-stamp 320ms ease-out both; }
 }

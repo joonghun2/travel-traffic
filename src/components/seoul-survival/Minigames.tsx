@@ -98,11 +98,11 @@ export function SignalGame({ event, lang, onDone }: { event: SurvivalEvent; lang
           {/* Status bar */}
           <div className="flex items-center justify-between px-5 pt-3 text-[12px] font-bold">
             {/* Time and network on the left, clear of the notch; bars and battery on the right. */}
-            <span className="flex items-baseline gap-1.5">
+            <span className="flex flex-col leading-tight">
               <span className="tabular-nums">21:30</span>
               <span className={`text-[10px] ${net === 'none' ? 'text-rose-600' : 'text-emerald-600'}`}>{status}</span>
             </span>
-            <span className="absolute left-1/2 -translate-x-1/2 top-2 w-14 h-5 rounded-full bg-gray-900" aria-hidden="true" />
+            <span className="absolute left-1/2 -translate-x-1/2 top-2 w-12 h-5 rounded-full bg-gray-900" aria-hidden="true" />
             <span className="flex items-center gap-1.5">
               <Bars n={net === '5g' ? 4 : 0} />
               <span className="w-6 h-3 rounded-[3px] border border-gray-900 p-[1px]" aria-hidden="true">
@@ -129,7 +129,7 @@ export function SignalGame({ event, lang, onDone }: { event: SurvivalEvent; lang
                   <span className="flex-1 leading-tight">{o.text[lang].replace(/^\S+\s/, '')}</span>
                   {i === 2 ? (
                     <span className={`w-10 h-6 rounded-full p-0.5 transition-colors ${on ? 'bg-emerald-500' : 'bg-gray-300'}`} aria-hidden="true">
-                      <span className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-4' : ''}`} />
+                      <span className={`block w-5 h-5 rounded-full bg-white shadow motion-safe:transition-transform ${on ? 'translate-x-4' : ''}`} />
                     </span>
                   ) : (
                     <span className="text-gray-400" aria-hidden="true">{on ? '✓' : '›'}</span>
@@ -183,7 +183,7 @@ export function ExitGame({ lang, onDone }: { lang: Lang; onDone: (r: MinigameRes
             onClick={() => tap(i)}
             disabled={tapped !== null}
             className={`flex items-center gap-2 p-2 rounded-lg bg-amber-300 text-gray-900 text-left transition cursor-pointer disabled:cursor-default ${
-              tapped === i ? (s.palace ? 'ring-4 ring-emerald-400' : 'ring-4 ring-rose-500') : 'hover:bg-amber-200'
+              tapped === i ? (s.palace ? 'ring-4 ring-emerald-400' : 'ring-4 ring-rose-500') : tapped === null ? 'hover:bg-amber-200' : 'opacity-60'
             }`}
           >
             <span className="w-8 h-8 shrink-0 rounded-full bg-gray-900 text-amber-300 font-black flex items-center justify-center">{s.n}</span>
@@ -268,16 +268,16 @@ export function KioskGame({ lang, onDone }: { lang: Lang; onDone: (r: MinigameRe
     setTimeout(() => onDone({ option: 0 }), 2200);
   };
 
-  const big = 'rounded-2xl bg-white shadow-sm border border-gray-200 active:scale-[0.97] transition cursor-pointer';
+  const big = 'rounded-2xl bg-white shadow-sm border border-gray-200 motion-safe:active:scale-[0.97] transition cursor-pointer';
   return (
     <div className="space-y-3">
       <Timer left={left} total={KIOSK_SECONDS} label={ui.timeLeft[lang]} />
       <p className="text-xs font-bold text-gray-600 dark:text-gray-300 text-center">{k.goal[lang]}</p>
 
       {/* Kiosk body */}
-      <div className={`mx-auto w-full max-w-[320px] p-3 pb-5 rounded-[1.6rem] bg-gradient-to-b from-gray-700 to-gray-900 shadow-2xl ${flash ? 'survive-shake' : ''}`}>
+      <div className={`mx-auto w-full max-w-[320px] p-2.5 rounded-[1.6rem] bg-gradient-to-b from-gray-700 to-gray-900 shadow-2xl ${flash ? 'survive-shake' : ''}`}>
         <div className="h-1.5 w-10 mx-auto mb-2 rounded-full bg-gray-600" aria-hidden="true" />
-        <div className={`relative rounded-xl overflow-hidden bg-[#f6f7fb] text-gray-900 h-[340px] flex flex-col ring-4 ${flash ? 'ring-rose-500' : 'ring-transparent'} transition`}>
+        <div className={`relative rounded-xl overflow-hidden bg-[#f6f7fb] text-gray-900 h-[clamp(280px,37svh,340px)] flex flex-col ring-4 ${flash ? 'ring-rose-500' : 'ring-transparent'} transition`}>
           {/* Header */}
           <div className="flex items-center justify-between px-3 py-2 bg-[#ff6b35] text-white">
             <span className="text-sm font-black">🍢 {t('welcome')}</span>
@@ -340,7 +340,7 @@ export function KioskGame({ lang, onDone }: { lang: Lang; onDone: (r: MinigameRe
                     onClick={() => addItem(m.key)}
                     className={`${big} p-1.5 text-center ${cart.includes(m.key) ? 'ring-2 ring-[#ff6b35]' : ''}`}
                   >
-                    <span className={`block aspect-square rounded-xl bg-gradient-to-br ${m.bg} text-3xl flex items-center justify-center`} aria-hidden="true">
+                    <span className={`h-10 rounded-xl bg-gradient-to-br ${m.bg} text-3xl flex items-center justify-center`} aria-hidden="true">
                       {m.emoji}
                     </span>
                     <span className="block mt-1 text-[11px] font-extrabold leading-tight">{t(m.key)}</span>
@@ -393,7 +393,7 @@ export function KioskGame({ lang, onDone }: { lang: Lang; onDone: (r: MinigameRe
                   <button type="button" onClick={finished ? undefined : insertCard} className="relative w-40 h-28 cursor-pointer" aria-label={t('insertCard')}>
                     <span className="absolute inset-x-6 top-0 h-3 rounded-full bg-gray-800" aria-hidden="true" />
                     <span
-                      className={`absolute left-1/2 -translate-x-1/2 w-24 h-16 rounded-lg bg-gradient-to-br from-sky-400 to-violet-500 shadow-lg transition-all duration-500 ${finished ? 'top-[-40px] opacity-0' : 'top-8 animate-bounce'}`}
+                      className={`absolute left-1/2 -translate-x-1/2 w-24 h-16 rounded-lg bg-gradient-to-br from-sky-400 to-violet-500 shadow-lg motion-safe:transition-all duration-500 ${finished ? 'top-[-40px] opacity-0' : 'top-8 motion-safe:animate-bounce'}`}
                       aria-hidden="true"
                     />
                   </button>

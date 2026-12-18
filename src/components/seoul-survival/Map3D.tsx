@@ -34,6 +34,10 @@ const C = {
   hill: 0x7cc576,
 };
 
+// All visits to the airport, hotel and Hongdae in this itinerary are after 21:00.
+export const mapLight = (place: PlaceId) =>
+  place === 'palace' ? 'morning' : place === 'market' || place === 'subway' ? 'day' : 'night';
+
 export default function Map3D({ current, visited, lang, fallback }: { current: PlaceId; visited: PlaceId[]; lang: Lang; fallback: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const labels = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -67,6 +71,10 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       renderer.domElement.style.touchAction = 'pan-y';
 
       const scene = new THREE.Scene();
+      const light = mapLight(current);
+      const night = light === 'night';
+      const morning = light === 'morning';
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const mat = (color: number, extra: Partial<T.MeshStandardMaterialParameters> = {}) =>
         new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
       const add = (geo: T.BufferGeometry, m: T.Material, x: number, y: number, z: number, parent: T.Object3D = scene) => {
@@ -94,12 +102,12 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       };
 
       // ---- Sea, land, airport island ----
-      const sea = add(new THREE.PlaneGeometry(40, 40), mat(C.sea, { roughness: 0.4 }), 0, -0.1, 0);
+      const sea = add(new THREE.PlaneGeometry(40, 40), mat(night ? 0x44568b : morning ? 0xbadff1 : C.sea, { roughness: 0.4 }), 0, -0.1, 0);
       sea.rotation.x = -Math.PI / 2;
       sea.castShadow = false;
-      add(rounded(9.6, 7.6, 1.4), [mat(C.land), mat(C.landSide)] as unknown as T.Material, 1.2, -0.5, 0.1);
+      add(rounded(9.6, 7.6, 1.4), [mat(night ? 0x859bb9 : C.land), mat(night ? 0x445184 : C.landSide)] as unknown as T.Material, 1.2, -0.5, 0.1);
       const [ax, az] = world('airport');
-      add(rounded(2.6, 2.4, 0.9), [mat(C.land), mat(C.landSide)] as unknown as T.Material, ax, -0.5, az);
+      add(rounded(2.6, 2.4, 0.9), [mat(night ? 0x859bb9 : C.land), mat(night ? 0x445184 : C.landSide)] as unknown as T.Material, ax, -0.5, az);
       const top = 0.12; // land surface height
 
       // Bridge from the island to the city
@@ -137,6 +145,13 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       };
       // Airport: terminal, tower, plane
       const [axp, azp] = [ax - 0.3, az - 0.2];
+      if (night) {
+        const bulb = new THREE.SphereGeometry(0.052, 6, 4);
+        const warm = mat(0xffcd66, { emissive: 0xffb031, emissiveIntensity: 2 });
+        for (let i = -4; i <= 4; i++) {
+          add(bulb, warm, ax + i * 0.23, top + 0.05, az + 0.88);
+        }
+      }
       const terminal = add(new THREE.CylinderGeometry(0.55, 0.55, 1.5, 16, 1, false, 0, Math.PI), mat(0xcfe8f7, { roughness: 0.3 }), axp, top, azp);
       terminal.rotation.z = Math.PI / 2;
       terminal.rotation.y = Math.PI / 2;
@@ -269,15 +284,23 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       add(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 10), mat(0xe8b04a), 0, 0.39, -0.15, hero).rotation.z = Math.PI / 2;
       const [fx, fz] = world(from);
       const [tx, tz] = world(current);
-      hero.scale.setScalar(1.8);
+      hero.scale.setScalar(2);
       hero.position.set(fx, top, fz);
-      hero.rotation.y = Math.atan2(tx - fx, tz - fz);
+      hero.rotation.y = from === current ? 0.35 : Math.atan2(tx - fx, tz - fz);
+      if (night) {
+        hero.traverse((part) => {
+          if (part instanceof THREE.Mesh) {
+            part.material.emissive.copy(part.material.color);
+            part.material.emissiveIntensity = 0.45;
+          }
+        });
+      }
       scene.add(hero);
 
       // ---- Lights and camera ----
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xb7d7a8, 1.6));
-      const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-      sun.position.set(5, 9, 6);
+      scene.add(new THREE.HemisphereLight(night ? 0xabcaff : 0xffffff, night ? 0x815db6 : 0xb7d7a8, night ? 1.15 : 1.6));
+      const sun = new THREE.DirectionalLight(night ? 0xb3c9ff : morning ? 0xffd594 : 0xffffff, night ? 1.3 : 2.2);
+      sun.position.set(morning ? -6 : 5, morning ? 6 : 9, 6);
       sun.castShadow = true;
       sun.shadow.mapSize.set(1024, 1024);
       Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
@@ -314,25 +337,35 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       timer.connect(document);
       const walkSec = from === current ? 0 : 1.6;
       const v = new THREE.Vector3();
+      // Place the destination first so longer translations move around it.
+      const order = [current, ...ROUTE.filter((place) => place !== current)];
+      const placed: { x: number; y: number; half: number }[] = [];
       renderer.setAnimationLoop(() => {
         timer.update();
-        const t = timer.getElapsed();
-        const k = walkSec ? Math.min(1, t / walkSec) : 1;
+        const t = reduced.matches ? 0 : timer.getElapsed();
+        const k = walkSec && !reduced.matches ? Math.min(1, t / walkSec) : 1;
         const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
         hero.position.x = fx + (tx - fx) * e;
         hero.position.z = fz + (tz - fz) * e;
         hero.position.y = top + (k < 1 ? Math.abs(Math.sin(t * 14)) * 0.08 : Math.abs(Math.sin(t * 3)) * 0.03);
-        for (const p of ROUTE) {
+        placed.length = 0;
+        for (const p of order) {
           const pin = pins[p]!;
           pin.position.y = top + 0.95 + (p === current ? Math.sin(t * 3) * 0.1 : 0);
-          pin.rotation.y = t * 0.8;
+          pin.visible = p !== current || k < 0.85;
           const label = labels.current[p];
           if (label) {
-            v.set(pin.position.x, pin.position.y + 0.35, pin.position.z).project(camera);
+            v.set(pin.position.x, top + (p === current ? 2 : 1.3), pin.position.z).project(camera);
             // Keep labels inside the frame near the edges.
             const half = label.offsetWidth / 2 + 4;
             const lx = Math.min(Math.max(((v.x + 1) / 2) * el.clientWidth, half), el.clientWidth - half);
-            label.style.transform = `translate(-50%, -100%) translate(${lx}px, ${((1 - v.y) / 2) * el.clientHeight}px)`;
+            const gap = label.offsetHeight + 3;
+            let ly = Math.max(gap, Math.round(((1 - v.y) / 2) * el.clientHeight));
+            const overlaps = () => placed.some((r) => Math.abs(r.x - lx) < r.half + half && Math.abs(r.y - ly) < gap);
+            while (ly >= 2 * gap && overlaps()) ly -= gap;
+            while (overlaps()) ly += gap;
+            placed.push({ x: lx, y: ly, half });
+            label.style.transform = `translate(-50%, -100%) translate(${lx}px, ${ly}px)`;
           }
         }
         plane.position.x = axp + 0.2 + Math.sin(t * 0.6) * 0.05;

@@ -24,7 +24,7 @@ import {
 } from '@/lib/seoulSurvival';
 import ShareButton from '@/components/ShareButton';
 import { ExitGame, KioskGame, MinigameResult, SignalGame } from './Minigames';
-import Map3D from './Map3D';
+import Map3D, { mapLight } from './Map3D';
 import { TrackId, bgm, isMuted, setMuted, sfx } from '@/lib/survivalSfx';
 
 type Phase = 'intro' | 'map' | 'event' | 'outcome' | 'end';
@@ -33,8 +33,8 @@ interface Outcome {
   text: string;
   battery: number;
   wallet: number;
-  /** Changes every answer, so the floating deltas replay. */
-  key: number;
+  taxi: boolean;
+  previousWallet: number;
 }
 
 const EVENTS = GAME.events;
@@ -45,38 +45,44 @@ const won = (n: number) => `₩${n.toLocaleString('en-US')}`;
 const choiceBtn =
   'w-full p-4 rounded-2xl bg-white dark:bg-[#16171d] border-2 border-gray-100 dark:border-gray-800 hover:border-sky-400 text-left text-[15px] font-bold transition-colors cursor-pointer';
 const primaryBtn =
-  'w-full h-14 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-500 text-white text-lg font-extrabold shadow-lg shadow-sky-500/20 active:scale-[0.98] transition cursor-pointer';
+  'w-full min-h-14 px-3 py-2 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-500 text-white text-lg font-extrabold shadow-lg shadow-sky-500/20 motion-safe:active:scale-[0.98] transition cursor-pointer';
+
+function Balance({ from, to }: { from: number; to: number }) {
+  const [value, setValue] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? to : from);
+  useEffect(() => {
+    if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = performance.now();
+    let frame: number;
+    const tick = (now: number) => {
+      const progress = Math.min(1, Math.max(0, (now - start) / 350));
+      setValue(Math.round(to + (from - to) * (1 - progress) ** 3));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [from, to]);
+  return <span aria-label={won(to)}>{won(value)}</span>;
+}
 
 function Gauges({ battery, wallet, lang, delta }: { battery: number; wallet: number; lang: Lang; delta: Outcome | null }) {
   const ui = GAME.ui;
   return (
     <div className="grid grid-cols-2 gap-2">
-      <div className="relative p-2.5 rounded-xl bg-white dark:bg-[#16171d] border border-gray-100 dark:border-gray-800">
+      <div data-changed={!!delta?.battery} className="data-[changed=true]:ring-2 data-[changed=true]:ring-amber-400 relative p-2.5 rounded-xl bg-white dark:bg-[#16171d] border border-gray-100 dark:border-gray-800">
         <div className="flex justify-between text-[11px] font-bold text-gray-500 dark:text-gray-400">
           <span>🔋 {ui.battery[lang]}</span>
           <span className="tabular-nums">{battery}%</span>
         </div>
         <div className="mt-1 h-2 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
           <div
-            className={`h-full transition-all duration-500 ${battery > 50 ? 'bg-emerald-500' : battery > 20 ? 'bg-amber-400' : 'bg-rose-500'}`}
+            className={`h-full motion-safe:transition-[width] duration-[350ms] ${battery > 50 ? 'bg-emerald-500' : battery > 20 ? 'bg-amber-400' : 'bg-rose-500'}`}
             style={{ width: `${battery}%` }}
           />
         </div>
-        {delta && delta.battery !== 0 && (
-          <span key={delta.key} className={`survive-float absolute right-2 -top-1 text-sm font-black ${delta.battery > 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-            {delta.battery > 0 ? '+' : ''}
-            {delta.battery} 🔋
-          </span>
-        )}
       </div>
-      <div className="relative p-2.5 rounded-xl bg-white dark:bg-[#16171d] border border-gray-100 dark:border-gray-800">
+      <div data-changed={!!delta?.wallet} className="data-[changed=true]:ring-2 data-[changed=true]:ring-amber-400 relative p-2.5 rounded-xl bg-white dark:bg-[#16171d] border border-gray-100 dark:border-gray-800">
         <div className="text-[11px] font-bold text-gray-500 dark:text-gray-400">💰 {ui.wallet[lang]}</div>
-        <div className="mt-0.5 text-sm font-extrabold tabular-nums">{won(wallet)}</div>
-        {delta && delta.wallet !== 0 && (
-          <span key={delta.key} className="survive-float absolute right-2 -top-1 text-sm font-black text-amber-500">
-            -{won(-delta.wallet)}
-          </span>
-        )}
+        <div className="mt-0.5 text-sm font-extrabold tabular-nums">{delta ? <Balance from={delta.previousWallet} to={wallet} /> : won(wallet)}</div>
       </div>
     </div>
   );
@@ -90,7 +96,7 @@ function Confetti() {
       {Array.from({ length: 18 }, (_, i) => (
         <span
           key={i}
-          className="survive-confetti absolute w-2 h-3 rounded-sm"
+          className="survive-confetti motion-reduce:hidden absolute w-2 h-3 rounded-sm"
           style={{
             background: colors[i % colors.length],
             left: `${10 + ((i * 37) % 80)}%`,
@@ -105,10 +111,14 @@ function Confetti() {
 }
 
 /** The illustrated scene for a place (Gemini art in public/images/seoul-survival). */
-function SceneArt({ place }: { place: PlaceId }) {
+function SceneArt({ event, result }: { event: SurvivalEvent; result: Outcome | null }) {
+  const image = result?.taxi ? 'taxi' : event.place;
+  const crop = event.id === 'tmoney' ? 'scale-125 origin-right' : 'scale-100';
   return (
-    <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-sky-100 dark:border-gray-800 bg-sky-100 dark:bg-gray-900">
-      <Image src={`/images/seoul-survival/${place}.jpg`} alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover" priority />
+    <div className="relative w-full aspect-[2/1] rounded-t-3xl overflow-hidden bg-sky-100 dark:bg-gray-900">
+      <Image src={`/images/seoul-survival/${image}.jpg`} alt="" fill sizes="(max-width: 512px) 100vw, 512px"
+        className={`object-cover motion-safe:transition-transform duration-[180ms] ${result ? 'scale-110 origin-left' : crop}`} priority />
+      {result?.ok && <Confetti />}
     </div>
   );
 }
@@ -124,20 +134,25 @@ const GRADE: Record<string, { letter: string; ring: string }> = {
 /** A little Seoul map: stops along the day's route, the traveller walks to the current one. */
 function SurvivalMap({ current, visited, lang }: { current: PlaceId; visited: PlaceId[]; lang: Lang }) {
   // Start the traveller at the last stop, then walk to the current one.
-  const [at, setAt] = useState<PlaceId>(visited[visited.length - 1] ?? current);
+  const [at, setAt] = useState<PlaceId>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? current : visited[visited.length - 1] ?? current
+  );
   useEffect(() => {
     const t = setTimeout(() => setAt(current), 150);
     return () => clearTimeout(t);
   }, [current]);
   const [x, y] = PLACE_XY[at];
   const route = [...visited, current];
+  const light = mapLight(current);
+  const night = light === 'night';
   return (
     <div className="relative rounded-3xl overflow-hidden border border-sky-100 dark:border-gray-800">
       <svg viewBox="0 0 360 260" className="block w-full h-auto" role="img" aria-label="Seoul map">
-        <rect width="360" height="260" className="fill-sky-200 dark:fill-sky-950" />
+        <rect width="360" height="260" fill={night ? '#192858' : light === 'morning' ? '#cce0eb' : '#bae6fd'} />
         {/* Mainland Seoul and Yeongjong island (the airport) */}
-        <path d="M95 20 C170 0 300 10 350 40 L360 260 L110 260 C90 200 80 120 95 20 Z" className="fill-lime-100 dark:fill-slate-800" />
-        <path d="M18 122 C40 100 86 106 92 132 C98 162 74 186 44 182 C16 178 4 144 18 122 Z" className="fill-lime-100 dark:fill-slate-800" />
+        <path d="M95 20 C170 0 300 10 350 40 L360 260 L110 260 C90 200 80 120 95 20 Z" fill={night ? '#355479' : '#ecfccb'} />
+        <path d="M18 122 C40 100 86 106 92 132 C98 162 74 186 44 182 C16 178 4 144 18 122 Z" fill={night ? '#355479' : '#ecfccb'} />
         {/* Han river */}
         <path d="M95 205 C150 180 200 215 250 195 C290 180 320 190 360 175" className="stroke-sky-400 dark:stroke-sky-700" strokeWidth="14" fill="none" strokeLinecap="round" />
         {/* Namsan and Bukhansan */}
@@ -159,10 +174,9 @@ function SurvivalMap({ current, visited, lang }: { current: PlaceId; visited: Pl
           const active = p === current;
           return (
             <g key={p}>
-              <circle cx={px} cy={py} r={active ? 9 : 6} className={active ? 'fill-rose-500' : visited.includes(p) ? 'fill-violet-500' : 'fill-white dark:fill-gray-600'} stroke="white" strokeWidth="2">
-                {active && <animate attributeName="r" values="8;11;8" dur="1.4s" repeatCount="indefinite" />}
-              </circle>
-              <text x={px} y={py + 22} textAnchor="middle" className="fill-gray-800 dark:fill-gray-100" fontSize="11" fontWeight="800">
+              <circle cx={px} cy={py} r={active ? 9 : 6} className={active ? 'fill-rose-500' : visited.includes(p) ? 'fill-violet-500' : 'fill-white dark:fill-gray-600'} stroke="white" strokeWidth="2" />
+              <text x={px} y={py + (p === 'palace' ? -40 : p === 'market' ? -39 : p === 'subway' ? 36 : 22)}
+                stroke={night ? '#253c65' : '#f0fcd6'} strokeWidth="3" paintOrder="stroke" textAnchor="middle" fill={night ? '#fff' : '#172554'} fontSize="11" fontWeight="800">
                 {GAME.places[p][lang]}
               </text>
             </g>
@@ -170,7 +184,7 @@ function SurvivalMap({ current, visited, lang }: { current: PlaceId; visited: Pl
         })}
       </svg>
       <span
-        className="absolute text-3xl transition-all duration-700 ease-in-out -translate-x-1/2 -translate-y-full drop-shadow"
+        className="absolute text-3xl motion-safe:transition-all duration-700 ease-in-out -translate-x-1/2 -translate-y-full drop-shadow"
         style={{ left: `${(x / 360) * 100}%`, top: `${(y / 260) * 100}%` }}
         aria-hidden="true"
       >
@@ -184,7 +198,7 @@ function ChoiceEvent({ event, lang, onPick }: { event: SurvivalEvent; lang: Lang
   return (
     <div className="space-y-2">
       {event.options.map((o, i) => (
-        <button key={i} type="button" onClick={() => onPick(i)} className={`${choiceBtn} flex items-center gap-3 shadow-sm hover:-translate-y-0.5 active:scale-[0.98]`}>
+        <button key={i} type="button" onClick={() => onPick(i)} className={`${choiceBtn} flex items-center gap-3 shadow-[0_3px_0_#94a3b844] motion-safe:active:translate-y-0.5 active:shadow-none`}>
           <span className="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-sky-500 to-violet-500 text-white text-sm font-black flex items-center justify-center">
             {'ABC'[i]}
           </span>
@@ -291,20 +305,20 @@ export default function SeoulSurvival() {
     window.gtag?.('event', 'survival_start');
   };
 
-  const apply = (ok: boolean, text: string, db: number, dw: number) => {
+  const apply = (ok: boolean, text: string, db: number, dw: number, taxi = false) => {
     setBattery((b) => Math.max(0, Math.min(100, b + db)));
     setWallet((w) => Math.max(0, w + dw));
     if (ok) setCorrect((c) => c + 1);
     else setWrongIds((ids) => [...ids, event.id]);
     if (ok) sfx.good();
     else sfx.bad();
-    setOutcome({ ok, text, battery: db, wallet: dw, key: Date.now() });
+    setOutcome({ ok, text, battery: db, wallet: dw, taxi, previousWallet: wallet });
     setPhase('outcome');
   };
 
   const pickOption = (i: number) => {
     const o = event.options[i];
-    apply(o.ok, o.result[lang], o.battery, o.wallet);
+    apply(o.ok, o.result[lang], o.battery, o.wallet, event.id === 'transfer' && i === 0);
   };
 
   const minigameDone = (r: MinigameResult) => {
@@ -350,7 +364,7 @@ export default function SeoulSurvival() {
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight">{ui.title[lang]}</h1>
           <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{ui.sub[lang]}</p>
-          <p className="mt-2 text-xs text-gray-500 dark:text-gray-500">{ui.rules[lang]}</p>
+          <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{ui.rules[lang]}</p>
         </div>
         {friend && (
           <div className="p-4 rounded-2xl bg-gradient-to-r from-sky-500/15 to-violet-500/15 border border-sky-500/30 text-center">
@@ -373,15 +387,17 @@ export default function SeoulSurvival() {
     const shareText = fill(ui.shareText[lang], { pct, title: ending.title[lang] });
     return (
       <div className="space-y-5">
-        <div className={`survive-pop survive-shine p-[3px] rounded-[2rem] bg-gradient-to-r ${GRADE[ending.id].ring}`}>
+        <div className={`p-[3px] rounded-[2rem] bg-gradient-to-r ${GRADE[ending.id].ring}`}>
           <div className="relative p-6 rounded-[1.85rem] bg-white dark:bg-[#16171d] text-center overflow-hidden">
-            <span className="absolute top-4 right-4 w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-violet-500 text-white text-2xl font-black flex items-center justify-center shadow-lg">
-              {GRADE[ending.id].letter}
-            </span>
-            <p className="text-xs font-bold text-sky-700 dark:text-sky-300 tracking-wide">
-              {ui.survived[lang]} {pct}%
-            </p>
-            <div className="text-7xl my-3" aria-hidden="true">{ending.emoji}</div>
+            <div className="flex justify-center items-center gap-4 mb-4">
+              <span className="survive-stamp grid place-items-center size-20 rounded-full border-[5px] border-double border-current text-indigo-700 dark:text-indigo-300 text-5xl font-black">
+                {GRADE[ending.id].letter}
+              </span>
+              <div className="font-extrabold text-sky-700 dark:text-sky-300">
+                <div aria-hidden="true" className="text-3xl mb-1">{ending.emoji}</div>
+                {ui.survived[lang]} {pct}%
+              </div>
+            </div>
             <h1 className="text-2xl font-extrabold">{ending.title[lang]}</h1>
             <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{ending.desc[lang]}</p>
             <div className="mt-4 h-3 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
@@ -477,13 +493,16 @@ export default function SeoulSurvival() {
         </>
       )}
 
+      {(phase === 'outcome' || (phase === 'event' && event.kind === 'choice')) && (
+        <div className="[&+div]:!mt-0">
+          <SceneArt event={event} result={phase === 'outcome' ? outcome : null} />
+        </div>
+      )}
       {phase === 'event' && (
-        <div className="space-y-4">
-          {/* Minigames need the room; choices get the scene picture. */}
-          {event.kind === 'choice' && <SceneArt place={event.place} />}
-          <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900">
+        <div className={event.kind === 'choice' ? 'space-y-4' : 'space-y-2'}>
+          <div className={`${event.kind === 'choice' ? 'p-4 rounded-b-2xl' : 'p-2.5 rounded-2xl'} bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900`}>
             <p className="text-xs font-bold text-sky-700 dark:text-sky-300">📍 {GAME.places[event.place][lang]}</p>
-            <p className="mt-1 text-lg font-extrabold leading-snug">{event.prompt[lang]}</p>
+            <p className={`mt-1 ${event.kind === 'choice' ? 'text-lg' : 'text-base'} font-extrabold leading-snug`}>{event.prompt[lang]}</p>
           </div>
           {event.kind === 'choice' && <ChoiceEvent event={event} lang={lang} onPick={pickOption} />}
           {event.kind === 'signal' && <SignalGame key={event.id} event={event} lang={lang} onDone={minigameDone} />}
@@ -496,11 +515,9 @@ export default function SeoulSurvival() {
 
       {phase === 'outcome' && outcome && (
         <div className="relative space-y-4">
-          {outcome.ok && <Confetti key={outcome.key} />}
-          <div className={`${outcome.ok ? 'survive-pop' : 'survive-shake'} p-5 rounded-3xl border-2 ${outcome.ok ? 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-800' : 'border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-800'}`}>
-            <p className="text-2xl font-extrabold">{outcome.ok ? `🎉 ${ui.good[lang]}` : `💥 ${ui.bad[lang]}`}</p>
-            <p className="mt-2 text-[15px] font-semibold leading-relaxed">{outcome.text}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
+          <div className={`survive-reveal p-4 rounded-b-3xl border border-t-0 ${outcome.ok ? 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-800' : 'border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-800'}`}>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold">
+              <p className="mr-auto text-2xl">{outcome.ok ? `🎉 ${ui.good[lang]}` : `💥 ${ui.bad[lang]}`}</p>
               {outcome.battery !== 0 && (
                 <span className={`px-2 py-1 rounded-full ${outcome.battery > 0 ? 'bg-emerald-200 text-emerald-800' : 'bg-rose-200 text-rose-800'}`}>
                   🔋 {outcome.battery > 0 ? '+' : ''}
@@ -511,6 +528,7 @@ export default function SeoulSurvival() {
                 <span className="px-2 py-1 rounded-full bg-amber-200 text-amber-900">💰 -{won(-outcome.wallet)}</span>
               )}
             </div>
+            <p className="mt-2 text-[15px] font-semibold leading-relaxed">{outcome.text}</p>
           </div>
           <div className="p-4 rounded-2xl bg-white dark:bg-[#16171d] border border-gray-100 dark:border-gray-800">
             <p className="text-xs font-black text-sky-700 dark:text-sky-300">💡 {ui.fact[lang]}</p>
