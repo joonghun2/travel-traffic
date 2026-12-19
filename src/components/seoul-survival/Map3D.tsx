@@ -157,12 +157,58 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       terminal.rotation.y = Math.PI / 2;
       add(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), mat(0xffffff), axp + 0.9, top + 0.45, azp - 0.4);
       add(new THREE.CylinderGeometry(0.2, 0.15, 0.18, 8), mat(0x86c5e8), axp + 0.9, top + 0.95, azp - 0.4);
+      // Local +X points down the runway. Only the opening airport view gets an approach.
+      const runwayZ = az + 0.68;
+      add(new THREE.BoxGeometry(2.15, 0.025, 0.4), mat(0x364665), ax, top + 0.014, runwayZ);
       const plane = new THREE.Group();
-      add(new THREE.CapsuleGeometry(0.09, 0.7, 4, 8), mat(0xffffff), 0, 0, 0, plane).rotation.z = Math.PI / 2;
-      add(new THREE.BoxGeometry(0.18, 0.03, 0.9), mat(0x4a90d9), 0, 0, 0, plane);
-      add(new THREE.BoxGeometry(0.12, 0.25, 0.03), mat(0x4a90d9), -0.38, 0.12, 0, plane);
-      plane.position.set(axp + 0.2, top + 0.15, azp + 0.75);
+      const white = mat(0xffffff, { emissive: 0xcdeaff, emissiveIntensity: night ? 0.72 : 0.12 });
+      const blue = mat(0x2460dc, { emissive: 0x155acb, emissiveIntensity: 0.65 });
+      add(new THREE.CapsuleGeometry(0.105, 0.94, 4, 10), white, 0, 0, 0, plane).rotation.z = Math.PI / 2;
+      add(new THREE.BoxGeometry(0.17, 0.28, 0.04), blue, -0.48, 0.13, 0, plane).rotation.z = 0.32;
+      add(new THREE.BoxGeometry(0.15, 0.04, 0.52), blue, -0.46, 0.04, 0, plane);
+      add(new THREE.BoxGeometry(0.1, 0.065, 0.15), mat(0x173967), 0.44, 0.065, 0, plane);
+      for (const side of [-1, 1]) {
+        const wing = add(new THREE.BoxGeometry(0.21, 0.05, 0.72), white, -0.06, 0, side * 0.35, plane);
+        wing.rotation.y = -side * 0.34;
+        const colour = side < 0 ? 0xff1638 : 0x00ff87;
+        const wingLight = add(
+          new THREE.SphereGeometry(0.059, 8, 6),
+          mat(colour, { emissive: colour, emissiveIntensity: 2 }),
+          -0.18, 0.02, side * 0.69, plane,
+        );
+        wingLight.castShadow = false;
+      }
       scene.add(plane);
+      const planeShadow = new THREE.Mesh(
+        new THREE.CircleGeometry(1, 20),
+        new THREE.MeshBasicMaterial({ color: 0x06142a, transparent: true, depthWrite: false }),
+      );
+      planeShadow.rotation.x = -Math.PI / 2;
+      scene.add(planeShadow);
+
+      const approachSeconds = 2;
+      const rolloutSeconds = 1;
+      const landingDuration = approachSeconds + rolloutSeconds;
+      let landed = false;
+      let airportLabelLift = 0;
+      const updateLanding = (elapsed: number) => {
+        const flight = reduced.matches ? landingDuration : Math.min(elapsed, landingDuration);
+        const approach = Math.min(1, flight / approachSeconds);
+        const descent = 1 - approach;
+        const roll = Math.max(0, flight - approachSeconds) / rolloutSeconds;
+        const height = 4.25 * descent ** 1.35;
+        // Hold left of the traveller until the aircraft clears the yellow cap.
+        const travel = 0.6 * approach ** 3 + 0.9 * roll * (1 - roll / 2);
+        plane.position.set(ax - 1.04 + travel, top + 0.14 + height, runwayZ);
+        plane.rotation.z = 0.13 * (1 - roll) - 0.27 * descent;
+        plane.rotation.x = 0.35 * descent;
+        planeShadow.position.set(plane.position.x, top + 0.032, runwayZ);
+        planeShadow.scale.set(0.55 + 0.15 * descent, 0.18 + 0.12 * descent, 1);
+        planeShadow.material.opacity = 0.46 - 0.35 * descent;
+        airportLabelLift = Math.round(54 * (1 - roll));
+        landed = flight >= landingDuration;
+      };
+      updateLanding(current === 'airport' ? 0 : landingDuration);
 
       // Palace: platform, two halls with hip roofs, red pillars, a wall around it
       const [px, pz] = world('palace');
@@ -343,6 +389,7 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
       renderer.setAnimationLoop(() => {
         timer.update();
         const t = reduced.matches ? 0 : timer.getElapsed();
+        if (!landed) updateLanding(t);
         const k = walkSec && !reduced.matches ? Math.min(1, t / walkSec) : 1;
         const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
         hero.position.x = fx + (tx - fx) * e;
@@ -361,6 +408,8 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
             const lx = Math.min(Math.max(((v.x + 1) / 2) * el.clientWidth, half), el.clientWidth - half);
             const gap = label.offsetHeight + 3;
             let ly = Math.max(gap, Math.round(((1 - v.y) / 2) * el.clientHeight));
+            // Keep the HTML name above the approach, including the longer English label.
+            if (p === 'airport') ly = Math.max(gap, ly - airportLabelLift);
             const overlaps = () => placed.some((r) => Math.abs(r.x - lx) < r.half + half && Math.abs(r.y - ly) < gap);
             while (ly >= 2 * gap && overlaps()) ly -= gap;
             while (overlaps()) ly += gap;
@@ -368,7 +417,6 @@ export default function Map3D({ current, visited, lang, fallback }: { current: P
             label.style.transform = `translate(-50%, -100%) translate(${lx}px, ${ly}px)`;
           }
         }
-        plane.position.x = axp + 0.2 + Math.sin(t * 0.6) * 0.05;
         controls.update();
         renderer.render(scene, camera);
       });
