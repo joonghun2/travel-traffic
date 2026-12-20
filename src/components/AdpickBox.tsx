@@ -1,3 +1,4 @@
+import { koreanTicket } from '@/lib/myrealtrip';
 import { KoreaCity } from '@/lib/affiliate';
 import { LOTTE_PRODUCTS, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
 
@@ -31,7 +32,7 @@ function ProductCards({ slug }: { slug: string }) {
             href={p.href}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            data-sub-id={`adpick-mrt-card-${p.id}-${slug}`}
+            data-sub-id={`${p.href.startsWith('https://myrealt.rip/') ? 'mrt' : 'adpick-mrt'}-card-${p.id}-${slug}`}
             className="snap-start shrink-0 w-36 rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
           >
             {/* Plain img: the image comes straight from MyRealTrip's CDN, unedited (no Vercel image optimisation). */}
@@ -39,7 +40,7 @@ function ProductCards({ slug }: { slug: string }) {
             <img src={p.image} alt={p.title} loading="lazy" className="w-full aspect-square object-cover bg-gray-100 dark:bg-gray-800" />
             <span className="block p-2">
               <span className="block text-xs font-bold leading-snug text-gray-800 dark:text-gray-100 line-clamp-2 min-h-[2.5em]">{p.title}</span>
-              <span className="block mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{p.price.toLocaleString('ko-KR')}원~</span>
+              <span className="block mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{p.price == null ? '가격 확인' : `${p.price.toLocaleString('ko-KR')}원~`}</span>
               <span className="block text-[11px] text-gray-500 dark:text-gray-400">마이리얼트립</span>
             </span>
           </a>
@@ -55,6 +56,7 @@ function ProductCards({ slug }: { slug: string }) {
  * The notice sits directly above the box and nowhere else on the page.
  */
 export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city?: KoreaCity }) {
+  const ticket = koreanTicket(slug);
   const mrt = city === 'seoul' ? mrtLinkFor(slug) : null;
   return (
     <div>
@@ -63,10 +65,10 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
         {mrt?.lotte && <ProductCards slug={slug} />}
         {mrt && (
           <Row
-            href={mrt.href}
-            subId={`adpick-mrt-${slug}`}
+            href={ticket && !mrt.lotte ? ticket.href : mrt.href}
+            subId={ticket && !mrt.lotte ? `mrt-row-${slug}` : `adpick-mrt-${slug}`}
             icon="🎟️"
-            title={mrt.lotte ? '롯데월드 상품 더 보기' : '서울 투어·입장권 보기'}
+            title={mrt.lotte ? '롯데월드 상품 더 보기' : ticket ? `${ticket.title} 가격 보기` : '서울 투어·입장권 보기'}
             sub="마이리얼트립"
           />
         )}

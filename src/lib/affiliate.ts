@@ -1,3 +1,4 @@
+import { koreanTicket, MRT } from './myrealtrip';
 import { Lang } from '@/types';
 
 // Travelpayouts account (marker) and project (trs = checkeastpoint.com). Not secrets: they appear in every link.
@@ -66,9 +67,17 @@ export const KLOOK_ADS = {
   jejuDayTour: { activity: '346-eastern-jeju-discovery-jeju', title: 'Jeju Day Tour: UNESCO Sites, No Shopping', ko: '제주 1일 투어 (유네스코 유적지 & 노쇼핑)', image: KLOOK_IMG('t0tey9ql5ahql0jk3hej/Jeju%20Day%20Tour%20for%20First-Time%20Visitors%20%7C%20UNESCO%20Sites%20%26%20No%20Shopping.jpg') },
 } satisfies Record<string, KlookImageAd>;
 
+const koreanAds = new Map([
+  [KLOOK_ADS.lotteWorld.activity, MRT.lotteWorld],
+  [KLOOK_ADS.seoulSky.activity, MRT.seoulSky],
+  [KLOOK_ADS.nSeoulTower.activity, MRT.nSeoulTower],
+  [KLOOK_ADS.hanRiverCruise.activity, MRT.hanRiverCruise],
+]);
+export const koreanAdTicket = (ad: KlookImageAd) => koreanAds.get(ad.activity);
+
 /** A Klook activity page in the visitor's language, tracked to this account. */
 export const klookAdLink = (ad: KlookImageAd, lang: Lang, subId: string) =>
-  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${ad.activity}/`, subId);
+  klookActivityLink(ad.activity, lang, subId);
 
 export const hasKlookProduct = (slug: string) => slug in KLOOK_ACTIVITY;
 
@@ -81,8 +90,16 @@ export function klookSearchLink(enName: string, subId: string, lang: Lang = 'en'
 export function klookSpotLink(slug: string, enName: string, lang: Lang, subId: string) {
   const activity = KLOOK_ACTIVITY[slug];
   return activity
-    ? tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${activity}/`, subId)
+    ? klookActivityLink(activity, lang, subId)
     : klookSearchLink(enName, subId, lang);
+}
+
+export function spotTicket(slug: string, enName: string, lang: Lang, subId: string) {
+  const product = lang === 'ko' ? koreanTicket(slug) : undefined;
+  if (product) {
+    return { href: product.href, title: product.title, provider: '마이리얼트립', url: 'https://www.myrealtrip.com', subId: `mrt-${product.id}-${subId}` };
+  }
+  return { href: klookSpotLink(slug, enName, lang, subId), provider: 'Klook', url: 'https://www.klook.com', subId };
 }
 
 /**
@@ -90,17 +107,19 @@ export function klookSpotLink(slug: string, enName: string, lang: Lang, subId: s
  * data know where the ticket is sold. sub_id "agent-…" tells these bookings apart in Travelpayouts.
  */
 export function ticketReserveAction(slug: string, enName: string, lang: Lang) {
-  if (!hasKlookProduct(slug)) return undefined;
+  if (!hasKlookProduct(slug) && !(lang === 'ko' && koreanTicket(slug))) return undefined;
+  const ticket = spotTicket(slug, enName, lang, `agent-${slug}`);
   return {
     '@type': 'ReserveAction',
-    target: { '@type': 'EntryPoint', urlTemplate: klookSpotLink(slug, enName, lang, `agent-${slug}`) },
-    provider: { '@type': 'Organization', name: 'Klook', url: 'https://www.klook.com' },
+    target: { '@type': 'EntryPoint', urlTemplate: ticket.href },
+    provider: { '@type': 'Organization', name: ticket.provider, url: ticket.url },
   };
 }
 
 /** A Klook activity page in the page's language (e.g. "46604-universal-studios-japan-…"), tracked to this account. */
-export const klookActivityLink = (activity: string, lang: Lang, subId: string) =>
-  tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${activity}/`, subId);
+export function klookActivityLink(activity: string, lang: Lang, subId: string) {
+  return tpLink('klook', `https://www.klook.com/${KLOOK_LOCALE[lang]}activity/${activity}/`, subId);
+}
 
 /** Airalo's Japan eSIM page in Korean (checked 2026-12-15), for the Japan theme-park pages. */
 export const airaloJapanLink = (subId: string) => tpLink('airalo', 'https://www.airalo.com/ko/japan-esim', subId);

@@ -9,7 +9,8 @@ import { TEST_PATH, TYPES, TYPE_KEYS, TypeKey, loc } from '@/lib/travelType';
 import { CITIES, DAY_OPTIONS, MAX_DAYS, PlanSpot, Stop, buildPlan, moveMinutes, relativeCrowd } from '@/lib/tripPlan';
 import type { Gem } from '@/lib/tripPlanData';
 import { tripHotelLink } from '@/lib/adpick';
-import { hasKlookProduct, klookSpotLink } from '@/lib/affiliate';
+import { koreanTicket } from '@/lib/myrealtrip';
+import { hasKlookProduct, spotTicket } from '@/lib/affiliate';
 
 type Answers = { city?: CityId; undecided?: boolean; days?: number; who?: 'S' | 's'; style?: 'E' | 'e'; pace?: 'A' | 'a' };
 type Plan = { city: CityId; days: number; type: TypeKey; fromTest: boolean; weekend: boolean; seed: number; must?: string; recommended?: boolean };
@@ -225,7 +226,7 @@ function PlanView({
       ? `https://map.naver.com/p/search/${encodeURIComponent(`${s.name} 맛집`)}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`restaurants near ${s.en}`)}`;
   const myGems = gems.filter((g) => g.type === plan.type && g.city === plan.city);
-  const klookStops = days.flat().filter((s) => hasKlookProduct(s.spot.slug));
+  const klookStops = days.flat().filter((s) => hasKlookProduct(s.spot.slug) || (lang === 'ko' && koreanTicket(s.spot.slug)));
   const showBooking = plan.days >= 2 || klookStops.length > 0;
 
   const copy = async () => {
@@ -377,22 +378,25 @@ function PlanView({
               <span className="text-gray-400" aria-hidden="true">↗</span>
             </a>
           )}
-          {klookStops.map((s) => (
-            <a
-              key={s.spot.slug}
-              href={klookSpotLink(s.spot.slug, s.spot.en, lang, `plan-${s.spot.slug}`)}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              data-sub-id={`plan-${s.spot.slug}`}
-              className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-gray-100 dark:border-gray-800"
-            >
-              <span>
-                <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">🎟️ {T.tickets}</span>
-                <span className="block text-xs text-gray-500">{fill(T.ticketsSub, { place: s.spot.name })}</span>
-              </span>
-              <span className="text-gray-400" aria-hidden="true">↗</span>
-            </a>
-          ))}
+          {klookStops.map((s) => {
+            const ticket = spotTicket(s.spot.slug, s.spot.en, lang, `plan-${s.spot.slug}`);
+            return (
+              <a
+                key={s.spot.slug}
+                href={ticket.href}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                data-sub-id={ticket.subId}
+                className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-gray-100 dark:border-gray-800"
+              >
+                <span>
+                  <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">🎟️ {T.tickets}</span>
+                  <span className="block text-xs text-gray-500">{ticket.provider === 'Klook' ? fill(T.ticketsSub, { place: s.spot.name }) : `${s.spot.name} (${ticket.provider})`}</span>
+                </span>
+                <span className="text-gray-400" aria-hidden="true">↗</span>
+              </a>
+            );
+          })}
         </section>
       )}
 

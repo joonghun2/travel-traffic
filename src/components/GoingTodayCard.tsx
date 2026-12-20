@@ -1,6 +1,6 @@
 import { Lang } from '@/types';
 import { ForecastDay, statusOfRate } from '@/lib/forecast';
-import { TOP_TICKET_SLUG, klookSpotLink } from '@/lib/affiliate';
+import { TOP_TICKET_SLUG, spotTicket } from '@/lib/affiliate';
 
 // "If you're going today" card for spots people search right before a visit (Lotte World first).
 // Shows the Korea Tourism Organization outlook for today and the next days, a mood line for today's
@@ -46,7 +46,7 @@ const COPY: Record<Lang, Copy> = {
       '비·강풍·추위엔 매직아일랜드(야외) 일부가 멈출 수 있어요. 실내 어트랙션 위주로 계획하기',
     ],
     hoursLink: '오늘 운영 시간·운휴 시설 보기 (롯데월드 공식)',
-    ticket: { title: '롯데월드 입장권 할인가 비교', sub: 'Klook에서 가격 확인하기' },
+    ticket: { title: '롯데월드 입장권 할인가 비교', sub: '마이리얼트립에서 가격 확인하기' },
     disclosure: '광고',
     levels: { relaxed: '여유', moderate: '보통', crowded: '붐빔', very_crowded: '매우 붐빔' },
     dow: ['일', '월', '화', '수', '목', '금', '토'],
@@ -197,7 +197,7 @@ const PLACES: Record<string, Place> = {
           '해 질 무렵 호수와 타워 야경 사진엔 삼각대가 있으면 좋아요',
           '주말 오후엔 몰 안 식당 줄이 길어요. 식사는 조금 일찍 하기',
         ],
-        ticket: { title: '서울스카이 전망대 입장권 비교', sub: 'Klook에서 가격 확인하기' },
+        ticket: { title: '서울스카이 전망대 입장권', sub: '마이리얼트립에서 가격 확인하기' },
       },
       en: {
         title: 'Going to Lotte World Mall & Seokchon Lake today?',
@@ -250,6 +250,7 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
   const level = (today ? statusOfRate(today.rate) : 'moderate') as Level;
   const ko = lang === 'ko';
   // This page's ticket button is already under the live score.
+  const ticket = spotTicket(slug, place.ticketQuery, lang, `${slug}-going-today`);
   const ticketOnTop = slug === TOP_TICKET_SLUG;
   const month = Number(todayYmd.slice(5, 7));
   const winter = month >= 11 || month <= 2;
@@ -313,7 +314,8 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
 
       {!ticketOnTop && (
         <a
-          href={klookSpotLink(slug, place.ticketQuery, lang, `${slug}-going-today`)}
+          href={ticket.href}
+          data-sub-id={lang === 'ko' ? ticket.subId : undefined}
           target="_blank"
           rel="sponsored noopener noreferrer"
           suppressHydrationWarning

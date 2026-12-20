@@ -1,17 +1,11 @@
 'use client';
 
 import { CityId, Lang, SpotCategory } from '@/types';
-import { LOTTE_PRODUCTS } from '@/lib/adpick';
-import { KLOOK_ADS, KlookImageAd, klookAdLink } from '@/lib/affiliate';
+import { KLOOK_ADS, KlookImageAd, klookAdLink, koreanAdTicket } from '@/lib/affiliate';
 
 // A banner that is plainly an ad: the label on the picture is the disclosure (no extra sentence).
 const AD_LABEL: Record<Lang, string> = { ko: '광고', en: 'Ad', ja: '広告', 'zh-cn': '广告', 'zh-tw': '廣告' };
 const KLOOK_CTA: Record<Lang, string> = { ko: 'Klook에서 보기', en: 'Book on Klook', ja: 'Klookで見る', 'zh-cn': '在 Klook 预订', 'zh-tw': '在 Klook 預訂' };
-
-/** One coin per page load (the ad only renders in the browser), so the ad stays put while the visitor clicks around. */
-const SHOW_ADPICK = Math.random() < 0.5;
-
-const LOTTE_SLUGS = new Set(['lotte-world-theme-park-magic-island', 'jamsil-lotte-world-mall-seokchon-lake']);
 
 /** The Klook product that fits the spot: its own ticket, else one that suits the kind of place. */
 function matchKlook(slug: string, city: CityId, category: Exclude<SpotCategory, 'all'>): KlookImageAd {
@@ -37,11 +31,6 @@ export interface Ad {
 }
 
 function pickAd(lang: Lang, city: CityId, slug: string, spotId: number, category: Exclude<SpotCategory, 'all'>): Ad {
-  // Lotte World spots in Korean: half show an Adpick Lotte product, half the Klook ticket, compared by sub_id.
-  if (lang === 'ko' && LOTTE_SLUGS.has(slug) && SHOW_ADPICK) {
-    const p = LOTTE_PRODUCTS[spotId % LOTTE_PRODUCTS.length];
-    return { href: p.href, subId: `adpick-map-${p.id}-${slug}`, image: p.image, title: p.title, sub: `${p.price.toLocaleString('ko-KR')}원~ · 마이리얼트립` };
-  }
   let ad = matchKlook(slug, city, category);
   if (lang === 'ko' && !ad.ko) ad = KLOOK_ADS.cityTourBus;
   return klookPicture(ad, lang, `map-${spotId}`, `klook-map-${ad.activity.split('-')[0]}-${slug}`);
@@ -49,6 +38,16 @@ function pickAd(lang: Lang, city: CityId, slug: string, spotId: number, category
 
 /** A Klook product as a picture ad: `tpSubId` goes to Travelpayouts, `subId` to GA. */
 export function klookPicture(ad: KlookImageAd, lang: Lang, tpSubId: string, subId: string): Ad {
+  const product = lang === 'ko' ? koreanAdTicket(ad) : undefined;
+  if (product) {
+    return {
+      href: product.href,
+      subId: `mrt-${product.id}-${tpSubId}`,
+      image: product.image,
+      title: product.title,
+      sub: '마이리얼트립에서 가격 확인',
+    };
+  }
   return {
     href: klookAdLink(ad, lang, tpSubId),
     subId,
@@ -60,7 +59,7 @@ export function klookPicture(ad: KlookImageAd, lang: Lang, tpSubId: string, subI
 
 /**
  * Picture ad beside (PC) or under (mobile) the map spot card, like the old Kakao banner:
- * a Klook product that fits the spot (Korean Lotte World spots also rotate in Adpick Lotte products).
+ * a ticket that fits the spot and language.
  */
 export default function MapImageAd({
   lang,

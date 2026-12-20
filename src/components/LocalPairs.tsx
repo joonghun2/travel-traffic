@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CrowdStatus, LiveSpotMetric } from '@/types';
 import { LOCAL_COPY } from '@/data/localPairs';
-import { klookSpotLink } from '@/lib/affiliate';
+import { spotTicket } from '@/lib/affiliate';
 import { useTranslation } from '@/lib/i18n/context';
 import { STATUS_COLOR } from '@/lib/mapSpots';
 import type { PairStop, PairView } from '@/lib/localPairs';
@@ -104,28 +104,32 @@ export function LocalPairList({ pairs }: { pairs: PairView[] }) {
     <div className="space-y-4">
       <QuizLink />
       <ol className="space-y-4">
-        {pairs.map((p) => (
-          <li
-            key={p.famous.id}
-            id={p.famous.slug}
-            className="scroll-mt-20 p-4 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm space-y-2"
-          >
-            {row(p.famous, c.famous)}
-            <p className="pl-5 text-xs text-gray-400">↓ {c.apart.replace('{d}', km(p.km))}</p>
-            {row(p.local, c.local)}
-            <p className="px-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{p.why}</p>
-            {/* suppressHydrationWarning: the Travelpayouts script rewrites affiliate hrefs before React hydrates. */}
-            <a
-              href={klookSpotLink(p.famous.slug, p.famousEn, lang, `local-${p.famous.slug}`)}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              suppressHydrationWarning
-              className="block p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-center text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-blue-400"
+        {pairs.map((p) => {
+          const ticket = spotTicket(p.famous.slug, p.famousEn, lang, `local-${p.famous.slug}`);
+          return (
+            <li
+              key={p.famous.id}
+              id={p.famous.slug}
+              className="scroll-mt-20 p-4 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm space-y-2"
             >
-              🎟️ {p.famous.name} · {c.tickets} (Klook) ↗
-            </a>
-          </li>
-        ))}
+              {row(p.famous, c.famous)}
+              <p className="pl-5 text-xs text-gray-400">↓ {c.apart.replace('{d}', km(p.km))}</p>
+              {row(p.local, c.local)}
+              <p className="px-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{p.why}</p>
+              {/* suppressHydrationWarning: the Travelpayouts script rewrites affiliate hrefs before React hydrates. */}
+              <a
+                href={ticket.href}
+                data-sub-id={ticket.provider === 'Klook' ? undefined : ticket.subId}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                suppressHydrationWarning
+                className="block p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-center text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-blue-400"
+              >
+                🎟️ {p.famous.name} · {c.tickets} ({ticket.provider}) ↗
+              </a>
+            </li>
+          );
+        })}
       </ol>
       <p className="text-[11px] text-gray-400">{c.disclosure}</p>
     </div>

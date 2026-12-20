@@ -1,3 +1,4 @@
+import TicketAnalytics from '@/components/TicketAnalytics';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
@@ -195,6 +196,7 @@ export default async function LangLayout({
         </Script>
         {/* Vercel Web Analytics: cookieless page views, see the project's Analytics tab. */}
         <Analytics />
+        {lang === 'ko' && <TicketAnalytics />}
       </body>
     </html>
   );

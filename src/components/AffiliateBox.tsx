@@ -1,6 +1,6 @@
 import { Lang } from '@/types';
 import { tripHotelLink } from '@/lib/adpick';
-import { AIRPORT_TRANSFER, CAR_RENTAL_KOREA, KoreaCity, LUGGAGE_STORAGE, YESIM_KOREA, hasKlookProduct, klookSpotLink, withSubId } from '@/lib/affiliate';
+import { AIRPORT_TRANSFER, CAR_RENTAL_KOREA, KoreaCity, LUGGAGE_STORAGE, YESIM_KOREA, hasKlookProduct, spotTicket, withSubId } from '@/lib/affiliate';
 
 type Row = { title: string; sub: string };
 type Text = {
@@ -126,6 +126,7 @@ export default function AffiliateBox({
 }) {
   const text = TEXT[lang];
   const foreign = lang !== 'ko';
+  const ticket = spotTicket(slug, enName, lang, slug);
   const klookRow: Row = hasKlookProduct(slug)
     ? {
         title: text.ticket.title.replace('{name}', name),
@@ -135,7 +136,10 @@ export default function AffiliateBox({
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-2">
       <h2 className="text-base font-bold text-gray-900 dark:text-white">{text.title}</h2>
-      <AffLink href={klookSpotLink(slug, enName, lang, slug)} icon="🎟️" row={klookRow} />
+      <AffLink href={ticket.href} icon="🎟️"
+        subId={ticket.provider === 'Klook' ? undefined : ticket.subId}
+        row={ticket.provider === 'Klook' ? klookRow : { title: `${ticket.title} 가격 보기`, sub: ticket.provider }}
+      />
       {/* Hotels for foreign-language pages, in the page so AI assistants can read them too (Korean pages have the Adpick box). */}
       {foreign && (
         <AffLink
