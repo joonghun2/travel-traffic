@@ -47,7 +47,9 @@ function pattern(rows: HourlyRow[], advice: number[]): Pattern | null {
   const byHour = advice.map((hour) => ({ hour, scores: rows.filter((r) => r.hour === hour).map((r) => r.avg_score) }));
   if (byHour.some((h) => h.scores.length === 0)) return null;
   const avg = byHour.map((h) => ({ hour: h.hour, score: mean(h.scores) }));
-  const quiet = avg.reduce((min, h) => (h.score < min.score ? h : min));
+  // Hours within a point of the minimum are equally quiet: name the earliest one.
+  const lowest = Math.min(...avg.map((h) => h.score));
+  const quiet = avg.find((h) => h.score <= lowest + 1)!;
   const windows = avg.slice(0, -2).map((h, i) => ({ hour: h.hour, score: mean([h.score, avg[i + 1].score, avg[i + 2].score]) }));
   const busy = windows.reduce((max, w) => (w.score > max.score ? w : max));
   return { quiet: { hour: quiet.hour, score: Math.round(quiet.score) }, busy: { hour: busy.hour, score: Math.round(busy.score) } };
@@ -111,7 +113,7 @@ const load = unstable_cache(
     }
     return summarize(rows, hours, advice);
   },
-  ['measured-crowd-v2'],
+  ['measured-crowd-v3'],
   { revalidate: 6 * 3600 }
 );
 

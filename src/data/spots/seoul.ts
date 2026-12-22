@@ -514,7 +514,7 @@ export const SEOUL_SPOTS: Spot[] = [
     lng: 126.9803,
     baseScore: 52,
     peakHours: [13, 14, 15, 16],
-    bestTime: { ko: '오전 10:00 (사유의 방 반가사유상 관람)', en: '10:00 AM (Room of Quiet Contemplation)', ja: '午前 10:00（半跏思惟像の静寂鑑賞）' },
+    bestTime: { ko: '평일 오후 4시쯤, 주말 오전 10~11시', en: 'Around 4 PM on weekdays, 10–11 AM on weekends', ja: '平日は16時頃、週末は午前10〜11時' },
     tip: { ko: '상설전시는 무료입장! 사유의 방에서 국보 반가사유상 두 점을 고요하게 관람할 수 있습니다.', en: 'Permanent galleries are free! Experience the National Treasure Pensive Bodhisattvas.', ja: '常設展示は無料入場！「思惟の部屋」で国宝の半跏思惟像をゆったり鑑賞。' },
     searchKeywords: ['국립중앙박물관', '사유의방', '반가사유상', 'nationalmuseum', '이촌역', '거울못'],
   },
