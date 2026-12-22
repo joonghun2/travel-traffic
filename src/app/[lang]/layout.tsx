@@ -196,7 +196,7 @@ export default async function LangLayout({
         </Script>
         {/* Vercel Web Analytics: cookieless page views, see the project's Analytics tab. */}
         <Analytics />
-        {lang === 'ko' && <TicketAnalytics />}
+        <TicketAnalytics />
       </body>
     </html>
   );
