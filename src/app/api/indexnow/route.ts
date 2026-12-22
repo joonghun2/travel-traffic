@@ -9,8 +9,8 @@ const KEY = 'df7d3b1bc2a4d681e6af478fc31ecfc6';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Called daily by Vercel Cron (vercel.json) after the forecast refresh. Submits the
-// Jeju/Busan pages (their forecast changes every day) and the core pages.
+// Called daily by Vercel Cron (vercel.json) after the forecast refresh. Submits every
+// page in the sitemaps: Seoul spots (live and measured crowds), Jeju/Busan (daily forecast) and core pages.
 export async function GET(request: Request) {
   const auth = request.headers.get('authorization');
   const fromCron = request.headers.get('user-agent')?.startsWith('vercel-cron') ?? false;
@@ -19,11 +19,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   }
 
-  const urlList = await allUrls(['jeju', 'busan', 'core']);
+  const urlList = await allUrls();
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: new URL(SITE_URL).host, key: KEY, keyLocation: `${SITE_URL}/${KEY}.txt`, urlList }),
   });
+  // Kept in the runtime logs, so a failing submission can be noticed.
+  console.log(`IndexNow: ${urlList.length} URLs, status ${res.status}`);
   return NextResponse.json({ submitted: urlList.length, status: res.status });
 }
