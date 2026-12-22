@@ -35,7 +35,8 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: BLOCKED_BOTS, disallow: '/' },
       {
         userAgent: '*',
-        allow: '/',
+        // The public data files listed in llms.txt stay readable; the rest of /api/ is not for crawlers.
+        allow: ['/', '/api/crowd', '/api/forecast', '/api/japan-waits'],
         disallow: ['/api/', '/sns'],
       },
     ],

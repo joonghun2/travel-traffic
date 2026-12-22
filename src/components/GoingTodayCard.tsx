@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Lang } from '@/types';
 import { ForecastDay, statusOfRate } from '@/lib/forecast';
 import { TOP_TICKET_SLUG, spotTicket } from '@/lib/affiliate';
@@ -240,7 +241,7 @@ const RIDE_WAIT_NOTE: Record<Lang, string> = {
   'zh-tw': '※ 此分數依周邊人潮估算。各遊樂設施的實際排隊時間請查看樂天世界官方App。',
 };
 
-export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days: ForecastDay[] | null; slug: string }) {
+export default function GoingTodayCard({ lang, days, slug, weather }: { lang: Lang; days: ForecastDay[] | null; slug: string; weather?: ReactNode }) {
   const place = PLACES[slug] ?? PLACES['lotte-world-theme-park-magic-island'];
   const c: Copy = { ...COPY[lang], ...(place.copy?.[lang] ?? place.copy?.en ?? {}) };
   const todayYmd = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -288,6 +289,8 @@ export default function GoingTodayCard({ lang, days, slug }: { lang: Lang; days:
           <p className="text-[11px] text-gray-500 dark:text-gray-400">* {c.source}</p>
         </div>
       )}
+
+      {weather}
 
       <div>
         <h3 className="text-sm font-bold text-gray-900 dark:text-white">✅ {c.checklistTitle}</h3>

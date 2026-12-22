@@ -5,6 +5,7 @@ import { CrowdStatus, LiveSpotMetric } from '@/types';
 import { useTranslation } from '@/lib/i18n/context';
 import ShareButton from './ShareButton';
 import GoVerdict from './GoVerdict';
+import UsualLine from './UsualLine';
 
 const STATUS_STYLE: Record<CrowdStatus, { text: string; badge: string; bar: string; label: string }> = {
   relaxed: {
@@ -46,9 +47,11 @@ interface SpotLivePanelProps {
   shareImageUrl: string;
   /** Optional offer shown right under the score bar. */
   offer?: React.ReactNode;
+  /** Measured average score [day of week][hour], where we have records. */
+  usual?: (number | null)[][];
 }
 
-export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl, offer }: SpotLivePanelProps) {
+export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl, offer, usual }: SpotLivePanelProps) {
   const { t, lang } = useTranslation();
   const [metric, setMetric] = useState(initial);
   const [spots, setSpots] = useState<LiveSpotMetric[]>([]);
@@ -127,6 +130,8 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
           style={{ width: `${Math.min(100, Math.max(5, metric.currentScore))}%` }}
         />
       </div>
+
+      {usual && metric.isLive && metric.liveUpdatedAt && <UsualLine lang={lang} score={metric.currentScore} at={metric.liveUpdatedAt} usual={usual} />}
 
       {offer}
 

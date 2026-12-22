@@ -32,6 +32,11 @@ import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
 import AdpickBox from '@/components/AdpickBox';
+import MeasuredCrowdCard from '@/components/MeasuredCrowdCard';
+import WeatherCrowdStrip from '@/components/WeatherCrowdStrip';
+import { getMeasuredCrowd } from '@/lib/measuredCrowd';
+import { getSeoulWeather } from '@/lib/seoulWeather';
+import { SEOUL_AREA_MAPPING } from '@/data/seoulAreaMapping';
 import JapanParksPromo, { JAPAN_PROMO_SLUGS, JapanTicketAds } from '@/components/japan/JapanParksPromo';
 import TripPlanPromo from '@/components/trip-plan/TripPlanPromo';
 import GeoTravelAd from '@/components/GeoTravelAd';
@@ -185,8 +190,12 @@ export default async function SpotPage({ params }: { params: Params }) {
   const initial = snapshot.spots.find((s) => s.id === spot.id) ?? computeLiveSpotMetric(spot);
   const weekday = getHourlyForecast(spot, false);
   const weekend = getHourlyForecast(spot, true);
-  const quietHour = formatHour(lang, getQuietestDaytimeHour(weekday));
-  const busy = busiestRange(lang, spot);
+  // Lotte World first: our own measured records and the area's weather; other pages keep the estimate.
+  const areaCode = getSpotSlug(spot) === TOP_TICKET_SLUG ? SEOUL_AREA_MAPPING[spot.id] : undefined;
+  const [measured, weather] = areaCode ? await Promise.all([getMeasuredCrowd(areaCode), getSeoulWeather(areaCode)]) : [null, null];
+  const hourLabel = (hour: number) => formatHour(lang, hour);
+  const quietHour = hourLabel(measured?.weekday.quiet.hour ?? getQuietestDaytimeHour(weekday));
+  const busy = measured ? `${hourLabel(measured.weekday.busy.hour)}–${hourLabel(measured.weekday.busy.hour + 3)}` : busiestRange(lang, spot);
   const nearby = getNearbySpots(spot, 4);
   const sameTheme = getSameThemeSpots(spot, 4);
   const statusLabel = t(`card.status.${initial.status}`);
@@ -322,12 +331,20 @@ export default async function SpotPage({ params }: { params: Params }) {
           sharePath={path}
           shareImageUrl={`${url}/og`}
           offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
+          usual={measured?.usual}
         />
 
         {lang !== 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
         <GeoTravelAd lang={lang} slug={getSpotSlug(spot)} />
-        {goingToday && <GoingTodayCard lang={lang} days={ktoDays} slug={getSpotSlug(spot)} />}
+        {goingToday && (
+          <GoingTodayCard
+            lang={lang}
+            days={ktoDays}
+            slug={getSpotSlug(spot)}
+            weather={weather && measured && <WeatherCrowdStrip lang={lang} weather={weather} usual={measured.usual} formatHour={hourLabel} />}
+          />
+        )}
         {lang === 'ko' && getSpotSlug(spot) === TOP_TICKET_SLUG && <JapanTicketAds />}
         {goingToday && lang === 'ko' && (
           <AdpickBox slug={getSpotSlug(spot)} />
@@ -374,6 +391,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           </div>
         </section>
 
+        {measured ? <MeasuredCrowdCard lang={lang} data={measured} formatHour={hourLabel} /> : (
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-4">
           <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('spot.hourlyTitle')}</h2>
           <dl className="grid grid-cols-2 gap-3 text-xs">
@@ -389,6 +407,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           <ForecastBars points={weekday} label={t('spot.weekday')} lang={lang} />
           <ForecastBars points={weekend} label={t('spot.weekend')} lang={lang} />
         </section>
+        )}
 
         {spot.escapeRoute && (
           <section className="p-5 rounded-3xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
