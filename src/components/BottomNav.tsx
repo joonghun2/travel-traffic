@@ -36,6 +36,14 @@ const ICONS = {
       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
     </>
   ),
+  // Ferris wheel
+  japan: (
+    <>
+      <circle cx="12" cy="10" r="7" />
+      <circle cx="12" cy="10" r="1.5" />
+      <path d="M12 3v5.5M12 11.5V17M5 10h5.5M13.5 10H19M11 11.5L7 22M13 11.5L17 22M5 22h14" />
+    </>
+  ),
   play: (
     <>
       <rect x="2" y="6" width="20" height="12" rx="3" />
@@ -48,7 +56,7 @@ const ICONS = {
 
 export default function BottomNav({ onNearbyClick, isNearbyActive = false }: BottomNavProps) {
   const pathname = usePathname();
-  const { t, localePath } = useTranslation();
+  const { lang, t, localePath } = useTranslation();
   const path = stripLang(pathname);
 
   const tabs = [
@@ -56,10 +64,12 @@ export default function BottomNav({ onNearbyClick, isNearbyActive = false }: Bot
     { key: 'list', label: t('nav.list'), href: localePath('/list'), active: path.startsWith('/list') },
     { key: 'nearby', label: t('nav.nearby'), href: `${localePath('/')}?near=1`, active: isNearbyActive, onClick: onNearbyClick },
     { key: 'play', label: t('nav.play'), href: localePath('/play'), active: path.startsWith('/play') },
+    // Japan theme-park waits: Korean only, like the top menu.
+    ...(lang === 'ko' ? [{ key: 'japan' as const, label: '일본 테마파크', href: '/japan', active: path.startsWith('/japan') }] : []),
   ] as const;
 
   const itemClass = (active: boolean) =>
-    `flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all duration-150 active:scale-90 ${
+    `flex flex-col items-center gap-1 py-1 px-1 min-[360px]:px-3 rounded-xl transition-all duration-150 active:scale-90 ${
       active
         ? 'text-blue-600 dark:text-blue-400 font-bold'
         : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium'
@@ -77,7 +87,7 @@ export default function BottomNav({ onNearbyClick, isNearbyActive = false }: Bot
           const body = (
             <>
               {icon}
-              <span className="text-[11px] tracking-tight">{tab.label}</span>
+              <span className="text-[11px] tracking-tight whitespace-nowrap">{tab.label}</span>
             </>
           );
           return 'onClick' in tab && tab.onClick ? (
