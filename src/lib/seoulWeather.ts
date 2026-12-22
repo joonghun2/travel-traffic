@@ -26,10 +26,10 @@ const load = unstable_cache(
   async (areaCode: string): Promise<WeatherHour[]> => {
     const key = getSeoulApiKey();
     if (!key) throw new Error('no_key');
-    const res = await fetch(`http://openapi.seoul.go.kr:8088/${key}/json/citydata/1/5/${areaCode}`, {
-      signal: AbortSignal.timeout(8000),
-      cache: 'no-store',
-    });
+    const request = () =>
+      fetch(`http://openapi.seoul.go.kr:8088/${key}/json/citydata/1/5/${areaCode}`, { signal: AbortSignal.timeout(6000), cache: 'no-store' });
+    // Seoul's server sometimes drops a connection while the crowd readings are being fetched: try twice.
+    const res = await request().catch(() => new Promise((r) => setTimeout(r, 1000)).then(request));
     const body = await res.text();
     if (!res.ok || body.startsWith('<')) throw new Error(`status ${res.status}`);
     const raw: RawHour[] = JSON.parse(body)?.CITYDATA?.WEATHER_STTS?.[0]?.FCST24HOURS ?? [];

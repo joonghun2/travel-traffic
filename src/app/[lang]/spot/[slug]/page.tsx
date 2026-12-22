@@ -36,7 +36,7 @@ import MeasuredCrowdCard from '@/components/MeasuredCrowdCard';
 import WeatherCrowdStrip from '@/components/WeatherCrowdStrip';
 import { getMeasuredCrowd } from '@/lib/measuredCrowd';
 import { getSeoulWeather } from '@/lib/seoulWeather';
-import { SEOUL_AREA_MAPPING } from '@/data/seoulAreaMapping';
+import { MEASURED_SPOTS } from '@/data/measuredSpots';
 import JapanParksPromo, { JAPAN_PROMO_SLUGS, JapanTicketAds } from '@/components/japan/JapanParksPromo';
 import TripPlanPromo from '@/components/trip-plan/TripPlanPromo';
 import GeoTravelAd from '@/components/GeoTravelAd';
@@ -190,10 +190,13 @@ export default async function SpotPage({ params }: { params: Params }) {
   const initial = snapshot.spots.find((s) => s.id === spot.id) ?? computeLiveSpotMetric(spot);
   const weekday = getHourlyForecast(spot, false);
   const weekend = getHourlyForecast(spot, true);
-  // Lotte World first: our own measured records and the area's weather; other pages keep the estimate.
-  const areaCode = getSpotSlug(spot) === TOP_TICKET_SLUG ? SEOUL_AREA_MAPPING[spot.id] : undefined;
-  const [measured, weather] = areaCode ? await Promise.all([getMeasuredCrowd(areaCode), getSeoulWeather(areaCode)]) : [null, null];
+  // Selected places: our own measured records and the area's weather; other pages keep the estimate.
+  const mSpot = MEASURED_SPOTS[getSpotSlug(spot)];
+  const [measured, weather] = mSpot ? await Promise.all([getMeasuredCrowd(mSpot), getSeoulWeather(mSpot.area)]) : [null, null];
   const hourLabel = (hour: number) => formatHour(lang, hour);
+  const weatherStrip = mSpot && weather && measured && (
+    <WeatherCrowdStrip lang={lang} spot={mSpot} weather={weather} usual={measured.usual} formatHour={hourLabel} />
+  );
   const quietHour = hourLabel(measured?.weekday.quiet.hour ?? getQuietestDaytimeHour(weekday));
   const busy = measured ? `${hourLabel(measured.weekday.busy.hour)}–${hourLabel(measured.weekday.busy.hour + 3)}` : busiestRange(lang, spot);
   const nearby = getNearbySpots(spot, 4);
@@ -342,8 +345,11 @@ export default async function SpotPage({ params }: { params: Params }) {
             lang={lang}
             days={ktoDays}
             slug={getSpotSlug(spot)}
-            weather={weather && measured && <WeatherCrowdStrip lang={lang} weather={weather} usual={measured.usual} formatHour={hourLabel} />}
+            weather={weatherStrip}
           />
+        )}
+        {!goingToday && weatherStrip && (
+          <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">{weatherStrip}</section>
         )}
         {lang === 'ko' && getSpotSlug(spot) === TOP_TICKET_SLUG && <JapanTicketAds />}
         {goingToday && lang === 'ko' && (
@@ -391,7 +397,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        {measured ? <MeasuredCrowdCard lang={lang} data={measured} formatHour={hourLabel} /> : (
+        {measured ? <MeasuredCrowdCard lang={lang} data={measured} spot={mSpot} formatHour={hourLabel} /> : (
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-4">
           <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('spot.hourlyTitle')}</h2>
           <dl className="grid grid-cols-2 gap-3 text-xs">

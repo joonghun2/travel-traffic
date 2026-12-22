@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Lang } from '@/types';
 import { ForecastDay, statusOfRate } from '@/lib/forecast';
+import { dayLabel, kstToday } from '@/lib/kstDate';
 import { TOP_TICKET_SLUG, spotTicket } from '@/lib/affiliate';
 
 // "If you're going today" card for spots people search right before a visit (Lotte World first).
@@ -244,7 +245,7 @@ const RIDE_WAIT_NOTE: Record<Lang, string> = {
 export default function GoingTodayCard({ lang, days, slug, weather }: { lang: Lang; days: ForecastDay[] | null; slug: string; weather?: ReactNode }) {
   const place = PLACES[slug] ?? PLACES['lotte-world-theme-park-magic-island'];
   const c: Copy = { ...COPY[lang], ...(place.copy?.[lang] ?? place.copy?.en ?? {}) };
-  const todayYmd = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const todayYmd = kstToday();
   const upcoming = (days ?? []).filter((d) => d.date >= todayYmd).slice(0, 7);
   const today = upcoming[0]?.date === todayYmd ? upcoming[0] : undefined;
   // statusOfRate never returns "packed" (that band is Seoul-only).
@@ -263,7 +264,7 @@ export default function GoingTodayCard({ lang, days, slug, weather }: { lang: La
       {today && (
         <div className="space-y-2">
           <p className="text-sm text-gray-700 dark:text-gray-200">
-            {c.outlook}:{' '}
+            {c.outlook} ({dayLabel(lang, todayYmd)}):{' '}
             <span className={`inline-block px-2 py-0.5 rounded-lg font-bold ${LEVEL_STYLE[level]}`}>
               {c.levels[level]} {today.rate}
             </span>

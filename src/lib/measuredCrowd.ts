@@ -1,13 +1,10 @@
 import { unstable_cache } from 'next/cache';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
+import type { MeasuredSpot } from '@/data/measuredSpots';
 
 // Measured crowd pattern of one Seoul area, from our own records (supabase/crowd-history.sql: Seoul's
 // real-time population score saved every 10 minutes since late October 2026, rolled up per hour each night).
 
-/** Hours shown and compared: roughly Lotte World's opening hours. */
-export const OPEN_HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
-/** The last opening hour says little about when to arrive, so advice uses 10:00-20:59. */
-const ADVICE_HOURS = OPEN_HOURS.slice(0, -1);
 /** Every weekday needs at least this many recorded days before we publish averages. */
 const MIN_DAYS_PER_DOW = 3;
 
@@ -40,14 +37,14 @@ export interface MeasuredCrowd {
   usual: (number | null)[][];
   weekday: Pattern;
   weekend: Pattern;
-  /** Recorded day with the highest average over the opening hours. */
+  /** Recorded day with the highest average over the hours in the table. */
   busiestDay: { date: string; score: number };
 }
 
 const mean = (n: number[]) => n.reduce((a, b) => a + b, 0) / n.length;
 
-function pattern(rows: HourlyRow[]): Pattern | null {
-  const byHour = ADVICE_HOURS.map((hour) => ({ hour, scores: rows.filter((r) => r.hour === hour).map((r) => r.avg_score) }));
+function pattern(rows: HourlyRow[], advice: number[]): Pattern | null {
+  const byHour = advice.map((hour) => ({ hour, scores: rows.filter((r) => r.hour === hour).map((r) => r.avg_score) }));
   if (byHour.some((h) => h.scores.length === 0)) return null;
   const avg = byHour.map((h) => ({ hour: h.hour, score: mean(h.scores) }));
   const quiet = avg.reduce((min, h) => (h.score < min.score ? h : min));
@@ -57,7 +54,7 @@ function pattern(rows: HourlyRow[]): Pattern | null {
 }
 
 /** Averages of the hourly records, or null while there are too few of them. */
-export function summarize(rows: HourlyRow[]): MeasuredCrowd | null {
+export function summarize(rows: HourlyRow[], hours: number[], advice: number[]): MeasuredCrowd | null {
   const byDay = new Map<string, HourlyRow[]>();
   for (const r of rows) byDay.set(r.day, [...(byDay.get(r.day) ?? []), r]);
   const daysOf = (dow: number) => new Set(rows.filter((r) => r.dow === dow).map((r) => r.day)).size;
@@ -70,12 +67,12 @@ export function summarize(rows: HourlyRow[]): MeasuredCrowd | null {
     })
   );
   const isWeekend = (r: HourlyRow) => r.dow === 0 || r.dow === 6;
-  const weekday = pattern(rows.filter((r) => !isWeekend(r)));
-  const weekend = pattern(rows.filter(isWeekend));
-  // Only days recorded through all opening hours can be compared with each other.
+  const weekday = pattern(rows.filter((r) => !isWeekend(r)), advice);
+  const weekend = pattern(rows.filter(isWeekend), advice);
+  // Only days recorded through all table hours can be compared with each other.
   const fullDays = [...byDay].flatMap(([date, r]) => {
-    const open = r.filter((x) => OPEN_HOURS.includes(x.hour));
-    return open.length === OPEN_HOURS.length ? [{ date, score: Math.round(mean(open.map((x) => x.avg_score))) }] : [];
+    const open = r.filter((x) => hours.includes(x.hour));
+    return open.length === hours.length ? [{ date, score: Math.round(mean(open.map((x) => x.avg_score))) }] : [];
   });
   if (!weekday || !weekend || !fullDays.length) return null;
 
@@ -93,7 +90,7 @@ export function summarize(rows: HourlyRow[]): MeasuredCrowd | null {
 }
 
 const load = unstable_cache(
-  async (areaCode: string): Promise<MeasuredCrowd | null> => {
+  async (areaCode: string, hours: number[], advice: number[]): Promise<MeasuredCrowd | null> => {
     const db = getSupabaseAdmin();
     if (!db) throw new Error('supabase_not_configured');
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -112,16 +109,16 @@ const load = unstable_cache(
       rows.push(...((data ?? []) as HourlyRow[]));
       if (!data || data.length < 1000) break;
     }
-    return summarize(rows);
+    return summarize(rows, hours, advice);
   },
-  ['measured-crowd-v1'],
+  ['measured-crowd-v2'],
   { revalidate: 6 * 3600 }
 );
 
 /** Measured pattern of an area, or null (page falls back to the estimate) when it cannot be read. */
-export async function getMeasuredCrowd(areaCode: string): Promise<MeasuredCrowd | null> {
+export async function getMeasuredCrowd({ area, hours, advice }: MeasuredSpot): Promise<MeasuredCrowd | null> {
   if (!getSupabaseAdmin()) return null;
-  return load(areaCode).catch((err) => {
+  return load(area, hours, advice).catch((err) => {
     console.warn('Measured crowd unavailable:', err instanceof Error ? err.message : err);
     return null;
   });
