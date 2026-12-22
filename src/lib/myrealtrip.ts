@@ -1,11 +1,17 @@
 // Direct marketing-partner links. Keep the short URLs intact for attribution.
-const image = (path: string) => `https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/12/${path}?width=480&quality=75`;
+const photo = (path: string) => `https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/${path}?width=480&quality=75`;
+const image = (path: string) => photo(`2026/12/${path}`);
 
 export const MRT = {
   lotteWorld: { id: '7525905', title: '롯데월드 어드벤처 종합이용권', href: 'https://myrealt.rip/1Ii2D41', image: image('02/ZjRy/bqJdWFBN4t') },
   seoulSky: { id: '7523022', title: '서울스카이 전망대 입장권', href: 'https://myrealt.rip/1Ii2Gc0', image: image('11/kCxv/bpRgHzhQ6U') },
   nSeoulTower: { id: '6118090', title: 'N서울타워 전망대 이용권', href: 'https://myrealt.rip/1Ii2H9f', image: image('15/AhgH/cJGpBXk6jR.jpg') },
   hanRiverCruise: { id: '7412172', title: '여의도 이랜드 한강투어 크루즈', href: 'https://myrealt.rip/1Ii2I9c', image: image('16/rFZS/DY5inGtl0I') },
+  // Made in the partner page 2026-12-22 (all four on sale that day).
+  hanbok: { id: '6117029', title: '경복궁 한복 대여 (해와달 한복)', href: 'https://myrealt.rip/1Je8F07', image: photo('2026/08/25/v7kh/1AHET5hFeq') },
+  jejuEastBus: { id: '3827559', title: '제주 동부 리무진 버스투어', href: 'https://myrealt.rip/1Je8R43', image: photo('2024/11/04/hfzo/qRxwAfRaLd.jpg') },
+  usj: { id: '6082857', title: '오사카 USJ 1일 입장권', href: 'https://myrealt.rip/1Je8Za8', image: photo('2026/08/27/aySD/qyiYdTuX3J.jpg') },
+  japanEsim: { id: '3456828', title: '일본 이심 (도시락eSIM)', href: 'https://myrealt.rip/1Je8h44', image: photo('2026/07/20/2Abi/ckitP0qZsa.jpg') },
 };
 
 const tickets = new Map([
