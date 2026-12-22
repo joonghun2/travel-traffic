@@ -12,6 +12,17 @@ const DOW: Record<Lang, string[]> = {
 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+const LONG_DOW: Record<Lang, string[]> = {
+  ko: ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  ja: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+  'zh-cn': DOW['zh-cn'],
+  'zh-tw': DOW['zh-tw'],
+};
+
+/** Full weekday name, 0 = Sunday. */
+export const weekdayName = (lang: Lang, dow: number) => LONG_DOW[lang][dow];
+
 /** Short date with weekday, e.g. "12월 23일 수", "Wed, Dec 23". */
 export function dayLabel(lang: Lang, ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number);

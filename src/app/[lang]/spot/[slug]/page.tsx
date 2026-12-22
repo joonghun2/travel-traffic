@@ -337,8 +337,8 @@ export default async function SpotPage({ params }: { params: Params }) {
           offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
           usual={measured?.usual}
         />
-        {measured && getSpotSlug(spot) === TOP_TICKET_SLUG && (
-          <VisitSummary lang={lang} spot={mSpot} measured={measured} weather={weather} days={ktoDays} formatHour={hourLabel} />
+        {measured && (
+          <VisitSummary lang={lang} slug={getSpotSlug(spot)} spot={mSpot} measured={measured} weather={weather} days={ktoDays} formatHour={hourLabel} />
         )}
 
         {lang !== 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
