@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   // Used for sitemap <lastmod> of static pages (last deploy).
   env: { BUILD_TIME: new Date().toISOString() },
   reactStrictMode: true,
+  // Share images fetch emoji from outside servers during the build; one dropped connection used to fail
+  // the whole deploy (2026-12-22), so a page that fails is tried again.
+  experimental: { staticGenerationRetryCount: 4 },
   images: {
     remotePatterns: [
       {
