@@ -328,6 +328,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}
         <GeoTravelAd lang={lang} slug={getSpotSlug(spot)} />
         {goingToday && <GoingTodayCard lang={lang} days={ktoDays} slug={getSpotSlug(spot)} />}
+        {lang === 'ko' && getSpotSlug(spot) === TOP_TICKET_SLUG && <JapanTicketAds />}
         {goingToday && lang === 'ko' && (
           <AdpickBox slug={getSpotSlug(spot)} />
         )}
@@ -401,7 +402,6 @@ export default async function SpotPage({ params }: { params: Params }) {
         )}
 
         <AffiliateBox lang={lang} name={name} enName={spot.name.en} slug={getSpotSlug(spot)} />
-        {lang === 'ko' && getSpotSlug(spot) === TOP_TICKET_SLUG && <JapanTicketAds />}
         {lang === 'ko' && JAPAN_PROMO_SLUGS.has(getSpotSlug(spot)) && <JapanParksPromo />}
         <TripPlanPromo lang={lang} city="seoul" slug={getSpotSlug(spot)} />
 
