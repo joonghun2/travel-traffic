@@ -32,7 +32,7 @@ import GoingTodayCard from '@/components/GoingTodayCard';
 import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
 import AdpickBox from '@/components/AdpickBox';
-import JapanParksPromo, { JAPAN_PROMO_SLUGS } from '@/components/japan/JapanParksPromo';
+import JapanParksPromo, { JAPAN_PROMO_SLUGS, JapanTicketAds } from '@/components/japan/JapanParksPromo';
 import TripPlanPromo from '@/components/trip-plan/TripPlanPromo';
 import GeoTravelAd from '@/components/GeoTravelAd';
 import { getSeoulKtoForecast, hasSeoulKtoForecast } from '@/lib/seoulKtoForecast';
@@ -401,6 +401,7 @@ export default async function SpotPage({ params }: { params: Params }) {
         )}
 
         <AffiliateBox lang={lang} name={name} enName={spot.name.en} slug={getSpotSlug(spot)} />
+        {lang === 'ko' && getSpotSlug(spot) === TOP_TICKET_SLUG && <JapanTicketAds />}
         {lang === 'ko' && JAPAN_PROMO_SLUGS.has(getSpotSlug(spot)) && <JapanParksPromo />}
         <TripPlanPromo lang={lang} city="seoul" slug={getSpotSlug(spot)} />
 

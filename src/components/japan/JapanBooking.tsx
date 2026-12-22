@@ -56,6 +56,14 @@ function rows(page: JapanTrip): Row[] {
   ];
 }
 
+/** Klook ticket rows for other pages (the Seoul Lotte World page); `prefix` tells the page apart in Travelpayouts. */
+export function japanTicketAds(prefix: string): Row[] {
+  return [
+    { icon: '🎢', title: '오사카 USJ 입장권', sub: 'Klook에서 날짜별 가격 확인', href: klookActivityLink(KLOOK.usjTicket, 'ko', `${prefix}-usj`), subId: `${prefix}-usj` },
+    { icon: '🏰', title: '도쿄 디즈니랜드·디즈니씨 입장권', sub: 'Klook에서 날짜별 가격 확인', href: klookActivityLink(KLOOK.tokyoDisney, 'ko', `${prefix}-disney`), subId: `${prefix}-disney` },
+  ];
+}
+
 export default function JapanBooking({ page }: { page: JapanTrip }) {
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-2">
