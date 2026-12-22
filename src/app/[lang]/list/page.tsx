@@ -59,7 +59,7 @@ export default function ListPage() {
     type: string;
     spotsConnected: number;
   }>({
-    type: 'LIVE_API',
+    type: '',
     spotsConnected: 0,
   });
 
@@ -294,6 +294,7 @@ export default function ListPage() {
       {/* Header */}
       <DashboardHeader
         connectedCount={dataSource.spotsConnected}
+        seoulLive={dataSource.type ? dataSource.type === 'LIVE_API' : undefined}
       />
 
       {/* Hero & Search Section */}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/lib/i18n/context';
 import { htmlLang, localizePath, stripLang } from '@/lib/i18n/routing';
+import { useSeoulLive } from '@/lib/useSeoulLive';
 import ThemeToggle from './ThemeToggle';
 
 interface DashboardHeaderProps {
@@ -15,6 +16,8 @@ interface DashboardHeaderProps {
   wide?: boolean;
   /** Show the LIVE badge (Seoul only; Jeju/Busan are forecasts). */
   live?: boolean;
+  /** Real Seoul readings or estimates, when the page already knows; otherwise the header asks. */
+  seoulLive?: boolean;
 }
 
 const LANG_LABEL = { ko: '한국어', en: 'English', ja: '日本語', 'zh-cn': '简体中文', 'zh-tw': '繁體中文' } as const;
@@ -84,9 +87,11 @@ export default function DashboardHeader({
   center,
   wide = false,
   live = true,
+  seoulLive,
 }: DashboardHeaderProps) {
   const pathname = usePathname();
   const { lang, t, localePath } = useTranslation();
+  const realData = useSeoulLive(seoulLive, live);
 
   const path = stripLang(pathname);
   const isHome = path === '/';
@@ -106,8 +111,13 @@ export default function DashboardHeader({
               <span className="font-extrabold text-gray-900 dark:text-white tracking-tight text-base sm:text-lg">
                 Check East Point
               </span>
-{live && (
-              <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-bold">
+{live && realData === false && (
+              <span className="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[10px] font-bold whitespace-nowrap">
+                {t('map.estimate')}
+              </span>
+              )}
+              {live && realData !== false && (
+              <div className={`${realData ? '' : 'invisible '}flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-bold`}>
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                   <span className="animate-radar absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />

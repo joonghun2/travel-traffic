@@ -8,6 +8,7 @@ import { CityId, LiveSpotMetric } from '@/types';
 import type { MapCamera } from '@/lib/jejuCameras';
 import { MAP_THEMES, MapSpot, MapThemeId, matchesTheme, rankByPopularity } from '@/lib/mapSpots';
 import { calculateDistanceKm } from '@/lib/geoUtils';
+import { useSeoulLive } from '@/lib/useSeoulLive';
 import DashboardHeader from '@/components/DashboardHeader';
 import BottomNav from '@/components/BottomNav';
 import { LocalPairStrip } from '@/components/LocalPairs';
@@ -170,6 +171,9 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
   };
   const isLiveCity = city === 'seoul';
   const [spots, setSpots] = useState(initialSpots);
+  // False while Seoul's data server is down and every score is an estimate.
+  const seoulLive = isLiveCity ? spots.some((s) => s.isLive) : undefined;
+  const seoulTabLive = useSeoulLive(seoulLive, true);
   const [theme, setTheme] = useState<MapThemeId>('all');
   const [showCameras, setShowCameras] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -330,11 +334,11 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
           }`}
         >
           {t(`map.city.${c}`)}
-          {c === 'seoul' ? (
-            <span className="ml-1 text-[9px] font-black text-emerald-500">LIVE</span>
+          {c === 'seoul' && seoulTabLive !== false ? (
+            <span className={`ml-1 text-[9px] font-black text-emerald-500 ${seoulTabLive ? '' : 'invisible'}`}>LIVE</span>
           ) : (
             <span className="ml-1 px-1 py-px rounded bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[9px]">
-              {t('forecast.badge')}
+              {t(c === 'seoul' ? 'map.estimate' : 'forecast.badge')}
             </span>
           )}
         </Link>
@@ -421,7 +425,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 pb-16 lg:pb-0">
-      <DashboardHeader connectedCount={liveCount} live={isLiveCity} center={<MapSearch spots={spots} onPick={selectAndFocus} className="w-full" />} />
+      <DashboardHeader connectedCount={liveCount} live={isLiveCity} seoulLive={seoulLive} center={<MapSearch spots={spots} onPick={selectAndFocus} className="w-full" />} />
       <h1 className="sr-only">{city === 'seoul' ? t('map.pageTitle') : t('forecast.hubName').replace('{city}', t(`map.city.${city}`))}</h1>
 
       {pairs && <LocalPairStrip pairs={pairs} />}
