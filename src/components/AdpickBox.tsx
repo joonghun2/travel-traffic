@@ -8,7 +8,7 @@ const rowCls =
   'flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors';
 
 function Row({ href, subId, icon, title, sub }: { href: string; subId: string; icon: string; title: string; sub: string }) {
-  // data-sub-id: the GA affiliate_click listener reads it (Adpick short links carry no sub_id).
+  // data-sub-id: the GA affiliate_click listener reads it (MyRealTrip short links carry no sub_id).
   return (
     <a href={href} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={subId} className={rowCls}>
       <span>
@@ -32,7 +32,7 @@ function ProductCards({ slug }: { slug: string }) {
             href={p.href}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            data-sub-id={`${p.href.startsWith('https://myrealt.rip/') ? 'mrt' : 'adpick-mrt'}-card-${p.id}-${slug}`}
+            data-sub-id={`mrt-card-${p.id}-${slug}`}
             className="snap-start shrink-0 w-36 rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
           >
             {/* Plain img: the image comes straight from MyRealTrip's CDN, unedited (no Vercel image optimisation). */}
@@ -46,13 +46,13 @@ function ProductCards({ slug }: { slug: string }) {
           </a>
         ))}
       </div>
-      <p className="mt-1 text-[11px] text-gray-400">가격은 2026년 12월 8일 기준이며 바뀔 수 있어요.</p>
+      <p className="mt-1 text-[11px] text-gray-400">가격은 2026년 12월 22일 기준이며 바뀔 수 있어요.</p>
     </div>
   );
 }
 
 /**
- * Korean pages only: Adpick links (MyRealTrip tours/tickets for Seoul) and Trip.com Affiliate hotel links for every city.
+ * Korean pages only: direct MyRealTrip links (tours/tickets for Seoul) and Trip.com Affiliate hotel links for every city.
  * The notice sits directly above the box and nowhere else on the page.
  */
 export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city?: KoreaCity }) {
@@ -66,7 +66,7 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
         {mrt && (
           <Row
             href={ticket && !mrt.lotte ? ticket.href : mrt.href}
-            subId={ticket && !mrt.lotte ? `mrt-row-${slug}` : `adpick-mrt-${slug}`}
+            subId={ticket && !mrt.lotte ? `mrt-row-${slug}` : `mrt-more-${slug}`}
             icon="🎟️"
             title={mrt.lotte ? '롯데월드 상품 더 보기' : ticket ? `${ticket.title} 가격 보기` : '서울 투어·입장권 보기'}
             sub="마이리얼트립"

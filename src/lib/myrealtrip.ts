@@ -12,6 +12,16 @@ export const MRT = {
   jejuEastBus: { id: '3827559', title: '제주 동부 리무진 버스투어', href: 'https://myrealt.rip/1Je8R43', image: photo('2024/11/04/hfzo/qRxwAfRaLd.jpg') },
   usj: { id: '6082857', title: '오사카 USJ 1일 입장권', href: 'https://myrealt.rip/1Je8Za8', image: photo('2026/08/27/aySD/qyiYdTuX3J.jpg') },
   japanEsim: { id: '3456828', title: '일본 이심 (도시락eSIM)', href: 'https://myrealt.rip/1Je8h44', image: photo('2026/07/20/2Abi/ckitP0qZsa.jpg') },
+  // These three replaced Adpick links (2026-12-22). The aquarium and Lotte World tickets sell until 2026-12-31.
+  lotteAquarium: { id: '7520904', title: '롯데월드 아쿠아리움 입장권', href: 'https://myrealt.rip/1Jgaxc6', image: image('02/nzyc/yW2T51ivL8') },
+  schoolUniform: { id: '3886184', title: '잠실 감성교복 대여 (잠실본점)', href: 'https://myrealt.rip/1Jgb3a6', image: photo('2024/11/27/CRwB/BxDqFvvgeZ.jpg') },
+  lotteIceRink: { id: '6116971', title: '롯데월드 아이스링크', href: 'https://myrealt.rip/1Jgb5d9', image: photo('2026/10/19/yD2s/RN8hlEjuT6') },
+};
+
+/** MyRealTrip search result pages, for "see more" rows. */
+export const MRT_SEARCH = {
+  lotteWorld: { id: 'search-lotte-world', title: '롯데월드 검색', href: 'https://myrealt.rip/1Jgb671' },
+  seoul: { id: 'search-seoul', title: '서울 검색', href: 'https://myrealt.rip/1JgbG49' },
 };
 
 const tickets = new Map([

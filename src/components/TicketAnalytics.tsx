@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
-import { MRT } from '@/lib/myrealtrip';
+import { MRT, MRT_SEARCH } from '@/lib/myrealtrip';
 
-const products = Object.values(MRT);
+const products = [...Object.values(MRT), ...Object.values(MRT_SEARCH)];
 
 export default function TicketAnalytics() {
   useEffect(() => {

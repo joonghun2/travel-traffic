@@ -1,26 +1,18 @@
-import { MRT } from './myrealtrip';
+import { MRT, MRT_SEARCH } from './myrealtrip';
 import type { KoreaCity } from '@/lib/affiliate';
 import { Lang } from '@/types';
 
-// Adpick Shopping Mate links (made 2026-12-08). Each short link opens the page in the comment.
-// Adpick links are opaque, so a new destination needs a new link from Adpick.
-export const ADPICK = {
-  /** MyRealTrip search "롯데월드" — tickets and tours. */
-  mrtLotteWorld: 'https://bitl.bz/E0lpvr',
-  /** MyRealTrip search "서울" — tours, tickets, activities. */
-  mrtSeoul: 'https://bitl.bz/21c8Fp',
-};
+// Korean booking box links: MyRealTrip direct and Trip.com direct. No Adpick links since 2026-12-22.
 
-/** Lotte World product cards (Direct MyRealTrip tickets and related Adpick products). Adpick prices as of 2026-12-08. */
-export type AdpickProduct = { id: string; title: string; price: number | null; image: string; href: string };
-const MRT_IMG = 'https://dry7pvlp22cox.cloudfront.net/mrt-images-prod';
+/** Lotte World product cards. Prices as of 2026-12-22; null shows "가격 확인". */
+export type LotteProduct = { id: string; title: string; price: number | null; image: string; href: string };
 
-export const LOTTE_PRODUCTS: AdpickProduct[] = [
+export const LOTTE_PRODUCTS: LotteProduct[] = [
   { ...MRT.lotteWorld, price: null },
-  { id: '7520904', title: '롯데월드 아쿠아리움 입장권', price: 24500, image: `${MRT_IMG}/2026/12/02/nzyc/yW2T51ivL8?width=480&quality=75`, href: 'https://bitl.bz/BQ6oRE' },
+  { ...MRT.lotteAquarium, price: 24500 },
   { ...MRT.seoulSky, price: null },
-  { id: '3886184', title: '잠실 감성교복 대여 (잠실본점)', price: 20000, image: `${MRT_IMG}/2024/11/27/CRwB/BxDqFvvgeZ.jpg?width=480&quality=75`, href: 'https://bitl.bz/9qGCKl' },
-  { id: '6116971', title: '롯데월드 아이스링크', price: 19000, image: `${MRT_IMG}/2026/10/19/yD2s/RN8hlEjuT6?width=480&quality=75`, href: 'https://bitl.bz/BC3GzM' },
+  { ...MRT.schoolUniform, price: 20000 },
+  { ...MRT.lotteIceRink, price: 19000 },
 ];
 
 /** Trip.com hotel lists, Trip.com Affiliate direct (approved 2026-12-09); trip_sub1 tells the city apart. */
@@ -51,6 +43,6 @@ const LOTTE_SLUGS = new Set(['lotte-world-theme-park-magic-island', 'jamsil-lott
 /** The MyRealTrip link for a Seoul spot: Lotte World pages get the Lotte World search, others Seoul. */
 export function mrtLinkFor(slug: string): { href: string; lotte: boolean } {
   const lotte = LOTTE_SLUGS.has(slug);
-  return { href: lotte ? ADPICK.mrtLotteWorld : ADPICK.mrtSeoul, lotte };
+  return { href: lotte ? MRT_SEARCH.lotteWorld.href : MRT_SEARCH.seoul.href, lotte };
 }
 

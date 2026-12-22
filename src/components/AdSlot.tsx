@@ -57,7 +57,7 @@ interface AdSlotProps {
  */
 export default function AdSlot({ height, query, subId, className = '' }: AdSlotProps) {
   const { lang } = useTranslation();
-  // Korean pages: no banner (Kakao AdFit removed 2026-12-08; Korean ads are the Adpick box on spot pages).
+  // Korean pages: no banner (Kakao AdFit removed 2026-12-08; Korean ads are the booking box on spot pages).
   if (lang === 'ko') return null;
 
   const text = TEXT[lang as ForeignLang] ?? TEXT.en;

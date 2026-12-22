@@ -1,6 +1,7 @@
 import GAME_JSON from '@/data/seoul-survival/game.json';
 import { Lang } from '@/types';
-import { tripHotelLink, ADPICK } from '@/lib/adpick';
+import { tripHotelLink } from '@/lib/adpick';
+import { MRT_SEARCH } from '@/lib/myrealtrip';
 import { KLOOK_ADS, airaloKoreaLink, klookAdLink, klookSearchLink } from '@/lib/affiliate';
 
 // Seoul 24h Survival (/play/seoul-survival): a short story game about first-day Korea travel tips.
@@ -84,6 +85,6 @@ export function itemLink(item: ItemId, lang: Lang): string | null {
     case 'hotel':
       return tripHotelLink('seoul', lang, 'cepsurvive');
     case 'foodtour':
-      return lang === 'ko' ? ADPICK.mrtSeoul : klookAdLink(KLOOK_ADS.marketFoodTour, lang, sub);
+      return lang === 'ko' ? MRT_SEARCH.seoul.href : klookAdLink(KLOOK_ADS.marketFoodTour, lang, sub);
   }
 }

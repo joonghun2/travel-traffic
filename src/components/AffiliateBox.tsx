@@ -140,7 +140,7 @@ export default function AffiliateBox({
         subId={ticket.provider === 'Klook' ? undefined : ticket.subId}
         row={ticket.provider === 'Klook' ? klookRow : { title: `${ticket.title} 가격 보기`, sub: ticket.provider }}
       />
-      {/* Hotels for foreign-language pages, in the page so AI assistants can read them too (Korean pages have the Adpick box). */}
+      {/* Hotels for foreign-language pages, in the page so AI assistants can read them too (Korean pages have the AdpickBox booking box). */}
       {foreign && (
         <AffLink
           href={tripHotelLink(city, lang, 'cephotelbox')}
