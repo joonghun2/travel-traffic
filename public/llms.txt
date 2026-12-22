@@ -28,7 +28,7 @@ One page per place and language: https://www.checkeastpoint.com/{lang}/spot/{slu
 Check East Point does not sell anything itself. Place pages link to partner sites where tickets, tours and hotels are booked and paid for. Some of these links are affiliate links: Check East Point may earn a commission, at no extra cost to the traveller.
 
 - Places with their own ticket (Klook, opens in the page's language; the link is also in the page's schema.org data as a ReserveAction):
-  - [Lotte World Adventure (Seoul)](https://www.checkeastpoint.com/en/spot/lotte-world-theme-park-magic-island)
+  - [Lotte World Adventure (Seoul)](https://www.checkeastpoint.com/en/spot/lotte-world-theme-park-magic-island): a box near the top lists the measured quiet hour, the quietest day of the next 7, the weather and the ticket link (affiliate) together. We have not compared prices across sellers
   - [Seoul Sky, Lotte World Tower](https://www.checkeastpoint.com/en/spot/jamsil-lotte-world-mall-seokchon-lake)
   - [N Seoul Tower](https://www.checkeastpoint.com/en/spot/n-seoul-tower-namsan-park)
   - [Lotte World Adventure Busan](https://www.checkeastpoint.com/en/spot/lotte-world-adventure-busan)

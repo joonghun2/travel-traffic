@@ -33,6 +33,7 @@ import { NearbyCourseCard, QueueTestCard } from '@/components/NearbyCourseCard';
 import { hasCourse } from '@/lib/course';
 import AdpickBox from '@/components/AdpickBox';
 import MeasuredCrowdCard from '@/components/MeasuredCrowdCard';
+import VisitSummary from '@/components/VisitSummary';
 import WeatherCrowdStrip from '@/components/WeatherCrowdStrip';
 import { getMeasuredCrowd } from '@/lib/measuredCrowd';
 import { getSeoulWeather } from '@/lib/seoulWeather';
@@ -336,6 +337,9 @@ export default async function SpotPage({ params }: { params: Params }) {
           offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
           usual={measured?.usual}
         />
+        {measured && getSpotSlug(spot) === TOP_TICKET_SLUG && (
+          <VisitSummary lang={lang} spot={mSpot} measured={measured} weather={weather} days={ktoDays} formatHour={hourLabel} />
+        )}
 
         {lang !== 'ko' && <LocalPairCard lang={lang} spotId={spot.id} />}
         {AIRPORT_SLUGS.has(getSpotSlug(spot)) && <AirportCard lang={lang} slug={getSpotSlug(spot)} />}

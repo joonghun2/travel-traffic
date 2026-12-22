@@ -1,5 +1,6 @@
 import { Lang } from '@/types';
 import type { WeatherHour } from '@/lib/seoulWeather';
+import { AdviceKey, adviceFor, nextVisitHours } from '@/lib/visitDay';
 import type { MeasuredSpot } from '@/data/measuredSpots';
 import { dayLabel, kstToday } from '@/lib/kstDate';
 import FreshDay from './FreshDay';
@@ -49,8 +50,6 @@ const COPY: Record<Lang, Copy> = {
     source: '天氣：首爾市即時城市資料 · 擁擠：相同星期和時段的實測平均',
   },
 };
-
-type AdviceKey = 'rain' | 'snow' | 'cold' | 'hot' | 'fine';
 
 const ADVICE: Record<MeasuredSpot['kind'], Record<Lang, Record<AdviceKey, string>>> = {
   park: {
@@ -168,15 +167,6 @@ const ADVICE: Record<MeasuredSpot['kind'], Record<Lang, Record<AdviceKey, string
 
 const ICON: Record<WeatherHour['kind'], string> = { clear: '☀️', cloudy: '⛅', overcast: '☁️', rain: '🌧️', snow: '🌨️' };
 
-function adviceFor(hours: WeatherHour[]): AdviceKey {
-  if (hours.some((h) => h.kind === 'rain')) return 'rain';
-  if (hours.some((h) => h.kind === 'snow')) return 'snow';
-  if (hours.some((h) => h.rainChance >= 60)) return 'rain';
-  if (Math.max(...hours.map((h) => h.temp)) <= 0) return 'cold';
-  if (Math.max(...hours.map((h) => h.temp)) >= 33) return 'hot';
-  return 'fine';
-}
-
 export default function WeatherCrowdStrip({ lang, spot, weather, usual, formatHour }: {
   lang: Lang;
   spot: MeasuredSpot;
@@ -185,11 +175,7 @@ export default function WeatherCrowdStrip({ lang, spot, weather, usual, formatHo
   formatHour: (hour: number) => string;
 }) {
   const today = kstToday();
-  const nowHour = new Date(Date.now() + 9 * 3600 * 1000).getUTCHours();
-  const open = weather.filter((h) => spot.hours.includes(h.hour) && (h.date > today || h.hour >= nowHour));
-  // Few opening hours left today: show tomorrow.
-  const todayHours = open.filter((h) => h.date === today);
-  const dayHours = todayHours.length >= 3 ? todayHours : open.filter((h) => h.date > today);
+  const dayHours = nextVisitHours(weather, spot);
   // A phone fits about 12 columns: show every other hour of a long day.
   const hours = dayHours.length > 12 ? dayHours.filter((_, i) => i % 2 === 0) : dayHours;
   if (!hours.length) return null;
