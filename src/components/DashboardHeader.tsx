@@ -129,7 +129,7 @@ export default function DashboardHeader({
           </Link>
 
           {/* Navigation Tabs (App style) */}
-          <nav className="hidden sm:flex items-center gap-1 ml-4 bg-gray-100/80 dark:bg-gray-900/80 p-1 rounded-xl border border-gray-200/50 dark:border-gray-800/60 text-xs font-semibold">
+          <nav className="hidden md:flex items-center gap-1 ml-4 bg-gray-100/80 dark:bg-gray-900/80 p-1 rounded-xl border border-gray-200/50 dark:border-gray-800/60 text-xs font-semibold">
             <Link
               href={localePath('/')}
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
@@ -138,8 +138,8 @@ export default function DashboardHeader({
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              <span>🏠</span>
-              <span>{t('nav.live')}</span>
+              <span className="hidden xl:inline">🏠</span>
+              <span className="whitespace-nowrap">{t('nav.live')}</span>
             </Link>
             <Link
               href={localePath('/play')}
@@ -149,8 +149,8 @@ export default function DashboardHeader({
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              <span>🎮</span>
-              <span>{t('nav.play')}</span>
+              <span className="hidden xl:inline">🎮</span>
+              <span className="whitespace-nowrap">{t('nav.play')}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
             </Link>
             {/* Japan theme-park waits: Korean only. */}
@@ -163,8 +163,8 @@ export default function DashboardHeader({
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                <span>🇯🇵</span>
-                <span>일본</span>
+                <span className="hidden xl:inline">🇯🇵</span>
+                <span className="whitespace-nowrap">일본 테마파크</span>
               </Link>
             )}
           </nav>
@@ -176,7 +176,7 @@ export default function DashboardHeader({
         <div className="flex items-center gap-2">
           {/* Live indicator badge */}
           {connectedCount > 0 && (
-            <div className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+            <div className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 whitespace-nowrap rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>
                 {t('header.live_api')} {connectedCount}
