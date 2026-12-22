@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { PARKS, ParkId, ParkWaits, QUEUE_TIMES_URL, Ride } from '@/lib/japanParks';
+import { rideNameKo } from '@/lib/japanRideNames';
 
 type Answer = { fetchedAt: string; parks: ParkWaits[] };
 
@@ -21,7 +22,7 @@ function RideRows({ rides }: { rides: Ride[] }) {
     <ul className="divide-y divide-gray-100 dark:divide-gray-800">
       {rides.map((r) => (
         <li key={r.name} className="flex items-center justify-between gap-3 py-2 text-sm">
-          <span className="text-gray-800 dark:text-gray-100">{r.name}</span>
+          <span className="text-gray-800 dark:text-gray-100">{rideNameKo(r.name)}</span>
           <span className={`shrink-0 font-bold tabular-nums ${r.open ? waitColor(r.wait) : 'text-gray-400'}`}>
             {r.open ? (r.wait > 0 ? `${r.wait}분` : '대기 정보 없음') : '운영 중지'}
           </span>
