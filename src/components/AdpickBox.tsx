@@ -1,6 +1,6 @@
 import { koreanTicket } from '@/lib/myrealtrip';
 import { KoreaCity } from '@/lib/affiliate';
-import { LOTTE_PRODUCTS, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
+import { LOTTE_PRODUCTS, PRICES_CHECKED, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
 
 const CITY: Record<KoreaCity, string> = { seoul: '서울', jeju: '제주', busan: '부산' };
 
@@ -40,13 +40,14 @@ function ProductCards({ slug }: { slug: string }) {
             <img src={p.image} alt={p.title} loading="lazy" className="w-full aspect-square object-cover bg-gray-100 dark:bg-gray-800" />
             <span className="block p-2">
               <span className="block text-xs font-bold leading-snug text-gray-800 dark:text-gray-100 line-clamp-2 min-h-[2.5em]">{p.title}</span>
-              <span className="block mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{p.price == null ? '가격 확인' : `${p.price.toLocaleString('ko-KR')}원~`}</span>
+              <span className="block mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{p.price.toLocaleString('ko-KR')}원~</span>
+              {p.note && <span className="block text-[11px] text-gray-600 dark:text-gray-300">{p.note}</span>}
               <span className="block text-[11px] text-gray-500 dark:text-gray-400">마이리얼트립</span>
             </span>
           </a>
         ))}
       </div>
-      <p className="mt-1 text-[11px] text-gray-400">가격은 2026년 12월 22일 기준이며 바뀔 수 있어요.</p>
+      <p className="mt-1 text-[11px] text-gray-400">가격은 {PRICES_CHECKED} 기준이며 바뀔 수 있어요.</p>
     </div>
   );
 }

@@ -4,13 +4,16 @@ import { Lang } from '@/types';
 
 // Korean booking box links: MyRealTrip direct and Trip.com direct. No Adpick links since 2026-12-22.
 
-/** Lotte World product cards. Prices as of 2026-12-22; null shows "가격 확인". */
-export type LotteProduct = { id: string; title: string; price: number | null; image: string; href: string };
+/** The day the prices below were checked by hand on the product pages; shown under the cards. */
+export const PRICES_CHECKED = '2026년 12월 23일';
+
+/** Lotte World product cards. price = the lowest option (as on the product page), note = the usual adult ticket when it costs more. */
+export type LotteProduct = { id: string; title: string; price: number; note?: string; image: string; href: string };
 
 export const LOTTE_PRODUCTS: LotteProduct[] = [
-  { ...MRT.lotteWorld, price: null },
+  { ...MRT.lotteWorld, price: 38500, note: '종일권 45,500원' },
   { ...MRT.lotteAquarium, price: 24500 },
-  { ...MRT.seoulSky, price: null },
+  { ...MRT.seoulSky, price: 24500, note: '대인권 29,000원' },
   { ...MRT.schoolUniform, price: 20000 },
   { ...MRT.lotteIceRink, price: 19000 },
 ];
