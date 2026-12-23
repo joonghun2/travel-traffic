@@ -335,3 +335,51 @@ html.light ::-webkit-scrollbar-thumb {
   .survive-reveal { animation: survive-reveal 180ms ease-out; }
   .survive-stamp { animation: survive-stamp 320ms ease-out both; }
 }
+
+/* Lunch picker (/play/lunch): a dark lab where a light reads the dishes and a brain core turns. */
+.lunch-lab {
+  background:
+    radial-gradient(120% 55% at 50% 12%, rgba(34, 211, 238, 0.2), transparent 70%),
+    radial-gradient(90% 45% at 90% 100%, rgba(251, 146, 60, 0.14), transparent 70%),
+    linear-gradient(rgba(125, 211, 252, 0.055) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, rgba(125, 211, 252, 0.055) 1px, transparent 1px) 0 0 / 26px 26px,
+    #070d22;
+}
+@keyframes lunch-turn { to { transform: rotate(360deg); } }
+@keyframes lunch-breathe { 50% { transform: scale(1.18); opacity: 0.65; } }
+@keyframes lunch-fall {
+  25% { filter: grayscale(1) brightness(0.6); transform: none; opacity: 1; }
+  100% { filter: grayscale(1) brightness(0.4); transform: translateY(150px) rotate(24deg); opacity: 0; }
+}
+@keyframes lunch-kept { to { box-shadow: 0 0 0 3px #22d3ee, 0 0 22px #22d3ee; transform: scale(1.06); } }
+@keyframes lunch-read { from { top: -14%; opacity: 0; } 12%, 88% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@keyframes lunch-sweep { to { transform: translateX(320%) skewX(-18deg); } }
+@keyframes lunch-lock { from { inset: -16px; opacity: 0; } }
+.lunch-spin { animation: lunch-turn 9s linear infinite; }
+.lunch-spin-back { animation: lunch-turn 5s linear infinite reverse; }
+.lunch-glow { background: radial-gradient(circle, rgba(34, 211, 238, 0.55), transparent 68%); animation: lunch-breathe 2.6s ease-in-out infinite; }
+.lunch-fall { animation: lunch-fall 0.55s ease-in both; }
+.lunch-kept { animation: lunch-kept 0.25s ease-out forwards; }
+.lunch-scan, .lunch-scan-once {
+  position: absolute; left: 0; right: 0; top: -14%; z-index: 5; height: 14%; opacity: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(34, 211, 238, 0.32)); border-bottom: 2px solid #67e8f9;
+}
+.lunch-scan { animation: lunch-read 3.6s ease-in-out infinite; }
+.lunch-scan-once { animation: lunch-read 0.75s linear forwards; }
+.lunch-log { opacity: 0.25; transition: opacity 0.25s; }
+.lunch-log[data-on='true'] { opacity: 1; }
+.lunch-sweep { position: absolute; inset: 0 auto 0 -60%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-18deg); animation: lunch-sweep 0.9s 0.35s ease-out forwards; }
+.lunch-lock {
+  position: absolute; inset: 0; animation: lunch-lock 0.45s ease-out;
+  --c: #67e8f9;
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 26px 3px, linear-gradient(var(--c) 0 0) 0 0 / 3px 26px,
+    linear-gradient(var(--c) 0 0) 100% 0 / 26px 3px, linear-gradient(var(--c) 0 0) 100% 0 / 3px 26px,
+    linear-gradient(var(--c) 0 0) 0 100% / 26px 3px, linear-gradient(var(--c) 0 0) 0 100% / 3px 26px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 26px 3px, linear-gradient(var(--c) 0 0) 100% 100% / 3px 26px;
+  background-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lunch-spin, .lunch-spin-back, .lunch-glow, .lunch-scan, .lunch-scan-once, .lunch-sweep, .lunch-lock, .lunch-kept { animation: none; }
+  .lunch-fall { animation: none; opacity: 0; }
+}

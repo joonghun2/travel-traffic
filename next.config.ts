@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
       { source: '/:ev(event1|event2)/:file(index.html)?', destination: '/play/travel-type', permanent: false },
       // Japan theme-park pages are Korean only (for Korean travellers to Japan, 2026-12-15).
       { source: '/:lang(en|ja|zh-cn|zh-tw)/japan/:path*', destination: '/japan/:path*', permanent: false },
+      { source: '/:lang(en|ja|zh-cn|zh-tw)/play/lunch/:path*', destination: '/:lang/play', permanent: false },
     ];
   },
   async rewrites() {

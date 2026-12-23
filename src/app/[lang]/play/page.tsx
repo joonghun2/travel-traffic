@@ -9,6 +9,7 @@ import { useTranslation } from '@/lib/i18n/context';
 import dynamic from 'next/dynamic';
 import { BF_TEXT, busanFoodImage } from '@/data/busanFood';
 import { TP } from '@/data/tripPlanText';
+import { LUNCH_PATH } from '@/data/lunch';
 import { GAME, SURVIVAL_PATH } from '@/lib/seoulSurvival';
 
 const AdSlot = dynamic(() => import('@/components/AdSlot'), { ssr: false });
@@ -66,6 +67,32 @@ export default function PlayPage() {
               </svg>
             </div>
           </Link>
+
+          {/* Card: 오늘 점심, 뭐 먹지? (Korean only) */}
+          {lang === 'ko' && (
+            <Link
+              href={localePath(LUNCH_PATH)}
+              className="group w-full p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16171d] hover:bg-gray-50 dark:hover:bg-[#1d1f27] border border-orange-600/60 hover:border-orange-400/80 transition-all duration-200 flex items-center justify-between gap-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99]"
+            >
+              <div className="flex items-center gap-4">
+                <div className="relative w-14 h-14 rounded-2xl overflow-hidden bg-white border border-orange-200 shadow-md shadow-orange-500/20 flex-shrink-0">
+                  <Image src="/images/lunch/s/kimchi-jjigae.webp" alt="" fill unoptimized className="object-contain p-1" />
+                </div>
+                <div className="text-left">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors">오늘 점심, 뭐 먹지?</h3>
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-700 dark:text-orange-300 border border-orange-500/30">NEW</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 font-medium">네 번만 누르면 메뉴가 딱 하나 남아요</p>
+                </div>
+              </div>
+              <div className="text-gray-500 group-hover:text-orange-400 group-hover:translate-x-1 transition-all flex-shrink-0">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </div>
+            </Link>
+          )}
 
           {/* Card: 나와 맞는 여행 일정 짜기 */}
           <Link

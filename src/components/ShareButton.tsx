@@ -53,13 +53,15 @@ interface ShareButtonProps {
   /** Absolute image URL for the KakaoTalk card. */
   imageUrl: string;
   className?: string;
+  /** Button on the KakaoTalk card; defaults to "See crowd levels". */
+  kakaoButton?: string;
   /** Button text; defaults to the generic "Share". */
   label?: string;
   /** 9:16 PNG for an "Instagram Story" option: shared as a file where supported, otherwise downloaded. */
   storyImage?: { src: string; fileName: string };
 }
 
-export default function ShareButton({ path, title, text, imageUrl, className = '', label, storyImage }: ShareButtonProps) {
+export default function ShareButton({ path, title, text, imageUrl, className = '', kakaoButton, label, storyImage }: ShareButtonProps) {
   const { lang, t, localePath } = useTranslation();
   const [wechatQr, setWechatQr] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -109,7 +111,7 @@ export default function ShareButton({ path, title, text, imageUrl, className = '
         imageUrl,
         link: { mobileWebUrl: url, webUrl: url },
       },
-      buttons: [{ title: t('share.kakaoButton'), link: { mobileWebUrl: url, webUrl: url } }],
+      buttons: [{ title: kakaoButton ?? t('share.kakaoButton'), link: { mobileWebUrl: url, webUrl: url } }],
     });
     setOpen(false);
   };
