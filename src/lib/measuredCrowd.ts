@@ -50,11 +50,13 @@ function pattern(rows: HourlyRow[], advice: number[]): Pattern | null {
   const byHour = advice.map((hour) => ({ hour, scores: rows.filter((r) => r.hour === hour).map((r) => r.avg_score) }));
   if (byHour.some((h) => h.scores.length === 0)) return null;
   const avg = byHour.map((h) => ({ hour: h.hour, score: mean(h.scores) }));
-  // Hours within a point of the minimum are equally quiet: name the earliest one.
-  const lowest = Math.min(...avg.map((h) => h.score));
-  const quiet = avg.find((h) => h.score <= lowest + 1)!;
   const windows = avg.slice(0, -2).map((h, i) => ({ hour: h.hour, score: mean([h.score, avg[i + 1].score, avg[i + 2].score]) }));
   const busy = windows.reduce((max, w) => (w.score > max.score ? w : max));
+  // An uneven rush can have a calm hour inside it: pick the quiet hour outside the busiest three.
+  const outside = avg.filter((h) => h.hour < busy.hour || h.hour > busy.hour + 2);
+  // Hours within a point of the minimum are equally quiet: name the earliest one.
+  const lowest = Math.min(...outside.map((h) => h.score));
+  const quiet = outside.find((h) => h.score <= lowest + 1)!;
   return { quiet: { hour: quiet.hour, score: Math.round(quiet.score) }, busy: { hour: busy.hour, score: Math.round(busy.score) } };
 }
 
@@ -117,7 +119,7 @@ const load = unstable_cache(
     }
     return summarize(rows, hours, advice);
   },
-  ['measured-crowd-v4'],
+  ['measured-crowd-v5'],
   // The records grow once a night; about 120 areas share the database's monthly traffic allowance.
   { revalidate: 24 * 3600 }
 );
