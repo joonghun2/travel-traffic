@@ -20,6 +20,8 @@ type Copy = {
   okRisingSub: string;
   busySub: string;
   quietTime: string;
+  /** Label of the hand-written suggestion, where we have no records. */
+  bestTime: string;
   instead: string;
 };
 
@@ -30,10 +32,11 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
     okRising: '⏩ 가려면 지금 출발하세요',
     busy: '⚠️ 지금은 붐벼요',
     goSub: '지금은 여유로운 편이에요.',
-    okSub: '보통 수준이에요. 주말 오후만 피하면 편해요.',
-    okRisingSub: '보통이지만 점점 붐비는 중이에요.',
+    okSub: '보통 수준이에요. 더 편하게 보려면 아래 시간을 참고하세요.',
+    okRisingSub: '보통이지만 평소 이 시간 뒤로 더 붐벼요.',
     busySub: '시간을 바꾸거나, 근처 한산한 곳을 먼저 둘러보세요.',
     quietTime: '한산한 시간',
+    bestTime: '추천 방문 시간',
     instead: '대신 지금 한산한 근처',
   },
   en: {
@@ -42,10 +45,11 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
     okRising: '⏩ If you are going, leave now',
     busy: '⚠️ Busy right now',
     goSub: 'It is fairly quiet at the moment.',
-    okSub: 'Moderate crowds. Avoiding weekend afternoons helps.',
-    okRisingSub: 'Moderate, but getting busier.',
+    okSub: 'Moderate crowds. For more room, see the time below.',
+    okRisingSub: 'Moderate, but it usually gets busier after this hour.',
     busySub: 'Try a different time, or visit a quiet place nearby first.',
     quietTime: 'Quiet time',
+    bestTime: 'Best time',
     instead: 'Quiet nearby right now',
   },
   ja: {
@@ -54,10 +58,11 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
     okRising: '⏩ 行くなら今出発を',
     busy: '⚠️ 今は混雑しています',
     goSub: '今は比較的空いています。',
-    okSub: '普通の混み具合です。週末の午後を避けると快適です。',
-    okRisingSub: '普通ですが、だんだん混んできています。',
+    okSub: '普通の混み具合です。ゆったり回るなら下の時間帯をどうぞ。',
+    okRisingSub: '普通ですが、いつもはこの後さらに混みます。',
     busySub: '時間をずらすか、近くの空いている場所を先に回りましょう。',
     quietTime: '空いている時間',
+    bestTime: 'おすすめ時間帯',
     instead: '今空いている近くの場所',
   },
   'zh-cn': {
@@ -66,10 +71,11 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
     okRising: '⏩ 要去的话现在出发',
     busy: '⚠️ 现在很拥挤',
     goSub: '目前比较空闲。',
-    okSub: '人流一般，避开周末下午会更舒适。',
-    okRisingSub: '人流一般，但正在变多。',
+    okSub: '人流一般，想更舒适可参考下方的时间。',
+    okRisingSub: '人流一般，但平时此后人会变多。',
     busySub: '换个时间，或先去附近人少的地方。',
     quietTime: '人少的时间',
+    bestTime: '推荐游览时间',
     instead: '附近现在人少的地方',
   },
   'zh-tw': {
@@ -78,10 +84,11 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
     okRising: '⏩ 要去的話現在出發',
     busy: '⚠️ 現在很擁擠',
     goSub: '目前比較空閒。',
-    okSub: '人潮普通，避開週末下午會更舒適。',
-    okRisingSub: '人潮普通，但正在變多。',
+    okSub: '人潮普通，想更舒適可參考下方的時間。',
+    okRisingSub: '人潮普通，但平時此後人會變多。',
     busySub: '換個時間，或先去附近人少的地方。',
     quietTime: '人少的時間',
+    bestTime: '推薦參觀時間',
     instead: '附近現在人少的地方',
   },
 };
@@ -91,7 +98,8 @@ const BUSY = new Set(['crowded', 'very_crowded', 'packed']);
 export default function GoVerdict({ metric, spots, lang, quiet }: { metric: LiveSpotMetric; spots: LiveSpotMetric[]; lang: Lang; quiet?: string }) {
   const c = COPY[lang] ?? COPY.en;
   const busy = BUSY.has(metric.status);
-  const rising = metric.trend === 'rising';
+  // Only our records say how the crowd usually changes; the estimate does not.
+  const rising = metric.quietMeasured && metric.trend === 'rising';
   const [title, sub, tone] =
     metric.status === 'relaxed'
       ? [c.go, c.goSub, 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800']
@@ -118,7 +126,7 @@ export default function GoVerdict({ metric, spots, lang, quiet }: { metric: Live
       <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">{sub}</p>
       {bestTime && (
         <p className="mt-2 text-xs text-gray-600 dark:text-gray-300">
-          <strong className="font-bold">⏰ {c.quietTime}:</strong> {bestTime}
+          <strong className="font-bold">⏰ {quiet || metric.quietMeasured ? c.quietTime : c.bestTime}:</strong> {bestTime}
         </p>
       )}
       {alternatives.length > 0 && (

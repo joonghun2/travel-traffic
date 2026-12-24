@@ -14,6 +14,7 @@ import {
   getSpotSlug,
   HourlyPoint,
 } from '@/lib/spots';
+import { formatHour } from '@/lib/formatHour';
 import { computeLiveSpotMetric } from '@/lib/crowdEngine';
 import { SPOT_FACTS } from '@/data/spotFacts';
 import { getCrowdSnapshot } from '@/lib/crowdSnapshot';
@@ -67,12 +68,6 @@ function translator(lang: Lang) {
     const template = TRANSLATIONS[lang][key] ?? TRANSLATIONS.en[key] ?? TRANSLATIONS.ko[key] ?? key;
     return template.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
   };
-}
-
-function formatHour(lang: Lang, hour: number) {
-  const t = translator(lang);
-  const h = hour % 24;
-  return t('spot.hour', { h, h12: h % 12 === 0 ? 12 : h % 12, ampm: h < 12 ? 'AM' : 'PM' });
 }
 
 function busiestRange(lang: Lang, spot: Spot) {
@@ -437,7 +432,7 @@ export default async function SpotPage({ params }: { params: Params }) {
             <p className="mt-1 text-base font-bold text-gray-900 dark:text-white">{pick(spot.escapeRoute.gemName, lang)}</p>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{pick(spot.escapeRoute.gemDesc, lang)}</p>
             <p className="mt-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-              {t('spot.escapeMeta', { min: spot.escapeRoute.walkMinutes, pct: spot.escapeRoute.crowdDiffPercent })}
+              {t('spot.escapeMeta', { min: spot.escapeRoute.walkMinutes })}
             </p>
           </section>
         )}

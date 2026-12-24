@@ -135,7 +135,7 @@ function Gem({ slug, ...opts }: CardOpts & { slug: string }) {
   const ko = shortName(spot.name.ko);
   const en = shortName(spot.name.en);
   return {
-    text: `${ko}너무 붐빌 땐?Too crowded at${en}?여기로 피하세요 💎${g.gemName.ko}${g.gemName.en}${g.gemDesc.ko}도보분사람% 적어요min walkfewer people0123456789* 혼잡 차이는 예상치 Crowd difference is an estimate`,
+    text: `${ko}너무 붐빌 땐?Too crowded at${en}?여기로 피하세요 💎${g.gemName.ko}${g.gemName.en}${g.gemDesc.ko}도보분min walk0123456789`,
     node: (
       <Frame
         {...opts}
@@ -152,11 +152,10 @@ function Gem({ slug, ...opts }: CardOpts & { slug: string }) {
             <div style={{ display: 'flex', fontSize: 26, color: BLUE, marginTop: 6 }}>{g.gemName.en}</div>
             <div style={{ display: 'flex', fontSize: 26, color: MUTED, lineHeight: 1.45, marginTop: 14 }}>{g.gemDesc.ko}</div>
             <div style={{ display: 'flex', gap: 14, marginTop: 20 }}>
-              {[`🚶 도보 ${g.walkMinutes}분 · ${g.walkMinutes} min`, `👥 사람 ${g.crowdDiffPercent}% 적어요`].map((t) => (
+              {[`🚶 도보 ${g.walkMinutes}분 · ${g.walkMinutes} min`].map((t) => (
                 <div key={t} style={{ display: 'flex', padding: '12px 22px', borderRadius: 999, background: '#ecfdf5', color: GREEN, fontSize: 26 }}>{t}</div>
               ))}
             </div>
-            <Note>* 혼잡 차이는 예상치 · Crowd difference is an estimate</Note>
           </Col>
         }
       />

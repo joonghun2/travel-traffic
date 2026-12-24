@@ -21,6 +21,8 @@ export interface MapSpot {
   wait: number;
   /** Seoul: recommended visit time. Forecast cities: the quietest upcoming day. */
   bestTime: string;
+  /** bestTime is the quiet time from our own records. */
+  quietMeasured?: boolean;
   isLive: boolean;
   /** 1-based position in FEATURED_RANK, if featured. */
   featured?: number;
@@ -72,6 +74,7 @@ export function toMapSpots(metrics: LiveSpotMetric[], lang: Lang): MapSpot[] {
       status: m.status,
       wait: m.waitTimeMinutes,
       bestTime: pick(m.bestTime, lang),
+      quietMeasured: m.quietMeasured,
       isLive: Boolean(m.isLive),
       featured: FEATURED_POSITION.get(slug),
       popularity: m.baseScore,

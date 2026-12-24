@@ -69,7 +69,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 60,
     peakHours: [8, 9, 12, 13, 18],
     bestTime: { ko: "주말 오전 또는 평일 오후 2~4시", en: "Weekend mornings, or weekdays 2–4 PM", ja: "週末の午前、または平日 14〜16時" },
-    tip: { ko: "역 주변 아울렛 상가는 주말 오후에 가장 붐벼요. 평일엔 직장인 점심·퇴근 시간이 혼잡해요.", en: "The outlet malls near the station peak on weekend afternoons; weekdays are busiest at office lunch and closing time.", ja: "駅周辺のアウトレットは週末の午後が最も混雑。平日は会社員の昼休みと退勤時間が混みます。" },
+    tip: { ko: "역 주변에 아울렛 상가가 모여 있어요. 평일엔 직장인이 많은 업무지구예요.", en: "Outlet malls cluster around the station, in an office district full of workers on weekdays.", ja: "駅周辺にアウトレットが集まり、平日は会社員が多いオフィス街です。" },
     searchKeywords: ["gasan digital complex station", "加山デジタル団地駅", "가산디지털단지역"],
   },
   {
@@ -205,7 +205,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 66,
     peakHours: [12, 13, 18, 19, 20],
     bestTime: { ko: "평일 오후 3~5시 (식사 시간 사이)", en: "Weekdays 3–5 PM (between meal times)", ja: "平日 15〜17時（食事時間の合間）" },
-    tip: { ko: "중국 음식으로 유명한 대림중앙시장이 가까워 주말 점심·저녁에 붐벼요.", en: "Near Daerim Central Market, famous for Chinese food, so weekend lunch and dinner get busy.", ja: "中華料理で有名な大林中央市場に近く、週末の昼と夜に混雑します。" },
+    tip: { ko: "중국 음식으로 유명한 대림중앙시장이 가까워요.", en: "Near Daerim Central Market, famous for Chinese food.", ja: "中華料理で有名な大林中央市場が近くにあります。" },
     searchKeywords: ["daerim station", "大林駅", "대림역"],
   },
   {
@@ -239,7 +239,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 66,
     peakHours: [12, 13, 18, 19, 20],
     bestTime: { ko: "평일 오후 3~5시 (식사 시간 사이)", en: "Weekdays 3–5 PM (between meal times)", ja: "平日 15〜17時（食事時間の合間）" },
-    tip: { ko: "성수동 카페 거리와 서울숲 사이에 있어 주말 오후에 붐벼요.", en: "Between the Seongsu cafe streets and Seoul Forest, so weekend afternoons are busy.", ja: "聖水洞のカフェ街とソウルの森の間にあり、週末の午後に混雑します。" },
+    tip: { ko: "성수동 카페 거리와 서울숲 사이에 있어요.", en: "Between the Seongsu cafe streets and Seoul Forest.", ja: "聖水洞のカフェ街とソウルの森の間にあります。" },
     searchKeywords: ["ttukseom station", "トゥクソム駅", "뚝섬역"],
   },
   {
@@ -256,7 +256,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 64,
     peakHours: [14, 15, 16, 17, 18],
     bestTime: { ko: "평일 오전 11시~오후 1시", en: "Weekdays 11 AM–1 PM", ja: "平日 11〜13時" },
-    tip: { ko: "역 앞 백화점 주변이 주말 오후에 가장 붐벼요.", en: "The department store by the station is busiest on weekend afternoons.", ja: "駅前のデパート周辺は週末の午後が最も混雑します。" },
+    tip: { ko: "역 바로 앞에 백화점이 있어요.", en: "There is a department store right by the station.", ja: "駅のすぐ前にデパートがあります。" },
     searchKeywords: ["miasageori station", "ミアサゴリ駅", "미아사거리역"],
   },
   {
@@ -358,7 +358,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 62,
     peakHours: [8, 9, 18, 19],
     bestTime: { ko: "평일 오전 10:30~오후 4:30 (출퇴근 시간 피하기)", en: "Weekdays 10:30 AM–4:30 PM (outside rush hours)", ja: "平日 10:30〜16:30（通勤ラッシュを避けて）" },
-    tip: { ko: "북한산 등산로로 가는 버스를 갈아타는 곳이라 주말 아침이 붐벼요.", en: "A bus transfer point for Bukhansan hiking trails, so weekend mornings are busy.", ja: "北漢山の登山口へ向かうバスの乗換地点で、週末の朝に混雑します。" },
+    tip: { ko: "북한산 등산로로 가는 버스를 갈아타는 곳이에요.", en: "A bus transfer point for the Bukhansan hiking trails.", ja: "北漢山の登山口へ向かうバスの乗換地点です。" },
     searchKeywords: ["suyu station", "水踰駅", "수유역"],
   },
   {
@@ -375,7 +375,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 70,
     peakHours: [19, 20, 21, 22, 23],
     bestTime: { ko: "평일 오후 2~5시", en: "Weekday afternoons, 2–5 PM", ja: "平日の午後 14〜17時" },
-    tip: { ko: "강남역에서 이어지는 상권이라 평일 퇴근 후와 주말 저녁에 붐벼요.", en: "An extension of the Gangnam Station district, busy after work and on weekend evenings.", ja: "江南駅から続く繁華街で、平日の退勤後と週末の夜に混雑します。" },
+    tip: { ko: "강남역에서 이어지는 상권이에요.", en: "An extension of the Gangnam Station shopping and dining district.", ja: "江南駅から続く繁華街です。" },
     searchKeywords: ["sinnonhyeon & nonhyeon stations", "新論峴駅・論峴駅", "신논현역·논현역", "신논현역논현역"],
   },
   {
@@ -426,7 +426,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 62,
     peakHours: [8, 9, 18, 19],
     bestTime: { ko: "평일 오전 10:30~오후 4:30 (출퇴근 시간 피하기)", en: "Weekdays 10:30 AM–4:30 PM (outside rush hours)", ja: "平日 10:30〜16:30（通勤ラッシュを避けて）" },
-    tip: { ko: "신분당선 환승역이라 출퇴근 시간이 붐비고, 양재천 산책로가 가까워요.", en: "A Sinbundang Line transfer that is busy at rush hour; the Yangjaecheon stream trail is nearby.", ja: "新盆唐線の乗換駅で通勤時間は混雑。良才川の散策路が近くにあります。" },
+    tip: { ko: "신분당선으로 갈아탈 수 있고, 양재천 산책로가 가까워요.", en: "You can transfer to the Sinbundang Line here, and the Yangjaecheon stream trail is nearby.", ja: "新盆唐線に乗り換えられ、良才川の散策路が近くにあります。" },
     searchKeywords: ["yangjae station", "良才駅", "양재역"],
   },
   {
@@ -494,7 +494,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 64,
     peakHours: [14, 15, 16, 17, 18],
     bestTime: { ko: "평일 오전 11시~오후 1시", en: "Weekdays 11 AM–1 PM", ja: "平日 11〜13時" },
-    tip: { ko: "4개 노선이 지나는 환승역이자 역사 안에 쇼핑몰이 있어 주말 오후에 붐벼요.", en: "A four-line transfer station with a mall inside, busy on weekend afternoons.", ja: "4路線が通る乗換駅で駅ビルにモールがあり、週末の午後に混雑します。" },
+    tip: { ko: "4개 노선이 지나는 환승역이고, 역 안에 쇼핑몰이 있어요.", en: "A four-line transfer station with a mall inside.", ja: "4路線が通る乗換駅で、駅ビルにモールがあります。" },
     searchKeywords: ["wangsimni station", "往十里駅", "왕십리역"],
   },
   {
@@ -562,7 +562,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 64,
     peakHours: [14, 15, 16, 17, 18],
     bestTime: { ko: "평일 오전 11시~오후 1시", en: "Weekdays 11 AM–1 PM", ja: "平日 11〜13時" },
-    tip: { ko: "백화점과 로데오거리가 있어 주말 오후에 붐벼요.", en: "A department store and the Rodeo shopping street make weekend afternoons busy.", ja: "デパートとロデオ通りがあり、週末の午後に混雑します。" },
+    tip: { ko: "백화점과 로데오거리가 가까워요.", en: "A department store and the Rodeo shopping street are nearby.", ja: "デパートとロデオ通りが近くにあります。" },
     searchKeywords: ["cheonho station", "千戸駅", "천호역"],
   },
   {
@@ -647,7 +647,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 62,
     peakHours: [8, 9, 18, 19],
     bestTime: { ko: "평일 오전 10:30~오후 4:30 (출퇴근 시간 피하기)", en: "Weekdays 10:30 AM–4:30 PM (outside rush hours)", ja: "平日 10:30〜16:30（通勤ラッシュを避けて）" },
-    tip: { ko: "경희대·한국외대가 가까워 학기 중 평일 오전이 붐벼요.", en: "Near Kyung Hee and Hankuk Univ. of Foreign Studies, so weekday mornings in term time are busy.", ja: "慶熙大・韓国外大に近く、学期中の平日の午前に混雑します。" },
+    tip: { ko: "경희대·한국외대가 가까워요.", en: "Near Kyung Hee University and Hankuk University of Foreign Studies.", ja: "慶熙大学と韓国外国語大学が近くにあります。" },
     searchKeywords: ["hoegi station", "回基駅", "회기역"],
   },
   {
@@ -732,7 +732,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 62,
     peakHours: [8, 9, 18, 19],
     bestTime: { ko: "평일 오전 10:30~오후 4:30 (출퇴근 시간 피하기)", en: "Weekdays 10:30 AM–4:30 PM (outside rush hours)", ja: "平日 10:30〜16:30（通勤ラッシュを避けて）" },
-    tip: { ko: "주거지 중심 역이라 출퇴근 시간 외엔 대체로 한산해요.", en: "A residential station that is mostly quiet outside rush hours.", ja: "住宅街の駅で、通勤時間以外はたいてい空いています。" },
+    tip: { ko: "주거지 중심의 역이에요.", en: "A station in a mostly residential area.", ja: "住宅街にある駅です。" },
     searchKeywords: ["ssangmun station", "雙門駅", "쌍문역"],
   },
   {
@@ -783,7 +783,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 66,
     peakHours: [12, 13, 18, 19, 20],
     bestTime: { ko: "평일 오후 3~5시 (식사 시간 사이)", en: "Weekdays 3–5 PM (between meal times)", ja: "平日 15〜17時（食事時間の合間）" },
-    tip: { ko: "인기 식당은 웨이팅이 길어요. 평일 오후 3~5시가 가장 여유로워요.", en: "Popular restaurants have long queues; weekdays 3–5 PM are the calmest.", ja: "人気店は行列が長め。平日15〜17時が最もゆったりしています。" },
+    tip: { ko: "인기 식당은 웨이팅이 길 수 있어요.", en: "Popular restaurants can have long queues.", ja: "人気店は行列が長くなることがあります。" },
     searchKeywords: ["yongnidan-gil", "龍理団ギル", "용리단길"],
   },
   {
@@ -834,7 +834,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 66,
     peakHours: [10, 11, 12, 13],
     bestTime: { ko: "평일 오전 9~10시 (점심 인파 전)", en: "Weekdays 9–10 AM (before the lunch crowd)", ja: "平日 9〜10時（昼の混雑前）" },
-    tip: { ko: "한약재 시장(서울약령시)과 청과·수산 시장이 모여 있어 오전에 장 보는 인파가 많아요.", en: "Herbal-medicine (Yangnyeongsi), fruit and seafood markets cluster here, so mornings are busy with shoppers.", ja: "韓方薬材市場（ソウル薬令市）や青果・水産市場が集まり、午前中は買い物客で賑わいます。" },
+    tip: { ko: "한약재 시장(서울약령시)과 청과·수산 시장이 모여 있어요.", en: "Herbal-medicine (Yangnyeongsi), fruit and seafood markets cluster here.", ja: "韓方薬材市場（ソウル薬令市）や青果・水産市場が集まっています。" },
     searchKeywords: ["cheongnyangni & jegi-dong markets", "清凉里・祭基洞 伝統市場", "청량리 제기동 일대 전통시장", "청량리·제기동 전통시장", "청량리제기동전통시장"],
   },
   {
@@ -1123,7 +1123,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 50,
     peakHours: [9, 10, 11, 12],
     bestTime: { ko: "평일 오전, 주말엔 오전 8시 전 출발", en: "Weekday mornings; start before 8 AM on weekends", ja: "平日の午前、週末は8時前に出発" },
-    tip: { ko: "신분당선 청계산입구역에서 바로 등산로가 시작돼요. 주말 오전 9~11시가 가장 붐벼요.", en: "Trails start right at Cheonggyesan Station on the Sinbundang Line; weekend mornings 9–11 AM are the busiest.", ja: "新盆唐線の清渓山入口駅からすぐ登山道が始まります。週末9〜11時が最も混雑。" },
+    tip: { ko: "신분당선 청계산입구역에서 바로 등산로가 시작돼요.", en: "Trails start right at Cheonggyesan Station on the Sinbundang Line.", ja: "新盆唐線の清渓山入口駅からすぐ登山道が始まります。" },
     searchKeywords: ["cheonggyesan mountain", "清渓山", "청계산"],
   },
   {
@@ -1140,7 +1140,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 66,
     peakHours: [12, 13, 18, 19, 20],
     bestTime: { ko: "평일 오후 3~5시 (식사 시간 사이)", en: "Weekdays 3–5 PM (between meal times)", ja: "平日 15〜17時（食事時間の合間）" },
-    tip: { ko: "시청·명동 직장인 회식 장소라 평일 저녁 7시 전후가 가장 붐벼요.", en: "An after-work spot for City Hall and Myeongdong office workers, busiest around 7 PM on weekdays.", ja: "市庁・明洞の会社員の飲み会スポットで、平日19時前後が最も混雑します。" },
+    tip: { ko: "시청·명동 직장인이 점심과 회식으로 많이 찾는 골목이에요.", en: "An alley where City Hall and Myeongdong office workers go for lunch and after-work meals.", ja: "市庁・明洞の会社員がランチや飲み会でよく訪れる路地です。" },
     searchKeywords: ["bukchang-dong food alley", "北倉洞グルメ横丁", "북창동 먹자골목", "북창동먹자골목"],
   },
   {
@@ -1157,7 +1157,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 62,
     peakHours: [8, 9, 18, 19],
     bestTime: { ko: "평일 오전 10:30~오후 4:30 (출퇴근 시간 피하기)", en: "Weekdays 10:30 AM–4:30 PM (outside rush hours)", ja: "平日 10:30〜16:30（通勤ラッシュを避けて）" },
-    tip: { ko: "주거지 중심 역이라 출퇴근 시간 외엔 한산해요.", en: "A residential station that is quiet outside rush hours.", ja: "住宅街の駅で、通勤時間以外は空いています。" },
+    tip: { ko: "주거지 중심의 역이에요.", en: "A station in a mostly residential area.", ja: "住宅街にある駅です。" },
     searchKeywords: ["sinjeongnegeori station", "新亭四つ角駅", "신정네거리역"],
   },
   {
@@ -1259,7 +1259,7 @@ export const SEOUL_OFFICIAL_SPOTS: Spot[] = [
     baseScore: 45,
     peakHours: [14, 15, 16, 17],
     bestTime: { ko: "평일 오전, 주말엔 오전 10시 전", en: "Weekday mornings; before 10 AM on weekends", ja: "平日の午前、週末は10時前" },
-    tip: { ko: "봄 벚꽃길과 자전거길이 유명해서 주말 오후에 붐벼요.", en: "Known for spring cherry blossoms and its cycle path, busy on weekend afternoons.", ja: "春の桜並木とサイクリングロードで有名で、週末の午後に混雑します。" },
+    tip: { ko: "봄 벚꽃길과 자전거길로 유명해요.", en: "Known for its spring cherry blossoms and cycle path.", ja: "春の桜並木とサイクリングロードで有名です。" },
     searchKeywords: ["anyangcheon stream", "安養川", "안양천"],
   },
   {

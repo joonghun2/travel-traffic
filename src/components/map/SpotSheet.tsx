@@ -95,7 +95,7 @@ export default function SpotSheet({ spot, distanceKm, onClose, className = '' }:
             <>⏰ {t('forecast.bestDay').replace('{date}', spot.bestTime)}</>
           ) : (
             <>
-              <strong className="font-semibold">⏰ {t('card.bestTime')}:</strong> {spot.bestTime}
+              <strong className="font-semibold">⏰ {t(spot.quietMeasured ? 'card.quietTime' : 'card.bestTime')}:</strong> {spot.bestTime}
             </>
           )}
         </p>

@@ -4,6 +4,11 @@ import { LANGS, isLang, pick } from '@/lib/i18n/routing';
 import { TRANSLATIONS } from '@/lib/i18n/translations';
 import { getAllSpotSlugs, getHourlyForecast, getSpotBySlug } from '@/lib/spots';
 import { getAllForecastSlugs, getForecastSpotBySlug } from '@/lib/forecastSpots';
+import { areaCodeFor } from '@/data/seoulAreaMapping';
+import { measuredSpotFor } from '@/data/measuredSpots';
+import { getMeasuredCrowd } from '@/lib/measuredCrowd';
+import { quietText } from '@/lib/measuredText';
+import { formatHour } from '@/lib/formatHour';
 import { getForecast } from '@/lib/forecast';
 import { formatForecastDate, quietestDay } from '@/lib/forecastMap';
 
@@ -45,10 +50,23 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
     heading = tr['spot.home'];
     bestLabel = tr['card.bestTime'];
     forecastLabel = tr['spot.hourlyTitle'];
-    badge = 'LIVE';
+    // Places outside the city's live areas have no live reading to announce.
+    badge = areaCodeFor(spot) ? 'LIVE' : '';
     forecast = getHourlyForecast(spot, false)
       .filter((p) => p.hour >= 7)
       .map((p) => ({ key: String(p.hour), score: p.score }));
+    const mSpot = measuredSpotFor(spot);
+    const measured = mSpot && (await getMeasuredCrowd(mSpot));
+    if (measured) {
+      // Our own records instead of the estimate: quiet time, and the Monday-Friday average of each hour.
+      bestTime = quietText(lang, measured, (h) => formatHour(lang, h));
+      bestLabel = tr['card.quietTime'];
+      forecastLabel = tr['spot.hourlyMeasured'];
+      forecast = forecast.map(({ key }) => {
+        const week = measured.usual.slice(1, 6).flatMap((day) => day[Number(key)] ?? []);
+        return { key, score: week.length ? Math.round(week.reduce((a, b) => a + b, 0) / week.length) : 0 };
+      });
+    }
   } else {
     // Jeju/Busan: KTO 30-day concentration forecast.
     const days = (await getForecast()).spots[fSpot!.id] ?? [];
@@ -98,19 +116,21 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
             C
           </div>
           <div style={{ fontSize: 30, display: 'flex' }}>Check East Point</div>
-          <div
-            style={{
-              display: 'flex',
-              marginLeft: 8,
-              padding: '4px 14px',
-              borderRadius: 999,
-              border: '2px solid #34d399',
-              color: '#6ee7b7',
-              fontSize: 20,
-            }}
-          >
-            {badge}
-          </div>
+          {badge && (
+            <div
+              style={{
+                display: 'flex',
+                marginLeft: 8,
+                padding: '4px 14px',
+                borderRadius: 999,
+                border: '2px solid #34d399',
+                color: '#6ee7b7',
+                fontSize: 20,
+              }}
+            >
+              {badge}
+            </div>
+          )}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

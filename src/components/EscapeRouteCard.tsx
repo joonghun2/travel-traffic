@@ -66,9 +66,6 @@ export default function EscapeRouteCard({
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
             🚶 {t('dist.walk')} {escapeRoute.walkMinutes}{t('dist.min')}
           </span>
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
-            -{escapeRoute.crowdDiffPercent}%
-          </span>
         </div>
       </div>
 

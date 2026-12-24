@@ -1,9 +1,13 @@
 import { unstable_cache } from 'next/cache';
 import { SPOTS_DATA } from '@/data/spotsData';
 import { areaCodeFor } from '@/data/seoulAreaMapping';
+import { LANGS } from '@/lib/i18n/routing';
+import { formatHour } from '@/lib/formatHour';
+import { MeasuredBrief, getMeasuredAll, usualTrend } from '@/lib/measuredAll';
+import { quietText } from '@/lib/measuredText';
 import { computeLiveSpotMetric } from '@/lib/crowdEngine';
 import { fetchSeoulBatchData, getSeoulApiKey, seoulKeyCandidates, SeoulCityDataResult } from '@/lib/seoulCityDataApi';
-import { CrowdStatus, LiveSpotMetric, Spot } from '@/types';
+import { CrowdStatus, LiveSpotMetric, LocalizedString, Spot } from '@/types';
 
 /** Seoul publishes population data in 5-minute steps; refetch at most this often. */
 export const SEOUL_REFRESH_SECONDS = 300;
@@ -52,6 +56,10 @@ function waitMinutesFor(category: Spot['category'], status: CrowdStatus, score: 
   return Math.round((score / 40) * 5 * multiplier);
 }
 
+/** Give up on the measured facts after this long; they arrive with a later refresh. */
+const MEASURED_WAIT_MS = 2500;
+const briefs = () => Promise.race([getMeasuredAll(), new Promise<Record<number, MeasuredBrief>>((r) => setTimeout(() => r({}), MEASURED_WAIT_MS))]);
+
 export interface CrowdSnapshot {
   spots: LiveSpotMetric[];
   liveCount: number;
@@ -76,9 +84,16 @@ export async function getCrowdSnapshot(): Promise<CrowdSnapshot> {
     seoul = { areas: {}, fetchedAt: null, issue: 'fetch_failed' };
   }
 
+  const measured = await briefs();
   let liveCount = 0;
   const spots = SPOTS_DATA.map((spot) => {
     const metric: LiveSpotMetric = { ...computeLiveSpotMetric(spot), isLive: false };
+    const brief = measured[spot.id];
+    if (brief) {
+      metric.bestTime = Object.fromEntries(LANGS.map((l) => [l, quietText(l, brief, (h) => formatHour(l, h))])) as unknown as LocalizedString;
+      metric.quietMeasured = true;
+      metric.trend = usualTrend(brief);
+    }
     const code = areaCodeFor(spot);
     const real = code ? seoul.areas[code] : undefined;
     if (real) {

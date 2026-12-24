@@ -95,7 +95,7 @@ export function patternLine(lang: Lang, p: Pattern, formatHour: FormatHour): str
 }
 
 /** Short quiet time, e.g. "평일 9시대 · 주말 10시대". */
-export function quietText(lang: Lang, m: MeasuredCrowd, formatHour: FormatHour): string {
+export function quietText(lang: Lang, m: Pick<MeasuredCrowd, 'weekday' | 'weekend'>, formatHour: FormatHour): string {
   const c = COPY[lang];
   const slot = (p: Pattern) => (isFlat(p) ? c.slotFlat : fill(c.slot, { h: formatHour(p.quiet.hour) }));
   if (isFlat(m.weekday) && isFlat(m.weekend)) return c.bothFlat;

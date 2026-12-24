@@ -178,7 +178,7 @@ export default function CrowdCard({ spot, userLat, userLng }: CrowdCardProps) {
               <div className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300 font-medium truncate">
                 <span className="text-emerald-500 font-bold" aria-hidden="true">⏰</span>
                 <span className="truncate">
-                  <strong className="text-gray-800 dark:text-gray-200 font-semibold">{t('card.bestTime')}:</strong> {bestTime}
+                  <strong className="text-gray-800 dark:text-gray-200 font-semibold">{t(spot.quietMeasured ? 'card.quietTime' : 'card.bestTime')}:</strong> {bestTime}
                 </span>
               </div>
             )}

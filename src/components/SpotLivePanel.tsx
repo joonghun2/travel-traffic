@@ -139,7 +139,8 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
 
       <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
         <span className="font-semibold">
-          {trend === 'rising' ? '↗' : trend === 'falling' ? '↘' : '→'} {t(`spot.trend.${trend}`)}
+          {/* Usual change over the next hour, from our own records; places without records say nothing. */}
+          {metric.quietMeasured && `${trend === 'rising' ? '↗' : trend === 'falling' ? '↘' : '→'} ${t(`spot.trend.${trend}`)}`}
         </span>
         <span>{metric.isLive ? t('spot.updated') : ''}</span>
       </div>

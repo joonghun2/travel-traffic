@@ -78,6 +78,8 @@ export interface LiveSpotMetric extends Spot {
   distanceKm?: number;
   walkTimeMinutes?: number;
   transitTimeMinutes?: number;
+  /** True when bestTime holds the quiet time from our own records and trend the usual change over the next hour. */
+  quietMeasured?: boolean;
   /** True when the score comes from Seoul real-time population data, false for estimates. */
   isLive?: boolean;
   /** Seoul data timestamp (PPLTN_TIME, KST "YYYY-MM-DD HH:mm"). */

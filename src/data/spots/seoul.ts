@@ -62,7 +62,7 @@ export const SEOUL_SPOTS: Spot[] = [
     searchKeywords: ['경복궁', '광화문', '광화문광장', 'gyeongbokgung', 'gwanghwamun', '景福宮', '光化門', 'hanbok'],
     escapeRoute: {
       gemName: { ko: '경희궁 & 서울역사박물관 야외 소나무 정원', en: 'Gyeonghuigung Palace & Garden', ja: '慶熙宮（キョンヒグン）＆歴史博物館庭園' },
-      gemDesc: { ko: '도보 12분. 인파 80% 감소, 한적한 소나무 숲길과 무료입장 고궁', en: '12-min walk. 80% less crowded, peaceful pine forest trails and free admission.', ja: '徒歩12分。混雑度80%減、静かな松林と無料観覧が魅力の穴場古宮。' },
+      gemDesc: { ko: '도보 12분. 조용한 소나무 숲길이 있는 무료입장 고궁', en: '12-min walk. A free-admission palace with peaceful pine forest trails.', ja: '徒歩12分。静かな松林と無料観覧が魅力の穴場古宮。' },
       walkMinutes: 12,
       crowdDiffPercent: 80,
     },
@@ -79,7 +79,7 @@ export const SEOUL_SPOTS: Spot[] = [
     lng: 127.0577,
     baseScore: 84,
     peakHours: [13, 14, 15, 16, 17],
-    bestTime: { ko: '평일 오전 11:30 (인기 팝업 웨이팅 0분 타임)', en: 'Weekdays 11:30 AM (Zero wait for popups)', ja: '平日午前 11:30（ポップアップ待ち時間ゼロ）' },
+    bestTime: { ko: '평일 오전 11:30 (팝업 매장이 문 연 직후)', en: 'Weekdays 11:30 AM (soon after popups open)', ja: '平日午前 11:30（ポップアップ開店直後）' },
     tip: { ko: '디올 성수 앞 인증샷 후 서울숲 북쪽 아틀리에 골목을 공략하세요.', en: 'After Dior Seongsu photos, head to North Seoul Forest atelier lanes.', ja: 'Dior聖水で写真を撮った後は、ソウル森北側のアトリエ通りが穴場。' },
     searchKeywords: ['성수', '성수동', 'seongsu', 'ソンス', '聖水', '팝업스토어', '디올성수', '성수연무장길'],
     escapeRoute: {
@@ -101,7 +101,7 @@ export const SEOUL_SPOTS: Spot[] = [
     lng: 126.9837,
     baseScore: 76,
     peakHours: [11, 12, 13, 14, 15, 16],
-    bestTime: { ko: '오전 08:30~10:00 (주민 정숙 시간 및 단체 관광객 전)', en: '08:30 AM - 10:00 AM', ja: '午前 08:30〜10:00' },
+    bestTime: { ko: '오전 10:00 (관광객 방문 허용 시간 10:00~17:00의 시작)', en: '10:00 AM (visitor hours are 10 AM - 5 PM)', ja: '午前 10:00（観光客の訪問可能時間は10:00〜17:00）' },
     tip: { ko: '가회동 31번지 메인 언덕길 대신 원서동 백홍범 가옥 쪽 골목이 훨씬 고즈넉합니다.', en: 'Wonseo-dong alleyways are far quieter than the main Gahoe-dong ridge.', ja: 'メイン坂道より、東側の苑西洞（ウォンソドン）路地が静かで趣あり。' },
     searchKeywords: ['북촌', '북촌한옥마을', 'bukchon', 'プッチョン', '北村', 'hanok', '한옥', '삼청동'],
     escapeRoute: {
@@ -190,7 +190,7 @@ export const SEOUL_SPOTS: Spot[] = [
     baseScore: 86,
     peakHours: [18, 19, 20, 21],
     bestTime: { ko: '오후 17:30 (일몰 30분 전 전망대 입장)', en: '5:30 PM (30 mins before sunset)', ja: '午後 17:30（日没30分前の入場）' },
-    tip: { ko: '케이블카 줄 1시간 서지 마세요! 충무로역에서 01번 순환버스를 타면 정상까지 10분 쾌속 도착합니다.', en: 'Take Circular Bus 01 from Chungmuro directly to skip 60m cable car queues.', ja: '忠武路駅から01番循環バスに乗れば10分で山頂直行、ロープウェイ行列回避。' },
+    tip: { ko: '케이블카 줄이 길 땐 충무로역에서 01번 순환버스를 타고 올라갈 수 있어요.', en: 'When the cable car queue is long, Circular Bus 01 from Chungmuro Station also goes up.', ja: 'ロープウェイの列が長いときは、忠武路駅から01番循環バスでも上がれます。' },
     searchKeywords: ['남산', '남산타워', 'n서울타워', 'nseoultower', 'namsan', 'ナンサンタワー', '南山', '전망대'],
     escapeRoute: {
       gemName: { ko: '남산 둘레길 소나무 힐링 숲길', en: 'Namsan Pine Forest Circuit Trail', ja: '南山 ドゥレギル松林散策路' },

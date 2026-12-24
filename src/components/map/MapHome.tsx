@@ -1,5 +1,6 @@
 'use client';
 
+import { pick as pickText } from '@/lib/i18n/routing';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useTranslation } from '@/lib/i18n/context';
@@ -195,7 +196,15 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
           prev.map((s) => {
             const live = byId.get(s.id);
             return live
-              ? { ...s, score: live.currentScore, status: live.status, wait: live.waitTimeMinutes, isLive: Boolean(live.isLive) }
+              ? {
+                  ...s,
+                  score: live.currentScore,
+                  status: live.status,
+                  wait: live.waitTimeMinutes,
+                  isLive: Boolean(live.isLive),
+                  // A page rendered at build time has no records yet: take the measured quiet time from here.
+                  ...(live.quietMeasured && { bestTime: pickText(live.bestTime, lang), quietMeasured: true }),
+                }
               : s;
           })
         );
@@ -204,7 +213,7 @@ export default function MapHome({ city, initialSpots, liveCount, baseDate, fromS
     refresh();
     const interval = setInterval(refresh, 60000);
     return () => clearInterval(interval);
-  }, [isLiveCity]);
+  }, [isLiveCity, lang]);
 
   const visible = useMemo(() => spots.filter((s) => matchesTheme(s, theme)), [spots, theme]);
 

@@ -124,6 +124,9 @@ const load = unstable_cache(
   { revalidate: 24 * 3600 }
 );
 
+/** Same as getMeasuredCrowd, but a failed read rejects (null = too few records). */
+export const loadMeasuredCrowd = ({ area, hours, advice }: MeasuredSpot) => load(area, hours, advice);
+
 /** Measured pattern of an area, or null (page falls back to the estimate) when it cannot be read. */
 export async function getMeasuredCrowd({ area, hours, advice }: MeasuredSpot): Promise<MeasuredCrowd | null> {
   if (!getSupabaseAdmin()) return null;
