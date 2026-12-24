@@ -20,7 +20,7 @@ export default function JapanParksPromo() {
   );
 }
 
-/** Klook Japan tickets on the Seoul Lotte World page: its visitors who went to Klook booked Japan trips, not Lotte World. */
+/** Klook Japan tickets on the Seoul Lotte World page, as plain rows (picture banners are only on /japan pages): its visitors who went to Klook booked Japan trips, not Lotte World. */
 export function JapanTicketAds() {
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-2">
@@ -28,7 +28,7 @@ export function JapanTicketAds() {
         <span>일본 테마파크도 계획 중이라면</span>
         <span className="text-[11px] font-normal text-gray-500 dark:text-gray-400">광고</span>
       </h2>
-      {japanTicketAds('lotte-japan').map((r) => <JapanAdLink key={r.subId} row={r} />)}
+      {japanTicketAds('lotte-japan').map((r) => <JapanAdLink key={r.subId} row={{ ...r, image: undefined }} />)}
     </section>
   );
 }
