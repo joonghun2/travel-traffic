@@ -37,6 +37,7 @@ export async function entriesFor(section: Section): Promise<Entry[]> {
     // Live data: these pages change every 5 minutes.
     const now = new Date().toISOString();
     return [
+      { path: '/seoul/quiet-times', lastmod: now.slice(0, 10), changefreq: 'daily', priority: 0.9 },
       ...themesFor('seoul').map((t) => ({ path: `/seoul/${t.slug}`, lastmod: now, changefreq: 'hourly' as const, priority: 0.8 })),
       ...getAllSpotSlugs().map((slug) => ({ path: `/spot/${slug}`, lastmod: now, changefreq: 'hourly' as const, priority: 0.8 })),
     ];

@@ -295,6 +295,7 @@ export const ZH_TW: Record<string, string> = {
   "footer.about": "關於我們",
   "footer.method": "擁擠度計算方式",
   "footer.list": "首爾全部景點",
+  "footer.quietTimes": "各星期·時段人少的地方",
   "footer.play": "趣味測試",
   "footer.sources": "資料來源：首爾特別市（即時人口資料，公共Nuri第1型別）· 韓國觀光公社（景點集中率預測）· 釜山廣域市 · 釜山交通公社 · 濟州觀光公社",
   "share.whatsapp": "WhatsApp",

@@ -22,6 +22,7 @@ export default function SiteFooter() {
           <p><Link className={a} href={localePath('/busan')}>{t('map.city.busan')}</Link></p>
           <p><Link className={a} href={localePath('/local')}>{LOCAL_COPY[lang].title}</Link></p>
           <p><Link className={a} href={localePath('/list')}>{t('footer.list')}</Link></p>
+          <p><Link className={a} href={localePath('/seoul/quiet-times')}>{t('footer.quietTimes')}</Link></p>
         </div>
         <div className={col}>
           <p className="font-bold text-gray-800 dark:text-gray-200">{t('footer.themes')}</p>

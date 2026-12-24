@@ -1,5 +1,8 @@
+import Link from 'next/link';
 import { Lang } from '@/types';
 import type { MeasuredCrowd } from '@/lib/measuredCrowd';
+import { QUIET_COPY } from '@/data/quietTimesCopy';
+import { localizePath } from '@/lib/i18n/routing';
 import { patternLine } from '@/lib/measuredText';
 import type { MeasuredSpot } from '@/data/measuredSpots';
 
@@ -131,6 +134,9 @@ export default function MeasuredCrowdCard({ lang, data, spot, formatHour }: { la
       <p className="text-[11px] text-gray-500 dark:text-gray-400">
         {spot.scope[lang]} {fill(c.basis, { from: data.from, to: data.to, days: data.days, samples: data.samples.toLocaleString('en-US') })}
       </p>
+      <Link href={localizePath('/seoul/quiet-times', lang)} className="flex min-h-11 items-center text-sm font-bold text-blue-600 dark:text-blue-400">
+        {QUIET_COPY[lang].link} →
+      </Link>
     </section>
   );
 }

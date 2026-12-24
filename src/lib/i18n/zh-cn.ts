@@ -312,6 +312,7 @@ export const ZH_CN: Record<string, string> = {
   'footer.about': "关于我们",
   'footer.method': "拥挤度计算方式",
   'footer.list': "首尔全部景点",
+  'footer.quietTimes': '各星期·时段人少的地方',
   'footer.play': "趣味测试",
   'footer.sources': "数据来源：首尔特别市（实时人口数据，公共Nuri第1类型）· 韩国观光公社（景点集中率预测）· 釜山广域市 · 釜山交通公社 · 济州观光公社",
   'share.whatsapp': "WhatsApp",

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSeoulLiveAreas } from '@/lib/crowdSnapshot';
 import { getForecast } from '@/lib/forecast';
 import { getMeasuredAll } from '@/lib/measuredAll';
+import { getQuietTimes } from '@/lib/quietTimes';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import { getAllParkWaits } from '@/lib/japanParks';
 
@@ -30,8 +31,9 @@ export async function GET(request: Request) {
 
   // Seoul: one row per area and Seoul update time; re-sending the same reading is ignored.
   const live = await getSeoulLiveAreas();
-  // Keep the daily summary of the records warm, so no visitor waits for it.
+  // Keep the daily summaries of the records warm, so no visitor waits for them.
   await getMeasuredAll();
+  await getQuietTimes().catch((err) => console.warn('Quiet times unavailable:', err instanceof Error ? err.message : err));
   const rows = Object.entries(live.areas).flatMap(([areaCode, r]) => {
     const observedAt = kstTimestamp(r.updatedAt);
     return observedAt
