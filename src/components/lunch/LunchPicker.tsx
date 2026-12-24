@@ -11,6 +11,7 @@ import {
   dishById, finalists, shareImage, finderLinks,
   type Dish, type StyleId, type WeightId,
 } from '@/data/lunch';
+import { lunchAd } from '@/lib/lunchAds';
 
 type Step = 'weight' | 'style' | 'situation' | 'duel' | 'analyze' | 'result';
 type How = 'steps' | 'random' | 'swap' | 'friend';
@@ -302,6 +303,7 @@ export default function LunchPicker({ invite }: { invite?: string }) {
             className="!h-12 !rounded-2xl !border-0 !text-slate-950 !bg-amber-300"
           />
         </div>
+        <AdCard dish={dish} />
         <button type="button" onClick={restart} className="block mx-auto px-4 py-2 text-sm font-bold text-slate-300 underline underline-offset-4">처음부터 다시 고르기</button>
       </div>
     );
@@ -415,6 +417,33 @@ export default function LunchPicker({ invite }: { invite?: string }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** The single ad of the game. TicketAnalytics records the click (ad_click) from rel="sponsored" and data-sub-id. */
+function AdCard({ dish }: { dish: Dish }) {
+  const ad = lunchAd(dish);
+  return (
+    <a
+      href={ad.href}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      data-sub-id={ad.subId}
+      className="flex items-center gap-3 p-3 rounded-2xl bg-white text-slate-900 active:scale-[0.99] transition"
+    >
+      <span aria-hidden="true" className="relative grid place-items-center size-16 shrink-0 rounded-xl text-3xl" style={{ background: STYLES[dish.style].bg }}>
+        {ad.icon ?? <Image src={`/images/lunch/s/${dish.id}.webp`} alt="" fill unoptimized className="object-contain p-1 mix-blend-multiply" />}
+      </span>
+      <span className="min-w-0 flex-1 break-keep">
+        <span className="flex items-start justify-between gap-2 text-xs font-bold text-slate-600">
+          {ad.hook}
+          <span className="shrink-0 px-1.5 py-0.5 rounded bg-slate-200 text-[10px] text-slate-700">광고</span>
+        </span>
+        <span className="block mt-0.5 text-base font-black leading-snug">{ad.title}</span>
+        <span className="block text-xs text-slate-600">{ad.sub}</span>
+      </span>
+      <span aria-hidden="true" className="text-slate-500">↗</span>
+    </a>
   );
 }
 
