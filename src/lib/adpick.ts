@@ -26,17 +26,16 @@ const TRIP_HOTEL_BASE: Record<KoreaCity, string> = {
   jeju: 'https://www.trip.com/hotels/list?provinceId=11176&districtId=297&countryId=42&destName=Jeju%20Island&searchWord=Jeju%20Island&searchType=S&optionId=297',
   busan: 'https://www.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan',
 };
-/** Trip.com site language per page language; zh-cn has none (Trip.com picks it), Korean has its own address (see tripLink). */
-const TRIP_LOCALE: Partial<Record<Lang, string>> = { en: 'en-US', ja: 'ja-JP', 'zh-tw': 'zh-TW' };
-
 /**
- * A www.trip.com page with our tracking and a trip_sub1 placement tag, in the page's language.
- * Korean goes to kr.trip.com: www with locale=ko-KR opened in English (checked 2026-12-24).
+ * Trip.com address per page language. www with locale=ko-KR, ja-JP or zh-TW opened in English, while these open in
+ * their own language and keep our tracking (checked 2026-12-24). zh-cn has no address of its own.
  */
+const TRIP_HOST: Record<Lang, string> = { ko: 'kr.trip.com', ja: 'jp.trip.com', 'zh-tw': 'tw.trip.com', en: 'www.trip.com', 'zh-cn': 'www.trip.com' };
+
+/** A www.trip.com page with our tracking and a trip_sub1 placement tag, in the page's language. */
 export function tripLink(url: string, lang: Lang, sub1: string) {
-  const page = lang === 'ko' ? url.replace('//www.trip.com/', '//kr.trip.com/') : url;
-  const locale = TRIP_LOCALE[lang];
-  return `${page}${page.includes('?') ? '&' : '?'}${locale ? `locale=${locale}&` : ''}${TRIP}&trip_sub1=${sub1}`;
+  const page = url.replace('//www.trip.com/', `//${TRIP_HOST[lang]}/`);
+  return `${page}${page.includes('?') ? '&' : '?'}${lang === 'en' ? 'locale=en-US&' : ''}${TRIP}&trip_sub1=${sub1}`;
 }
 
 /** A city's Trip.com hotel list in the page's language. */
