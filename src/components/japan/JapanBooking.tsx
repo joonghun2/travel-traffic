@@ -1,4 +1,4 @@
-import { TRIP } from '@/lib/adpick';
+import { tripLink } from '@/lib/adpick';
 import { klookActivityLink } from '@/lib/affiliate';
 import { MRT } from '@/lib/myrealtrip';
 
@@ -7,7 +7,7 @@ import { MRT } from '@/lib/myrealtrip';
 
 type Row = { icon: string; title: string; sub: string; href: string; subId: string };
 
-const trip = (url: string, sub1: string) => `${url}${url.includes('?') ? '&' : '?'}locale=ko-KR&${TRIP}&trip_sub1=${sub1}`;
+const trip = (url: string, sub1: string) => tripLink(url, 'ko', sub1);
 
 const KLOOK = {
   usjExpress: '3407-universal-studios-japan-express-pass-osaka',

@@ -1,9 +1,9 @@
-import { TRIP } from '@/lib/adpick';
+import { tripLink } from '@/lib/adpick';
 import { japanTicketAds } from '@/components/japan/JapanBooking';
 import { DISHES, type Dish } from '@/data/lunch';
 
 // The one ad on the lunch result (/play/lunch): a trip to where the dish comes from, otherwise a Japan ticket.
-// kr.trip.com on purpose: www.trip.com with locale=ko-KR opened in English (checked 2026-12-24). Every page below opened in Korean that day.
+// Every Trip.com page below opened in Korean on 2026-12-24.
 
 export interface LunchAd {
   hook: string;
@@ -15,7 +15,7 @@ export interface LunchAd {
   icon?: string;
 }
 
-const trip = (path: string, subId: string) => `https://kr.trip.com/${path}${path.includes('?') ? '&' : '?'}${TRIP}&trip_sub1=${subId}`;
+const trip = (path: string, subId: string) => tripLink(`https://www.trip.com/${path}`, 'ko', subId);
 
 const flight = (hook: string, city: string, path: string, code: string) => {
   const subId = `lunch-flight-${code}`;

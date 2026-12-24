@@ -1,6 +1,6 @@
 import { koreanTicket } from '@/lib/myrealtrip';
 import { KoreaCity } from '@/lib/affiliate';
-import { LOTTE_PRODUCTS, PRICES_CHECKED, TRIP_HOTELS, mrtLinkFor } from '@/lib/adpick';
+import { LOTTE_PRODUCTS, PRICES_CHECKED, mrtLinkFor, tripHotelLink } from '@/lib/adpick';
 
 const CITY: Record<KoreaCity, string> = { seoul: '서울', jeju: '제주', busan: '부산' };
 
@@ -74,7 +74,7 @@ export default function AdpickBox({ slug, city = 'seoul' }: { slug: string; city
           />
         )}
         <Row
-          href={TRIP_HOTELS[city]}
+          href={tripHotelLink(city, 'ko', `cephotel${city}`)}
           subId={`trip-hotel-${slug}`}
           icon="🏨"
           title={`${CITY[city]} 호텔 찾기`}

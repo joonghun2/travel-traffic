@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Lang } from '@/types';
-import { TRIP, TRIP_LOCALE } from '@/lib/adpick';
+import { tripHotelLink, tripLink } from '@/lib/adpick';
 
 type Geo = { country: string | null; region: string | null };
 type Names = Record<Lang, string>;
@@ -35,11 +35,6 @@ const NEAR_SEOUL = new Set(['11', '28', '41']);
 
 const rowCls =
   'flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors';
-
-const tripLink = (url: string, sub1: string, lang: Lang) => {
-  const locale = TRIP_LOCALE[lang];
-  return `${url}${url.includes('?') ? '&' : '?'}${locale ? `locale=${locale}&` : ''}${TRIP}&trip_sub1=${sub1}`;
-};
 
 /**
  * On Seoul spot pages: overseas visitors see flights to Seoul, plus Seoul hotels on Korean pages; Koreans outside
@@ -77,7 +72,6 @@ export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }
   const text = TEXT[lang];
   const from = overseas ? FROM[geo.country] : undefined;
   const flightUrl = `https://www.trip.com/flights/${from ? from.path : 'to-seoul/airfares-sel'}/`;
-  const hotelUrl = 'https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul';
   const where = overseas ? `abroad-${geo.country.toLowerCase()}` : `kr-${geo.region}`;
 
   return (
@@ -87,7 +81,7 @@ export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }
         <span className="font-normal">{text.ad}</span>
       </p>
       {overseas && (
-        <a href={tripLink(flightUrl, 'cepgeoflight', lang)} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-flight-${where}-${slug}`} className={rowCls}>
+        <a href={tripLink(flightUrl, lang, 'cepgeoflight')} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-flight-${where}-${slug}`} className={rowCls}>
           <span>
             <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">
               ✈️ {from ? text.flightFrom.replace('{city}', from.name[lang]) : text.flight}
@@ -98,7 +92,7 @@ export default function GeoTravelAd({ lang, slug }: { lang: Lang; slug: string }
         </a>
       )}
       {showHotel && (
-        <a href={tripLink(hotelUrl, 'cepgeohotel', lang)} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-hotel-${where}-${slug}`} className={rowCls}>
+        <a href={tripHotelLink('seoul', lang, 'cepgeohotel')} target="_blank" rel="sponsored noopener noreferrer" data-sub-id={`trip-geo-hotel-${where}-${slug}`} className={rowCls}>
           <span>
             <span className="block text-sm font-bold text-gray-800 dark:text-gray-100">🏨 {text.hotel}</span>
             <span className="block text-xs text-gray-500 dark:text-gray-400">{text.hotelSub}</span>
