@@ -49,9 +49,11 @@ interface SpotLivePanelProps {
   offer?: React.ReactNode;
   /** Measured average score [day of week][hour], where we have records. */
   usual?: (number | null)[][];
+  /** Measured quiet time in words. */
+  quiet?: string;
 }
 
-export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl, offer, usual }: SpotLivePanelProps) {
+export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl, offer, usual, quiet }: SpotLivePanelProps) {
   const { t, lang } = useTranslation();
   const [metric, setMetric] = useState(initial);
   const [spots, setSpots] = useState<LiveSpotMetric[]>([]);
@@ -101,7 +103,7 @@ export default function SpotLivePanel({ initial, name, sharePath, shareImageUrl,
 
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">
-      <GoVerdict metric={metric} spots={spots} lang={lang} />
+      <GoVerdict metric={metric} spots={spots} lang={lang} quiet={quiet} />
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-bold text-gray-700 dark:text-gray-200">{t('spot.liveNow')}</h2>
         <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold ${style.badge}`}>

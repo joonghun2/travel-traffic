@@ -1,3 +1,5 @@
+import type { Spot } from '@/types';
+
 /**
  * Maps spot IDs to Seoul real-time population data places (서울시 실시간 인구데이터, OA-21778),
  * by official area code (AREA_CD) from "서울시 주요 121장소 목록.xlsx" (2026-04 revision).
@@ -54,3 +56,8 @@ export const SEOUL_AREA_MAPPING: Record<number, string> = {
   // No official place: 23 청와대, 27 망원시장, 34 남산골한옥마을, 40 북한산,
   // 41 인왕산, 47 문래창작촌, 48 창경궁, 50 경희궁 -> estimates.
 };
+
+/** Official place code for a spot: its own areaCode, else the legacy ID mapping. */
+export function areaCodeFor(spot: Spot): string | undefined {
+  return spot.areaCode ?? SEOUL_AREA_MAPPING[spot.id];
+}

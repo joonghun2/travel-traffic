@@ -1,7 +1,12 @@
-import { Lang } from '@/types';
+import { Lang, Spot } from '@/types';
+import { areaCodeFor } from '@/data/seoulAreaMapping';
+import { SPOTS_DATA } from '@/data/spotsData';
+import { LANGS, pick } from '@/lib/i18n/routing';
+import { getSpotSlug } from '@/lib/slug';
 
-// Seoul pages that show our own measured crowd table and the area's hourly weather
-// (src/lib/measuredCrowd.ts, src/lib/seoulWeather.ts). Other pages keep the estimated chart.
+// Which records each Seoul page shows (src/lib/measuredCrowd.ts). Three places are described by hand and also
+// get hourly weather (src/lib/seoulWeather.ts); every other place inside an official Seoul area gets the general
+// form from measuredSpotFor(). Places outside all areas keep the estimated chart.
 
 export interface MeasuredSpot {
   /** Official Seoul area code the records are kept under. */
@@ -10,8 +15,10 @@ export interface MeasuredSpot {
   hours: number[];
   /** Hours considered for "least crowded" and "busiest" advice. */
   advice: number[];
-  /** Picks the weather advice. */
-  kind: 'park' | 'museum' | 'airport';
+  /** Picks the weather advice and the partner link; 'area' has neither. */
+  kind: 'park' | 'museum' | 'airport' | 'area';
+  /** Set where the place closes on some weekday: its quietest day may simply be the day it is shut, so name none. */
+  closes?: boolean;
   place: Record<Lang, string>;
   /** What the score covers, since it is an area and not a head count. */
   scope: Record<Lang, string>;
@@ -19,7 +26,7 @@ export interface MeasuredSpot {
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-export const MEASURED_SPOTS: Record<string, MeasuredSpot> = {
+const MEASURED_SPOTS: Record<string, MeasuredSpot> = {
   'lotte-world-theme-park-magic-island': {
     area: 'POI005',
     hours: range(10, 21),
@@ -63,3 +70,50 @@ export const MEASURED_SPOTS: Record<string, MeasuredSpot> = {
     },
   },
 };
+
+/** Hours to compare by kind of place: roughly when people can visit it. */
+const HOURS: Record<Spot['category'], Pick<MeasuredSpot, 'hours' | 'advice'>> = {
+  palace: { hours: range(9, 20), advice: range(9, 17) },
+  attraction: { hours: range(9, 20), advice: range(9, 20) },
+  shopping: { hours: range(10, 21), advice: range(10, 20) },
+  food: { hours: range(10, 21), advice: range(10, 20) },
+  view: { hours: range(10, 21), advice: range(10, 21) },
+  nature: { hours: range(8, 21), advice: range(8, 20) },
+  neighborhood: { hours: range(7, 22), advice: range(7, 21) },
+};
+
+const SCOPE: Record<Lang, { area: string; shared: string }> = {
+  ko: { area: '이곳만 센 인원이 아니라 {name} 일대(서울시 공식 집계 구역)의 혼잡도예요.', shared: '{others}도 같은 구역이라 숫자가 같아요.' },
+  en: { area: 'This is the crowd level of the official Seoul data area around {name}, not a head count of the place itself.', shared: '{others} lies in the same area, so the figures are the same.' },
+  ja: { area: 'この場所だけの人数ではなく、{name}一帯（ソウル市の公式集計エリア）の混雑度です。', shared: '{others}も同じエリアのため、数値は同じです。' },
+  'zh-cn': { area: '这是{name}一带（首尔市官方统计区域）的拥挤度，不是该地点本身的人数。', shared: '{others}属于同一区域，因此数值相同。' },
+  'zh-tw': { area: '這是{name}一帶（首爾市官方統計區域）的擁擠度，不是該地點本身的人數。', shared: '{others}屬於同一區域，因此數值相同。' },
+};
+
+// Palaces, sights and markets often close one day a week; so do Seoul Botanic Park's greenhouse (37) and Seolleung (52).
+const mayClose = (spot: Spot) => ['palace', 'attraction', 'food'].includes(spot.category) || spot.id === 37 || spot.id === 52;
+
+const perLang = (fn: (lang: Lang) => string) => Object.fromEntries(LANGS.map((l) => [l, fn(l)])) as Record<Lang, string>;
+
+/** The records to show for a Seoul place, or undefined when it lies outside every official area. */
+export function measuredSpotFor(spot: Spot): MeasuredSpot | undefined {
+  const byHand = MEASURED_SPOTS[getSpotSlug(spot)];
+  if (byHand) return byHand;
+  const area = areaCodeFor(spot);
+  if (!area) return undefined;
+  const others = SPOTS_DATA.filter((s) => s.id !== spot.id && areaCodeFor(s) === area);
+  return {
+    area,
+    ...HOURS[spot.category],
+    // Tourists may only walk Bukchon's residential lanes from 10:00 to 17:00.
+    ...(spot.id === 5 ? { advice: range(10, 16) } : {}),
+    kind: 'area',
+    closes: mayClose(spot),
+    place: perLang((l) => pick(spot.name, l)),
+    scope: perLang((l) => {
+      const c = SCOPE[l];
+      const shared = others.length ? ` ${c.shared.replace('{others}', others.map((s) => pick(s.name, l)).join(l === 'ko' || l === 'en' ? ', ' : '、'))}` : '';
+      return c.area.replace('{name}', pick(spot.name, l)) + shared;
+    }),
+  };
+}

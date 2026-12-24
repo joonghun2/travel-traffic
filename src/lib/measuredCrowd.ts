@@ -8,6 +8,9 @@ import type { MeasuredSpot } from '@/data/measuredSpots';
 /** Every weekday needs at least this many recorded days before we publish averages. */
 const MIN_DAYS_PER_DOW = 3;
 
+/** Averages cover the latest half year, so they follow the season and the query stays small. */
+const MAX_DAYS = 182;
+
 export interface HourlyRow {
   day: string;
   hour: number;
@@ -21,7 +24,7 @@ export interface HourPick {
   score: number;
 }
 
-interface Pattern {
+export interface Pattern {
   quiet: HourPick;
   /** Busiest three hours in a row, starting at `hour`. */
   busy: HourPick;
@@ -95,7 +98,7 @@ const load = unstable_cache(
   async (areaCode: string, hours: number[], advice: number[]): Promise<MeasuredCrowd | null> => {
     const db = getSupabaseAdmin();
     if (!db) throw new Error('supabase_not_configured');
-    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const kstDate = (daysAgo: number) => new Date(Date.now() + 9 * 3600 * 1000 - daysAgo * 86400000).toISOString().slice(0, 10);
     const rows: HourlyRow[] = [];
     // PostgREST returns at most 1000 rows per request.
     for (let from = 0; ; from += 1000) {
@@ -103,7 +106,8 @@ const load = unstable_cache(
         .from('seoul_area_hourly')
         .select('day, hour, dow, samples, avg_score')
         .eq('area_code', areaCode)
-        .lt('day', today)
+        .gte('day', kstDate(MAX_DAYS))
+        .lt('day', kstDate(0))
         .order('day')
         .order('hour')
         .range(from, from + 999);
@@ -113,8 +117,9 @@ const load = unstable_cache(
     }
     return summarize(rows, hours, advice);
   },
-  ['measured-crowd-v3'],
-  { revalidate: 6 * 3600 }
+  ['measured-crowd-v4'],
+  // The records grow once a night; about 120 areas share the database's monthly traffic allowance.
+  { revalidate: 24 * 3600 }
 );
 
 /** Measured pattern of an area, or null (page falls back to the estimate) when it cannot be read. */

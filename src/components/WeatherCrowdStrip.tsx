@@ -51,7 +51,7 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
-const ADVICE: Record<MeasuredSpot['kind'], Record<Lang, Record<AdviceKey, string>>> = {
+const ADVICE: Record<Exclude<MeasuredSpot['kind'], 'area'>, Record<Lang, Record<AdviceKey, string>>> = {
   park: {
     ko: {
       rain: '비 예보가 있어요. 야외인 매직아일랜드는 일부가 멈출 수 있으니 실내부터 계획하세요.',
@@ -178,7 +178,7 @@ export default function WeatherCrowdStrip({ lang, spot, weather, usual, formatHo
   const dayHours = nextVisitHours(weather, spot);
   // A phone fits about 12 columns: show every other hour of a long day.
   const hours = dayHours.length > 12 ? dayHours.filter((_, i) => i % 2 === 0) : dayHours;
-  if (!hours.length) return null;
+  if (!hours.length || spot.kind === 'area') return null;
 
   const c = COPY[lang];
   const dow = new Date(`${hours[0].date}T00:00:00Z`).getUTCDay();

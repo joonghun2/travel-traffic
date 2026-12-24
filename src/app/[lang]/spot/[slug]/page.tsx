@@ -37,7 +37,8 @@ import VisitSummary from '@/components/VisitSummary';
 import WeatherCrowdStrip from '@/components/WeatherCrowdStrip';
 import { getMeasuredCrowd } from '@/lib/measuredCrowd';
 import { getSeoulWeather } from '@/lib/seoulWeather';
-import { MEASURED_SPOTS } from '@/data/measuredSpots';
+import { measuredSpotFor } from '@/data/measuredSpots';
+import { crowdAnswer, isFlat, measuredAbout, measuredMetaDesc, measuredWait, quietText } from '@/lib/measuredText';
 import JapanParksPromo, { JAPAN_PROMO_SLUGS, JapanTicketAds } from '@/components/japan/JapanParksPromo';
 import TripPlanPromo from '@/components/trip-plan/TripPlanPromo';
 import GeoTravelAd from '@/components/GeoTravelAd';
@@ -120,10 +121,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const name = pick(spot.name, lang);
   const metric = (await getCrowdSnapshot()).spots.find((s) => s.id === spot.id) ?? computeLiveSpotMetric(spot);
   const seo = SPOT_SEO[slug];
+  const mSpot = measuredSpotFor(spot);
+  const measured = mSpot ? await getMeasuredCrowd(mSpot) : null;
   const status = t(`card.status.${metric.status}`);
   const title = seo?.title[lang] ?? t('spot.metaTitle', { name });
   const description =
     seo?.description[lang].replace('{status}', status).replace('{score}', String(metric.currentScore)) ??
+    (measured
+      ? measuredMetaDesc(lang, { name, days: measured.days, quiet: quietText(lang, measured, (h) => formatHour(lang, h)) })
+      : null) ??
     t('spot.metaDesc', { name, best: pick(spot.bestTime, lang), status, score: metric.currentScore });
   const url = `${SITE_URL}${localizePath(path, lang)}`;
 
@@ -191,9 +197,11 @@ export default async function SpotPage({ params }: { params: Params }) {
   const initial = snapshot.spots.find((s) => s.id === spot.id) ?? computeLiveSpotMetric(spot);
   const weekday = getHourlyForecast(spot, false);
   const weekend = getHourlyForecast(spot, true);
-  // Selected places: our own measured records and the area's weather; other pages keep the estimate.
-  const mSpot = MEASURED_SPOTS[getSpotSlug(spot)];
-  const [measured, weather] = mSpot ? await Promise.all([getMeasuredCrowd(mSpot), getSeoulWeather(mSpot.area)]) : [null, null];
+  // Our own measured records, plus weather where we have advice for it. Places outside Seoul's areas keep the estimate.
+  const mSpot = measuredSpotFor(spot);
+  const [measured, weather] = mSpot
+    ? await Promise.all([getMeasuredCrowd(mSpot), mSpot.kind === 'area' ? null : getSeoulWeather(mSpot.area)])
+    : [null, null];
   const hourLabel = (hour: number) => formatHour(lang, hour);
   const weatherStrip = mSpot && weather && measured && (
     <WeatherCrowdStrip lang={lang} spot={mSpot} weather={weather} usual={measured.usual} formatHour={hourLabel} />
@@ -212,7 +220,8 @@ export default async function SpotPage({ params }: { params: Params }) {
   // Spots people search right before a visit get the "going today" card with the KTO day outlook.
   const goingToday = hasSeoulKtoForecast(getSpotSlug(spot));
   const ktoDays = goingToday ? await getSeoulKtoForecast(getSpotSlug(spot)) : null;
-  const about = t('spot.about', {
+  const answer = mSpot && measured && crowdAnswer(lang, measured, mSpot.advice, hourLabel);
+  const about = answer ? measuredAbout(lang, { name, area: area || 'Seoul', answer, tip: tip ? `${tip} ` : '', nearby: nearbyNames }) : t('spot.about', {
     name,
     area: area || 'Seoul',
     theme: t(`category.${spot.category}`),
@@ -229,7 +238,7 @@ export default async function SpotPage({ params }: { params: Params }) {
   const url = `${SITE_URL}${localizePath(path, lang)}`;
 
   const faqs = [
-    { q: t('spot.faq.q1', { name }), a: t('spot.faq.a1', { quiet: quietHour, busy, best: bestTime }) },
+    { q: t('spot.faq.q1', { name }), a: answer || t('spot.faq.a1', { quiet: quietHour, busy, best: bestTime }) },
     ...(spot.escapeRoute
       ? [
           {
@@ -241,7 +250,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           },
         ]
       : []),
-    { q: t('spot.faq.qWait', { name }), a: t('spot.faq.aWait', { wait: initial.waitTimeMinutes, busy, quiet: quietHour }) },
+    { q: t('spot.faq.qWait', { name }), a: measured && isFlat(measured.weekday) ? measuredWait(lang) : t('spot.faq.aWait', { wait: initial.waitTimeMinutes, busy, quiet: quietHour }) },
     { q: t('spot.faq.qNearby', { name }), a: t('spot.faq.aNearby', { list: nearbyNames }) },
     // Verified facts only (src/data/spotFacts.ts).
     ...(facts?.parking ? [{ q: t('spot.faq.qParking', { name }), a: pick(facts.parking, lang) }] : []),
@@ -336,8 +345,9 @@ export default async function SpotPage({ params }: { params: Params }) {
           shareImageUrl={`${url}/og`}
           offer={getSpotSlug(spot) === TOP_TICKET_SLUG ? <TicketButton lang={lang} /> : undefined}
           usual={measured?.usual}
+          quiet={measured ? quietText(lang, measured, hourLabel) : undefined}
         />
-        {measured && (
+        {mSpot && measured && (
           <VisitSummary lang={lang} slug={getSpotSlug(spot)} spot={mSpot} measured={measured} weather={weather} days={ktoDays} formatHour={hourLabel} />
         )}
 
@@ -378,9 +388,11 @@ export default async function SpotPage({ params }: { params: Params }) {
         )}
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-3 text-sm">
-          <p className="text-gray-700 dark:text-gray-200">
-            <strong className="font-semibold">⏰ {t('card.bestTime')}:</strong> {bestTime}
-          </p>
+          {!measured && (
+            <p className="text-gray-700 dark:text-gray-200">
+              <strong className="font-semibold">⏰ {t('card.bestTime')}:</strong> {bestTime}
+            </p>
+          )}
           {tip && (
             <p className="text-gray-600 dark:text-gray-300">
               <strong className="font-semibold">💡 {t('card.secretTip')}:</strong> {tip}
@@ -401,7 +413,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        {measured ? <MeasuredCrowdCard lang={lang} data={measured} spot={mSpot} formatHour={hourLabel} /> : (
+        {mSpot && measured ? <MeasuredCrowdCard lang={lang} data={measured} spot={mSpot} formatHour={hourLabel} /> : (
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-4">
           <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('spot.hourlyTitle')}</h2>
           <dl className="grid grid-cols-2 gap-3 text-xs">

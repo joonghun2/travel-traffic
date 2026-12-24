@@ -88,7 +88,7 @@ const COPY: Partial<Record<Lang, Copy>> & { en: Copy } = {
 
 const BUSY = new Set(['crowded', 'very_crowded', 'packed']);
 
-export default function GoVerdict({ metric, spots, lang }: { metric: LiveSpotMetric; spots: LiveSpotMetric[]; lang: Lang }) {
+export default function GoVerdict({ metric, spots, lang, quiet }: { metric: LiveSpotMetric; spots: LiveSpotMetric[]; lang: Lang; quiet?: string }) {
   const c = COPY[lang] ?? COPY.en;
   const busy = BUSY.has(metric.status);
   const rising = metric.trend === 'rising';
@@ -109,7 +109,8 @@ export default function GoVerdict({ metric, spots, lang }: { metric: LiveSpotMet
         3,
       ).filter((s) => !BUSY.has(s.status))
     : [];
-  const bestTime = pick(metric.bestTime, lang);
+  // Measured quiet time where we have records, else the hand-written suggestion.
+  const bestTime = quiet ?? pick(metric.bestTime, lang);
 
   return (
     <div className={`mb-4 p-4 rounded-2xl border ${tone}`}>

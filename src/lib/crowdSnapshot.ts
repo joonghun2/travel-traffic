@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { SPOTS_DATA } from '@/data/spotsData';
-import { SEOUL_AREA_MAPPING } from '@/data/seoulAreaMapping';
+import { areaCodeFor } from '@/data/seoulAreaMapping';
 import { computeLiveSpotMetric } from '@/lib/crowdEngine';
 import { fetchSeoulBatchData, getSeoulApiKey, seoulKeyCandidates, SeoulCityDataResult } from '@/lib/seoulCityDataApi';
 import { CrowdStatus, LiveSpotMetric, Spot } from '@/types';
@@ -42,11 +42,6 @@ const getSeoulDuringBuild = unstable_cache(async (): Promise<SeoulLiveCache> => 
 /** Cached Seoul readings keyed by area code (same 5-minute cache the site uses). */
 export async function getSeoulLiveAreas() {
   return getSeoulLive();
-}
-
-/** Official place code for a spot: its own areaCode, else the legacy ID mapping. */
-function areaCodeFor(spot: Spot): string | undefined {
-  return spot.areaCode ?? SEOUL_AREA_MAPPING[spot.id];
 }
 
 function waitMinutesFor(category: Spot['category'], status: CrowdStatus, score: number): number {

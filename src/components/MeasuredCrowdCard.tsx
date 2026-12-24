@@ -1,5 +1,6 @@
 import { Lang } from '@/types';
 import type { MeasuredCrowd } from '@/lib/measuredCrowd';
+import { patternLine } from '@/lib/measuredText';
 import type { MeasuredSpot } from '@/data/measuredSpots';
 
 // Measured weekday x hour table of a place (src/data/measuredSpots.ts), in plain text cells so search engines and AI assistants
@@ -9,7 +10,6 @@ interface Copy {
   title: string;
   weekday: string;
   weekend: string;
-  line: string;
   caption: string;
   hour: string;
   shade: string;
@@ -23,7 +23,6 @@ const COPY: Record<Lang, Copy> = {
     title: '{place} 요일·시간별 실제 혼잡도',
     weekday: '평일',
     weekend: '주말',
-    line: '{quiet}대가 가장 덜 붐비고(평균 {q}), {busy}에 가장 붐벼요(평균 {b}).',
     caption: '요일과 시간별 평균 혼잡도 점수 (0~100)',
     hour: '시',
     shade: '색이 진할수록 붐벼요. 점수는 0~100이에요.',
@@ -35,7 +34,6 @@ const COPY: Record<Lang, Copy> = {
     title: '{place} crowds by day and hour (measured)',
     weekday: 'Weekdays',
     weekend: 'Weekends',
-    line: 'least crowded in the {quiet} hour (average {q}), busiest {busy} (average {b}).',
     caption: 'Average crowd score (0-100) by day of the week and hour',
     hour: '',
     shade: 'Darker means busier. Scores run from 0 to 100.',
@@ -47,7 +45,6 @@ const COPY: Record<Lang, Copy> = {
     title: '{place}の曜日・時間別の混雑度（実測）',
     weekday: '平日',
     weekend: '週末',
-    line: '{quiet}台が最も空いていて（平均{q}）、{busy}が最も混みます（平均{b}）。',
     caption: '曜日・時間別の平均混雑スコア（0〜100）',
     hour: '時',
     shade: '色が濃いほど混雑。スコアは0〜100です。',
@@ -59,7 +56,6 @@ const COPY: Record<Lang, Copy> = {
     title: '{place}各星期·时段实测拥挤度',
     weekday: '工作日',
     weekend: '周末',
-    line: '{quiet}时段人最少（平均{q}），{busy}最拥挤（平均{b}）。',
     caption: '按星期和时段的平均拥挤度（0~100）',
     hour: '点',
     shade: '颜色越深越拥挤，分数为0~100。',
@@ -71,7 +67,6 @@ const COPY: Record<Lang, Copy> = {
     title: '{place}各星期·時段實測擁擠度',
     weekday: '平日',
     weekend: '週末',
-    line: '{quiet}時段人最少（平均{q}），{busy}最擁擠（平均{b}）。',
     caption: '依星期和時段的平均擁擠度（0~100）',
     hour: '點',
     shade: '顏色越深越擁擠，分數為0~100。',
@@ -95,8 +90,7 @@ export default function MeasuredCrowdCard({ lang, data, spot, formatHour }: { la
     if (lang === 'en') return `${dow} ${ymd}`;
     return lang === 'ko' ? `${m}월 ${d}일(${dow})` : `${m}月${d}日（${dow}）`;
   };
-  const line = (p: MeasuredCrowd['weekday']) =>
-    fill(c.line, { quiet: formatHour(p.quiet.hour), q: p.quiet.score, busy: `${formatHour(p.busy.hour)}–${formatHour(p.busy.hour + 3)}`, b: p.busy.score });
+  const line = (p: MeasuredCrowd['weekday']) => patternLine(lang, p, formatHour);
 
   return (
     <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs space-y-3">
