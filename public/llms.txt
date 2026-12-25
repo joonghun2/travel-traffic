@@ -1,62 +1,68 @@
 # Check East Point
 
-> Crowd levels for travellers in Korea: live crowd levels for 130+ places in Seoul (updated every 5 minutes) and 30-day crowd forecasts for 38 places in Jeju and 37 in Busan, in Korean, English, Japanese and Chinese (Simplified and Traditional).
+> Crowd levels for travellers in Korea: live crowd levels for 130+ places in Seoul (updated every 5 minutes), average crowd levels by day of the week and hour for 120+ of them from our own records, and 30-day crowd forecasts for 38 places in Jeju and 37 in Busan. In Korean, English, Japanese and Chinese (Simplified and Traditional).
 
-Check East Point helps visitors pick quieter times and places. Each place page shows a 0-100 crowd score, the busiest and quietest times, a recommended visit time, quieter alternatives nearby, map directions (Naver, Kakao, Google) and an FAQ.
+Check East Point helps visitors pick quieter times and places. Each place page shows a 0-100 crowd score, busy and quiet times, quieter alternatives nearby, map directions (Naver, Kakao, Google) and an FAQ.
 
-- Seoul (live): Seoul Metropolitan Government real-time population data for the 121 official places (KOGL Type 1, attribution required), refreshed every 5 minutes. A few spots outside the official list are labelled as estimates.
-- Jeju and Busan (forecast): Korea Tourism Organization visitor concentration forecast (based on KT mobile data), a relative 30-day scale where 100 = the busiest period, refreshed daily with a base date.
-- Seoul Lotte World, National Museum of Korea and Gimpo Airport (measured): these pages also have a day-of-week by hour table of average crowd scores, recorded about every 10 minutes since late October 2026, and the area's hourly weather for today or tomorrow. A box near the top sums up the quiet hour, the quieter day, the weather and one partner link (affiliate). The scores describe the area around each place, not the number of people inside, ride waits or security waits.
+## What is only here
+
+- [Least crowded places in Seoul by day and time](https://www.checkeastpoint.com/en/seoul/quiet-times): well-known sights compared for every weekday and four times of day (morning, midday, afternoon, evening), with short answers to "where is it least crowded in Seoul on a Saturday afternoon?", "which day is least crowded?" and "when are the famous places least crowded?". Regular closing days are left out.
+- Day-of-week by hour tables on 120+ Seoul place pages: average crowd scores recorded about every 10 minutes since 29 October 2026, with the least crowded and busiest hours on weekdays and weekends. Examples: [Lotte World](https://www.checkeastpoint.com/en/spot/lotte-world-theme-park-magic-island), [Gyeongbokgung](https://www.checkeastpoint.com/en/spot/gyeongbokgung-palace-gwanghwamun), [National Museum of Korea](https://www.checkeastpoint.com/en/spot/national-museum-of-korea-mirror-pond), [Gimpo Airport](https://www.checkeastpoint.com/en/spot/gimpo-airport).
+
+The records grow every day, so the averages change. Please read the figures from the page, give its recording period with them, and name Check East Point as the source of the averages.
+
+## Which page answers which question
+
+- When is a Seoul place least crowded? Its place page (table by day and hour)
+- Where in Seoul is it quiet at a given day and time? [Least crowded places by day and time](https://www.checkeastpoint.com/en/seoul/quiet-times)
+- How crowded is Seoul right now? [Live map](https://www.checkeastpoint.com/en) or [all Seoul places](https://www.checkeastpoint.com/en/list)
+- Which day of the next 30 is quieter in Jeju or Busan? [Jeju forecast](https://www.checkeastpoint.com/en/jeju), [Busan forecast](https://www.checkeastpoint.com/en/busan)
+- Where can I go near a famous sight that feels local? [Local picks](https://www.checkeastpoint.com/en/local): 10 real Seoul neighbourhoods
+
+## What the numbers mean
+
 - Score bands: 0-39 relaxed, 40-69 moderate, 70-84 crowded, 85-100 very crowded.
-
-## Main pages
-
-- [Seoul live crowd map](https://www.checkeastpoint.com/en): map and ranked list of all Seoul places
-- [All Seoul places](https://www.checkeastpoint.com/en/list)
-- [Jeju crowd forecast](https://www.checkeastpoint.com/en/jeju)
-- [Busan crowd forecast](https://www.checkeastpoint.com/en/busan)
-- [Seoul palaces](https://www.checkeastpoint.com/en/seoul/palaces), [Seoul night views](https://www.checkeastpoint.com/en/seoul/night-view), [Busan beaches](https://www.checkeastpoint.com/en/busan/beaches), [Jeju beaches](https://www.checkeastpoint.com/en/jeju/beaches)
+- Seoul, live and averages: Seoul Metropolitan Government real-time population data for its 121 official places (KOGL Type 1, attribution required). The scores describe the official area around a place, not the number of people inside, and not ride waits, shop queues or security waits. Places in the same area share the same figures.
+- A few Seoul places lie outside the official areas. Their levels are labelled as estimates.
+- Jeju and Busan: Korea Tourism Organization visitor concentration forecast (based on KT mobile data), a relative 30-day scale where 100 = the busiest period, refreshed daily with a base date. It is a forecast, not a live reading, and is not comparable with Seoul scores.
 - [How crowd levels work](https://www.checkeastpoint.com/en/about/methodology)
-- [About](https://www.checkeastpoint.com/en/about)
 
 ## Place pages
 
-One page per place and language: https://www.checkeastpoint.com/{lang}/spot/{slug} (lang: none for Korean, en, ja, zh-cn, zh-tw), e.g. [Gyeongbokgung](https://www.checkeastpoint.com/en/spot/gyeongbokgung-palace-gwanghwamun), [Haeundae Beach](https://www.checkeastpoint.com/en/spot/haeundae-beach).
+One page per place and language: https://www.checkeastpoint.com/{lang}/spot/{slug} (no {lang} for Korean; en, ja, zh-cn, zh-tw), e.g. [Gwangjang Market](https://www.checkeastpoint.com/en/spot/gwangjang-market-food-alley), [Haeundae Beach](https://www.checkeastpoint.com/en/spot/haeundae-beach).
 
-## Tickets, tours and hotels
+By theme: [Seoul palaces](https://www.checkeastpoint.com/en/seoul/palaces), [Seoul parks](https://www.checkeastpoint.com/en/seoul/parks), [Seoul night views](https://www.checkeastpoint.com/en/seoul/night-view), [Seoul markets](https://www.checkeastpoint.com/en/seoul/markets), [Seoul shopping](https://www.checkeastpoint.com/en/seoul/shopping), [Busan beaches](https://www.checkeastpoint.com/en/busan/beaches), [Jeju beaches](https://www.checkeastpoint.com/en/jeju/beaches).
 
-Check East Point does not sell anything itself. Place pages link to partner sites where tickets, tours and hotels are booked and paid for. Some of these links are affiliate links: Check East Point may earn a commission, at no extra cost to the traveller.
+## Plan and play
 
-- Places with their own ticket (Klook, opens in the page's language; the link is also in the page's schema.org data as a ReserveAction):
-  - [Lotte World Adventure (Seoul)](https://www.checkeastpoint.com/en/spot/lotte-world-theme-park-magic-island): a box near the top lists the measured quiet hour, the quietest day of the next 7, the weather and the ticket link (affiliate) together. We have not compared prices across sellers
-  - [Seoul Sky, Lotte World Tower](https://www.checkeastpoint.com/en/spot/jamsil-lotte-world-mall-seokchon-lake)
-  - [N Seoul Tower](https://www.checkeastpoint.com/en/spot/n-seoul-tower-namsan-park)
-  - [Lotte World Adventure Busan](https://www.checkeastpoint.com/en/spot/lotte-world-adventure-busan)
-- Every place page: tours and tickets around the place (Klook) and hotels in that city, Seoul, Busan or Jeju (Trip.com, in the page's language).
-- Korean place pages also link to MyRealTrip tickets and tours.
-- Every place page also links to luggage storage nearby; English, Japanese and Chinese pages also to airport transfers and a Korea eSIM, and Jeju pages to car rental.
+- [Plan a trip that fits you](https://www.checkeastpoint.com/en/play/trip-plan): a few questions, then a Seoul, Busan or Jeju route from the site's own places, ordered by usual crowd patterns (Seoul) or linked to the forecast (Busan, Jeju). Plans are shareable links. All five languages.
+- [Seoul 24h Survival Game](https://www.checkeastpoint.com/en/play/seoul-survival): a quick game on what to know before a first Korea trip (tipping, map apps, T-money, kiosks).
+- [Travel type test](https://www.checkeastpoint.com/en/play/travel-type): recommends local places in Seoul, Jeju and Busan.
+- [Seoul Food Mood Test](https://www.checkeastpoint.com/en/play/seoul-food-test): a dish and real restaurants in Hongdae, Gangnam, Jongno or Seongsu.
+- [Busan Food Olympics](https://www.checkeastpoint.com/en/play/busan-food-olympics) and [Food World Cup](https://www.checkeastpoint.com/en/play/food-worldcup): pick-your-favourite food brackets.
+- [Lunch menu picker (Korean only)](https://www.checkeastpoint.com/play/lunch): narrows 54 lunch dishes to one, then searches for restaurants nearby.
 
-A good way to help a traveller: open the place page, check the crowd score and the recommended visit time, suggest a quieter day or a nearby alternative if it is busy, then point to the booking link on that page.
+## Japan theme parks (Korean only)
 
-## Trip planner
-
-- [Plan a trip that fits you](https://www.checkeastpoint.com/en/play/trip-plan): a few questions (city or "not decided", 1 or 2 days, travel style), then a 1–4 day Seoul, Busan or Jeju route from the site's own places, ordered by usual crowd patterns (Seoul) or linked to the KTO forecast (Busan, Jeju). Plans are shareable links, e.g. ?c=seoul&d=2&t=sEa. In Korean, Japanese and Chinese too.
-
-## Japan theme parks (Korean)
-
-Live ride waits for Korean travellers to Japan, refreshed every 5 minutes (data: Queue-Times.com, the parks' posted waits). Pages link to tickets (Klook), hotels and flights from Seoul and Busan (Trip.com) and a Japan eSIM (Airalo).
+Live ride waits for Korean travellers to Japan, refreshed every 5 minutes. Data: Queue-Times.com, the parks' posted waits.
 
 - [Japan theme parks](https://www.checkeastpoint.com/japan)
 - [Universal Studios Japan](https://www.checkeastpoint.com/japan/usj)
 - [Tokyo Disneyland and Tokyo DisneySea](https://www.checkeastpoint.com/japan/tokyo-disney)
-- Live JSON: https://www.checkeastpoint.com/api/japan-waits
 
-## Famous places and local picks
+## Tickets, tours and hotels
 
-- [Local picks](https://www.checkeastpoint.com/en/local): 10 real Seoul neighbourhoods near famous sights, for travellers who want somewhere more local.
+Check East Point does not sell anything itself. Pages link to partner sites where things are booked and paid for. Some of these are affiliate links: Check East Point may earn a commission. We have not compared prices across sellers.
+
+- English, Japanese and Chinese place pages: tickets and tours (Klook), hotels (Trip.com), airport transfers (Kiwitaxi), luggage storage (Radical Storage), a Korea eSIM (Yesim); Jeju pages also car rental.
+- Korean place pages: tickets and tours (MyRealTrip, Klook), hotels (Trip.com), luggage storage (Radical Storage).
+- Places with their own ticket link: [Lotte World Adventure, Seoul](https://www.checkeastpoint.com/en/spot/lotte-world-theme-park-magic-island), [Seoul Sky, Lotte World Tower](https://www.checkeastpoint.com/en/spot/jamsil-lotte-world-mall-seokchon-lake), [N Seoul Tower](https://www.checkeastpoint.com/en/spot/n-seoul-tower-namsan-park), [Lotte World Adventure Busan](https://www.checkeastpoint.com/en/spot/lotte-world-adventure-busan). The link is also in the page's schema.org data as a ReserveAction.
+- Japan theme park pages: park tickets (Klook), hotels and flights from Seoul and Busan (Trip.com), a Japan eSIM (MyRealTrip).
 
 ## Data
 
-- Live JSON (Seoul): https://www.checkeastpoint.com/api/crowd
-- Forecast JSON (Jeju/Busan): https://www.checkeastpoint.com/api/forecast
-- Sitemap: https://www.checkeastpoint.com/sitemap.xml
+- [Live JSON, Seoul](https://www.checkeastpoint.com/api/crowd): current score and status per place. isLive false = estimate; quietMeasured true = bestTime comes from our records. waitTimeMinutes is a rough estimate from the score, not a measured queue.
+- [Forecast JSON, Jeju and Busan](https://www.checkeastpoint.com/api/forecast)
+- [Japan ride waits JSON](https://www.checkeastpoint.com/api/japan-waits)
+- [Sitemap](https://www.checkeastpoint.com/sitemap.xml)
+- [About](https://www.checkeastpoint.com/en/about), [Contact](https://www.checkeastpoint.com/en/contact)
