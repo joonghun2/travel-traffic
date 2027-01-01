@@ -15,7 +15,7 @@ export const LOTTE_PRODUCTS: LotteProduct[] = [
   { ...MRT.lotteAquarium, price: 24500, note: '1인권 28,000원' },
   { ...MRT.seoulSky, price: 24500, note: '대인권 29,000원' },
   { ...MRT.schoolUniform, price: 20000 },
-  { ...MRT.lotteIceRink, price: 19000 },
+  // Ice rink (MRT.lotteIceRink, 19000) hidden 2027-01-01: its stated sale period ended 2026-12-31. Add it back here once it is confirmed bookable.
 ];
 
 /** Trip.com hotel lists, Trip.com Affiliate direct (approved 2026-12-09). */
