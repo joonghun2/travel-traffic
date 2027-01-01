@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/i18n/routing';
 import { ParkId } from '@/lib/japanParks';
+import { getParkHistory } from '@/lib/parkHistory';
 import DashboardHeader from '@/components/DashboardHeader';
 import BottomNav from '@/components/BottomNav';
 import ParkLive from '@/components/japan/ParkLive';
+import ParkHistoryCard from '@/components/japan/ParkHistoryCard';
 import JapanBooking, { JapanTrip, japanTicketAction } from '@/components/japan/JapanBooking';
 
-// Korean only; static text, waits fetched in the browser.
-export const revalidate = false;
+// Korean only; live waits are fetched in the browser. Rebuilt once a day for the weekday and hour averages (USJ).
+export const revalidate = 86400;
 export const dynamicParams = false;
 
 type Params = Promise<{ lang: string; park: string }>;
@@ -27,8 +29,8 @@ interface PageCopy {
 const PAGES: Record<JapanTrip, PageCopy> = {
   usj: {
     ids: ['usj'],
-    title: 'USJ 실시간 대기시간 (유니버설 스튜디오 재팬)',
-    desc: '오사카 유니버설 스튜디오 재팬의 놀이기구별 지금 대기시간을 5분마다 한국어로 보여 드려요. 대기가 짧은 놀이기구부터 확인하세요.',
+    title: 'USJ 혼잡도·실시간 대기시간 (유니버설 스튜디오 재팬)',
+    desc: '오사카 유니버설 스튜디오 재팬(USJ)의 지금 혼잡도를 놀이기구별 대기시간으로 5분마다 보여 드려요. 직접 기록한 요일·시간대별 평균 대기시간도 확인하세요.',
     city: 'Osaka',
     tips: [
       '익스프레스 패스는 입장권이 아니에요. 스튜디오 패스(입장권)를 따로 사야 해요.',
@@ -78,6 +80,7 @@ export default async function JapanParkPage({ params }: { params: Params }) {
   const { lang, park } = await params;
   if (lang !== 'ko' || !isTrip(park)) notFound();
   const c = PAGES[park];
+  const history = park === 'usj' ? await getParkHistory('usj') : null;
   const url = `${SITE_URL}/japan/${park}`;
   const jsonLd = [
     ...c.places.map((p) => ({
@@ -114,6 +117,8 @@ export default async function JapanParkPage({ params }: { params: Params }) {
 
         <ParkLive ids={c.ids} />
 
+        {history && <ParkHistoryCard short="USJ" data={history} />}
+
         <JapanBooking page={park} />
 
         <section className="p-5 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-xs">
@@ -125,9 +130,11 @@ export default async function JapanParkPage({ params }: { params: Params }) {
           </ul>
         </section>
 
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          대기시간을 매일 기록하고 있어요. 기록이 쌓이면 덜 붐비는 요일과 시간도 알려 드릴게요.
-        </p>
+        {!history && (
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            대기시간을 매일 기록하고 있어요. 기록이 쌓이면 덜 붐비는 요일과 시간도 알려 드릴게요.
+          </p>
+        )}
       </main>
       <BottomNav />
     </div>

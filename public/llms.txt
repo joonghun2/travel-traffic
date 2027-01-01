@@ -47,7 +47,7 @@ By theme: [Seoul palaces](https://www.checkeastpoint.com/en/seoul/palaces), [Seo
 Live ride waits for Korean travellers to Japan, refreshed every 5 minutes. Data: Queue-Times.com, the parks' posted waits.
 
 - [Japan theme parks](https://www.checkeastpoint.com/japan)
-- [Universal Studios Japan](https://www.checkeastpoint.com/japan/usj)
+- [Universal Studios Japan](https://www.checkeastpoint.com/japan/usj): live waits, plus average posted waits by day of the week and hour from our own records since mid-December 2026
 - [Tokyo Disneyland and Tokyo DisneySea](https://www.checkeastpoint.com/japan/tokyo-disney)
 
 ## Tickets, tours and hotels
