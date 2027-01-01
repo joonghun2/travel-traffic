@@ -6,7 +6,8 @@ export const MRT = {
   lotteWorld: { id: '7624948', title: '롯데월드 어드벤처 종합이용권', href: 'https://myrealt.rip/1Mo3T64', image: image('30/9pXL/8aVU2MNuVX') },
   seoulSky: { id: '7627288', title: '서울스카이 전망대 입장권', href: 'https://myrealt.rip/1Mo424d', image: image('31/N20d/aNHt5ay8S9') },
   nSeoulTower: { id: '6118090', title: 'N서울타워 전망대 이용권', href: 'https://myrealt.rip/1Ii2H9f', image: image('15/AhgH/cJGpBXk6jR.jpg') },
-  hanRiverCruise: { id: '7412172', title: '여의도 이랜드 한강투어 크루즈', href: 'https://myrealt.rip/1Ii2I9c', image: image('16/rFZS/DY5inGtl0I') },
+  // Stand-in since 2027-01-01: the cruise (7412172) is suspended, so this opens the Seoul search (same link as MRT_SEARCH.seoul).
+  hanRiverCruise: { id: 'search-seoul', title: '서울 투어·입장권', href: 'https://myrealt.rip/1JgbG49', image: image('16/rFZS/DY5inGtl0I') },
   // Made in the partner page 2026-12-22 (all on sale that day).
   hanbok: { id: '6117029', title: '경복궁 한복 대여 (해와달 한복)', href: 'https://myrealt.rip/1Je8F07', image: photo('2026/08/25/v7kh/1AHET5hFeq') },
   jejuEastBus: { id: '3827559', title: '제주 동부 리무진 버스투어', href: 'https://myrealt.rip/1Je8R43', image: photo('2024/11/04/hfzo/qRxwAfRaLd.jpg') },
